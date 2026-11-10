@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Generated application output
+.output/
+.vercel/
+.netlify/
+.wrangler/
+.tanstack/
+.vite/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+backups/
+
+# Local uploads (production media belongs in file storage)
+/public/uploads/
+/uploads/
+
+# Operating system and personal tooling
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+.qodo/
