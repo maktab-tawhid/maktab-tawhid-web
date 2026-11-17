@@ -1,153 +1,230 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowUpLeft, BookOpen, Database, ShieldCheck, Sparkles } from "lucide-react"
-import { useState } from "react"
+import { ArrowLeft, BookOpen, Download, GraduationCap, Network } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
-import { Button, buttonVariants } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { createFoundationInfo } from "@/modules/foundation/foundation"
+import { LiveClock } from "@/components/patterns/live-clock"
+import { PrayerTimes } from "@/components/patterns/prayer-times"
+import { SectionHeading } from "@/components/patterns/section-heading"
+import { Input, Label, Textarea } from "@/components/ui/input"
+import { home, prayer, site } from "@/modules/content"
 
 export const Route = createFileRoute("/")({
-  loader: () => createFoundationInfo(),
+  head: () => ({ meta: [{ title: site.title }] }),
   component: HomePage,
 })
 
-const foundationItems = [
-  {
-    icon: BookOpen,
-    title: "نشر فارسی و دری",
-    description: "ساختار راست‌به‌چپ، قلم‌های محلی و تجربه‌ای خوانا برای محتوای علمی و دینی.",
-  },
-  {
-    icon: Database,
-    title: "زیرساخت داده",
-    description: "PostgreSQL و Drizzle با مهاجرت‌های نسخه‌بندی‌شده و مرزهای روشن سمت سرور.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "دسترسی قابل توسعه",
-    description: "قرارداد نقش و مجوز مستقل از ارائه‌دهندهٔ ورود، آماده برای سامانهٔ مدیریت محتوا.",
-  },
-]
-
 function HomePage() {
-  const foundation = Route.useLoaderData()
+  const { hero, about, journal, library, articles, register, contact } = home
+  const pointIcons = [GraduationCap, Network]
 
   return (
-    <main className="relative min-h-svh overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_5%,oklch(0.86_0.06_82/.45),transparent_28%),radial-gradient(circle_at_90%_20%,oklch(0.72_0.07_162/.16),transparent_30%)]" />
-
-      <section className="relative mx-auto flex w-full max-w-6xl flex-col px-5 pb-16 pt-8 sm:px-8 lg:px-12 lg:pb-24">
-        <header className="flex items-center justify-between border-b border-border/70 pb-5">
-          <div className="flex items-center gap-3">
-            <div className="grid size-11 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm">
-              <BookOpen className="size-5" aria-hidden="true" />
-            </div>
+    <>
+      {/* Hero */}
+      <section className="hero">
+        <div className="hero-in">
+          <div className="slide">
             <div>
-              <p className="text-lg font-bold text-foreground">مکتب توحید</p>
-              <p className="text-xs text-muted-foreground">دانش، پژوهش و هدایت</p>
-            </div>
-          </div>
-          <Badge variant="outline">زیربنای پروژه</Badge>
-        </header>
-
-        <div className="grid items-center gap-12 py-16 lg:grid-cols-[1.15fr_.85fr] lg:py-24">
-          <div className="max-w-3xl">
-            <Badge className="mb-5 gap-2 bg-accent text-accent-foreground hover:bg-accent">
-              <Sparkles className="size-3.5" aria-hidden="true" />
-              آماده برای ساخت سامانهٔ نشر
-            </Badge>
-            <h1 className="max-w-3xl text-balance text-4xl font-bold leading-[1.35] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              زیربنایی آرام و استوار برای محتوای مکتب توحید
-            </h1>
-            <p className="mt-6 max-w-2xl text-pretty text-lg leading-9 text-muted-foreground sm:text-xl">
-              این پروژه با معماری ماژولار، تایپ‌اسکریپت سخت‌گیرانه، پایگاه دادهٔ PostgreSQL و ابزارهای
-              آزمون آماده شده است تا بخش عمومی و داشبورد نشر روی یک پایهٔ قابل اعتماد رشد کنند.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="/api/health" className={buttonVariants({ size: "lg" })}>
-                بررسی سلامت سامانه
-                <ArrowUpLeft className="size-4" aria-hidden="true" />
-              </a>
-              <HydrationDetails />
-            </div>
-          </div>
-
-          <Card className="relative overflow-hidden border-primary/15 bg-card/85 shadow-xl shadow-primary/5 backdrop-blur">
-            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-l from-primary via-emerald-600 to-amber-500" />
-            <CardHeader className="space-y-5 pb-4">
-              <p
-                className="font-calligraphy text-4xl leading-relaxed text-primary sm:text-5xl"
-                data-testid="reyhan-sample"
-              >
-                بسم الله الرحمن الرحیم
-              </p>
-              <div>
-                <CardTitle className="font-display text-3xl" data-testid="leila-sample">
-                  آغاز یک مسیر روشن
-                </CardTitle>
-                <CardDescription className="mt-2 text-base leading-7">
-                  سه قلم فارسی به‌صورت محلی میزبانی می‌شوند و از همین ابتدا در طراحی در دسترس‌اند.
-                </CardDescription>
+              <span className="chip mb-4" dir="ltr">
+                {hero.eyebrow}
+              </span>
+              <h1 className="slide-title">{hero.title}</h1>
+              <p className="slide-excerpt">{hero.lead}</p>
+              <div className="mt-[22px] flex flex-wrap gap-3">
+                <a href={hero.primary.href} className="btn-solid h-[46px] px-5">
+                  {hero.primary.label}
+                </a>
+                <a href={hero.secondary.href} className="btn-cta">
+                  {hero.secondary.label}
+                  <ArrowLeft className="size-4" aria-hidden="true" />
+                </a>
               </div>
-            </CardHeader>
-            <CardContent>
-              <dl className="grid grid-cols-2 gap-3 text-sm">
-                <StatusItem label="زبان" value={foundation.language} />
-                <StatusItem label="جهت" value="راست به چپ" />
-                <StatusItem label="چارچوب" value="TanStack Start" />
-                <StatusItem label="وضعیت" value="آماده" />
-              </dl>
-            </CardContent>
-          </Card>
+            </div>
+            <div className="hero-art-wrap">
+              <div className="hero-art">
+                <img src={hero.image} alt={hero.imageAlt} />
+              </div>
+            </div>
+          </div>
+          <div className="mt-10">
+            <LiveClock />
+          </div>
         </div>
+      </section>
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {foundationItems.map((item) => (
-            <Card key={item.title} className="bg-card/65 transition-colors hover:bg-card">
-              <CardHeader>
-                <div className="mb-2 grid size-10 place-items-center rounded-xl bg-secondary text-primary">
-                  <item.icon className="size-5" aria-hidden="true" />
+      {/* About / academic path */}
+      <section className="container-site section-gap">
+        <SectionHeading eyebrow={about.eyebrow} title={about.title} watermark="سوانح" />
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr]">
+          <div>
+            <h3 className="text-[19px] leading-[1.9]">{about.subtitle}</h3>
+            {about.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)} className="mt-3 text-body leading-[2.1]">
+                {p}
+              </p>
+            ))}
+            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+              {about.points.map((pt, i) => {
+                const Icon = pointIcons[i] ?? BookOpen
+                return (
+                  <div key={pt.title} className="flex gap-3 rounded-card border border-line-soft bg-surface p-4 shadow-card">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-bubble-s bg-accent-soft text-accent-ink">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <h4 className="text-[14.5px]">{pt.title}</h4>
+                      <p className="text-[12.75px] leading-[1.9] text-body">{pt.text}</p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+          <div className="hero-art-wrap">
+            <div className="hero-art aspect-[4/3]">
+              <img src={about.image} alt={about.imageAlt} loading="lazy" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Weekly journal (accent band) */}
+      <section className="band">
+        <div className="container-site relative">
+          <SectionHeading eyebrow={journal.eyebrow} title={journal.title} lead={journal.lead} watermark="مهدویت" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {journal.issues.map((is) => (
+              <article key={is.number} className="pop-card flex flex-col">
+                <div className="relative overflow-hidden rounded-[16px_16px_16px_4px]">
+                  <img src={is.cover} alt={is.coverAlt} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                  {"badge" in is ? <span className="chip absolute top-3 right-3 mb-0 bg-gold text-navy-2">{is.badge}</span> : null}
                 </div>
-                <CardTitle className="text-xl">{item.title}</CardTitle>
-                <CardDescription className="text-sm leading-7">{item.description}</CardDescription>
-              </CardHeader>
-            </Card>
+                <div className="flex flex-1 flex-col px-3 pt-3 pb-2">
+                  <span className="card-cat">{is.number}</span>
+                  <h4 className="card-title">{is.title}</h4>
+                  <p className="card-lead">{is.text}</p>
+                  <a href={is.link.href} className="btn-more mt-auto w-fit translate-y-1 pt-[7px]">
+                    {"badge" in is ? null : <Download className="size-3.5" aria-hidden="true" />}
+                    {is.link.label}
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Library */}
+      <section className="container-site section-gap">
+        <SectionHeading eyebrow={library.eyebrow} title={library.title} lead={library.lead} watermark="کتاب" />
+        <div className="grid-3">
+          {library.books.map((b) => (
+            <article key={b.title} className="b-card flex-row">
+              <img
+                src={b.cover}
+                alt={b.coverAlt}
+                loading="lazy"
+                className="m-4 me-0 aspect-[2/3] w-24 shrink-0 self-start rounded-[4px_8px_8px_4px] object-cover shadow-card"
+              />
+              <div className="card-body">
+                <h4 className="card-title mt-0">{b.title}</h4>
+                <span className="card-meta mt-0">{b.byline}</span>
+                <p className="card-lead">{b.text}</p>
+                <a href={library.link.href} className="mt-auto pt-2 text-[12.5px] font-bold text-accent-ink hover:underline">
+                  {library.link.label}
+                </a>
+              </div>
+            </article>
           ))}
         </div>
       </section>
-    </main>
-  )
-}
 
-function StatusItem({ label, value }: Readonly<{ label: string; value: string }>) {
-  return (
-    <div className="rounded-xl bg-muted/70 p-3">
-      <dt className="text-muted-foreground">{label}</dt>
-      <dd className="mt-1 font-medium text-foreground">{value}</dd>
-    </div>
-  )
-}
+      {/* Articles */}
+      <section className="container-site section-gap">
+        <SectionHeading
+          eyebrow={articles.eyebrow}
+          title={articles.title}
+          watermark="پژوهش"
+          href={articles.archive.href}
+          hrefLabel={articles.archive.label}
+        />
+        <div className="grid-3">
+          {articles.items.map((a) => (
+            <article key={a.title} className="b-card">
+              <div className="card-body">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="chip mb-0 px-3 py-0.5 text-[12px]">{a.category}</span>
+                  <span className="text-[12px] text-faint">{a.date}</span>
+                </div>
+                <h3 className="card-title mt-3">{a.title}</h3>
+                <p className="card-lead line-clamp-3">{a.text}</p>
+                <div className="mt-auto flex items-center justify-between gap-2 border-t border-line-soft pt-3">
+                  <span className="text-[12px] text-faint">{a.department}</span>
+                  <a href={articles.pdfHref} className="text-[12.5px] font-bold text-accent-ink hover:underline">
+                    {articles.pdfLabel}
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
-function HydrationDetails() {
-  const [visible, setVisible] = useState(false)
+      {/* Prayer times */}
+      <section className="container-site section-gap">
+        <div className="relative overflow-hidden rounded-bubble bg-linear-155 from-navy-1 to-navy-2 p-8 text-white max-sm:p-5">
+          <span className="page-hero-word text-[140px]" aria-hidden="true">
+            نماز
+          </span>
+          <div className="relative">
+            <p className="text-[11px] font-bold tracking-[0.14em] text-gold" dir="ltr">
+              <span className="block text-end">{home.prayer.eyebrow}</span>
+            </p>
+            <h2 className="mt-1 text-section text-white">{prayer.title}</h2>
+            <p className="mb-6 text-[13.5px] text-white/75">{prayer.lead}</p>
+            <PrayerTimes inverse />
+          </div>
+        </div>
+      </section>
 
-  return (
-    <div className="flex items-center gap-3">
-      <Button
-        type="button"
-        variant="outline"
-        size="lg"
-        onClick={() => setVisible((value) => !value)}
-      >
-        {visible ? "پنهان‌کردن جزئیات" : "نمایش جزئیات"}
-      </Button>
-      {visible ? (
-        <span className="text-sm text-muted-foreground" role="status">
-          صفحه با موفقیت فعال شد.
-        </span>
-      ) : null}
-    </div>
+      {/* Researcher registration */}
+      <section className="container-site section-gap">
+        <div className="panel flex flex-wrap items-center justify-between gap-6 bg-tint-blue px-8 py-8">
+          <div className="max-w-2xl">
+            <h2 className="text-section">{register.title}</h2>
+            <p className="mt-1 text-body">{register.text}</p>
+          </div>
+          <a href={register.cta.href} className="btn-solid h-12 px-6 text-[14.5px]">
+            {register.cta.label}
+          </a>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section className="container-site section-gap">
+        <SectionHeading eyebrow={contact.eyebrow} title={contact.title} lead={contact.lead} watermark="مکاتبه" />
+        <form className="panel grid gap-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="h-name">{contact.fields.name.label}</Label>
+            <Input id="h-name" name="name" placeholder={contact.fields.name.placeholder} />
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="h-email">{contact.fields.email.label}</Label>
+            <Input id="h-email" name="email" type="email" dir="ltr" placeholder={contact.fields.email.placeholder} />
+          </div>
+          <div className="flex flex-col gap-1.5 sm:col-span-2">
+            <Label htmlFor="h-subject">{contact.fields.subject.label}</Label>
+            <Input id="h-subject" name="subject" placeholder={contact.fields.subject.placeholder} />
+          </div>
+          <div className="flex flex-col gap-1.5 sm:col-span-2">
+            <Label htmlFor="h-message">{contact.fields.message.label}</Label>
+            <Textarea id="h-message" name="message" placeholder={contact.fields.message.placeholder} />
+          </div>
+          <div className="sm:col-span-2">
+            <button type="submit" className="btn-solid h-12 px-8 text-[14.5px]">
+              {contact.submit}
+            </button>
+          </div>
+        </form>
+      </section>
+    </>
   )
 }

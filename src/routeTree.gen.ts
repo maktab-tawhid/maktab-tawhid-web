@@ -10,11 +10,49 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as LibraryRouteImport } from './routes/library'
+import { Route as MahdaviatRouteImport } from './routes/mahdaviat'
+import { Route as PrayerRouteImport } from './routes/prayer'
+import { Route as SavanihRouteImport } from './routes/savanih'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
+import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
+import { Route as ArticlesIdRouteImport } from './routes/articles.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MahdaviatRoute = MahdaviatRouteImport.update({
+  id: '/mahdaviat',
+  path: '/mahdaviat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrayerRoute = PrayerRouteImport.update({
+  id: '/prayer',
+  path: '/prayer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavanihRoute = SavanihRouteImport.update({
+  id: '/savanih',
+  path: '/savanih',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -22,31 +60,104 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
+  id: '/articles/',
+  path: '/articles/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArticlesIdRoute = ArticlesIdRouteImport.update({
+  id: '/articles/$id',
+  path: '/articles/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
+  '/library': typeof LibraryRoute
+  '/mahdaviat': typeof MahdaviatRoute
+  '/prayer': typeof PrayerRoute
+  '/savanih': typeof SavanihRoute
   '/api/health': typeof ApiHealthRoute
+  '/articles/$id': typeof ArticlesIdRoute
+  '/articles/': typeof ArticlesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
+  '/library': typeof LibraryRoute
+  '/mahdaviat': typeof MahdaviatRoute
+  '/prayer': typeof PrayerRoute
+  '/savanih': typeof SavanihRoute
   '/api/health': typeof ApiHealthRoute
+  '/articles/$id': typeof ArticlesIdRoute
+  '/articles': typeof ArticlesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/contact': typeof ContactRoute
+  '/library': typeof LibraryRoute
+  '/mahdaviat': typeof MahdaviatRoute
+  '/prayer': typeof PrayerRoute
+  '/savanih': typeof SavanihRoute
   '/api/health': typeof ApiHealthRoute
+  '/articles/$id': typeof ArticlesIdRoute
+  '/articles/': typeof ArticlesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/health'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/contact'
+    | '/library'
+    | '/mahdaviat'
+    | '/prayer'
+    | '/savanih'
+    | '/api/health'
+    | '/articles/$id'
+    | '/articles/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/health'
-  id: '__root__' | '/' | '/api/health'
+  to:
+    | '/'
+    | '/auth'
+    | '/contact'
+    | '/library'
+    | '/mahdaviat'
+    | '/prayer'
+    | '/savanih'
+    | '/api/health'
+    | '/articles/$id'
+    | '/articles'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/contact'
+    | '/library'
+    | '/mahdaviat'
+    | '/prayer'
+    | '/savanih'
+    | '/api/health'
+    | '/articles/$id'
+    | '/articles/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  ContactRoute: typeof ContactRoute
+  LibraryRoute: typeof LibraryRoute
+  MahdaviatRoute: typeof MahdaviatRoute
+  PrayerRoute: typeof PrayerRoute
+  SavanihRoute: typeof SavanihRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  ArticlesIdRoute: typeof ArticlesIdRoute
+  ArticlesIndexRoute: typeof ArticlesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +169,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mahdaviat': {
+      id: '/mahdaviat'
+      path: '/mahdaviat'
+      fullPath: '/mahdaviat'
+      preLoaderRoute: typeof MahdaviatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/prayer': {
+      id: '/prayer'
+      path: '/prayer'
+      fullPath: '/prayer'
+      preLoaderRoute: typeof PrayerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/savanih': {
+      id: '/savanih'
+      path: '/savanih'
+      fullPath: '/savanih'
+      preLoaderRoute: typeof SavanihRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/health': {
       id: '/api/health'
       path: '/api/health'
@@ -65,12 +218,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/articles/': {
+      id: '/articles/'
+      path: '/articles'
+      fullPath: '/articles/'
+      preLoaderRoute: typeof ArticlesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/articles/$id': {
+      id: '/articles/$id'
+      path: '/articles/$id'
+      fullPath: '/articles/$id'
+      preLoaderRoute: typeof ArticlesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  ContactRoute: ContactRoute,
+  LibraryRoute: LibraryRoute,
+  MahdaviatRoute: MahdaviatRoute,
+  PrayerRoute: PrayerRoute,
+  SavanihRoute: SavanihRoute,
   ApiHealthRoute: ApiHealthRoute,
+  ArticlesIdRoute: ArticlesIdRoute,
+  ArticlesIndexRoute: ArticlesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

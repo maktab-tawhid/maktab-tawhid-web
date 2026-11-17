@@ -1,5 +1,7 @@
 import { expect, test } from "./fixtures"
 
+const SITE_TITLE = "مکتب توحید | پایگاه رسمی علمی، پژوهشی و معرفتی"
+
 test("server-renders the Dari RTL document", async ({ page, request }) => {
   const response = await request.get("/")
   expect(response.ok()).toBeTruthy()
@@ -8,34 +10,33 @@ test("server-renders the Dari RTL document", async ({ page, request }) => {
   expect(html).toContain('dir="rtl"')
 
   await page.goto("/")
-  await expect(page).toHaveTitle("مکتب توحید")
+  await expect(page).toHaveTitle(SITE_TITLE)
   await expect(page.locator("html")).toHaveAttribute("lang", "fa-AF")
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible()
+  await expect(
+    page.getByRole("heading", { level: 1, name: "پایگاه رسمی نشر و اشاعۀ آثار علمی و معرفتی مکتب توحید" }),
+  ).toBeVisible()
 })
 
-test("hydrates interactive foundation details", async ({ page }) => {
+test("hydrates the question widget with the migrated reply", async ({ page }) => {
   await page.goto("/")
-  await page.getByRole("button", { name: "نمایش جزئیات" }).click()
-  await expect(page.getByRole("status")).toHaveText("صفحه با موفقیت فعال شد.")
+  await page.getByRole("button", { name: "پاسخگویی مستقیم مکتب توحید" }).click()
+  await page.getByPlaceholder("سوال خود را بنویسید...").fill("سلام")
+  await page.getByRole("button", { name: "ارسال", exact: true }).click()
+  await expect(page.getByText("پیام علمی شما دریافت شد.", { exact: false })).toBeVisible()
 })
 
 test("loads the local typography system", async ({ page }) => {
   await page.goto("/")
   await page.evaluate(() => document.fonts.ready)
 
-  const bodyFont = await page
-    .locator("body")
-    .evaluate((element) => getComputedStyle(element).fontFamily)
-  const displayFont = await page
-    .getByTestId("leila-sample")
-    .evaluate((element) => getComputedStyle(element).fontFamily)
+  const bodyFont = await page.locator("body").evaluate((el) => getComputedStyle(el).fontFamily)
   const calligraphyFont = await page
-    .getByTestId("reyhan-sample")
-    .evaluate((element) => getComputedStyle(element).fontFamily)
+    .locator(".sec-calli")
+    .first()
+    .evaluate((el) => getComputedStyle(el).fontFamily)
 
-  expect(bodyFont).toContain("Samim")
-  expect(displayFont).toContain("Leila")
+  expect(bodyFont).toContain("Kalameh")
   expect(calligraphyFont).toContain("Reyhan")
 })
 
@@ -44,7 +45,14 @@ test("uses RTL direction and supports keyboard navigation", async ({ page }) => 
   await expect(page.locator("body")).toHaveCSS("direction", "rtl")
 
   await page.keyboard.press("Tab")
-  await expect(page.getByRole("link", { name: /بررسی سلامت سامانه/ })).toBeFocused()
+  await expect(page.getByRole("link", { name: /مکتب توحید — صفحه اصلی/ })).toBeFocused()
+})
+
+test("serves every migrated page", async ({ request }) => {
+  for (const path of ["/savanih", "/mahdaviat", "/library", "/articles", "/articles/1", "/prayer", "/contact", "/auth"]) {
+    const res = await request.get(path)
+    expect(res.ok(), path).toBeTruthy()
+  }
 })
 
 test("health endpoint returns the public contract", async ({ request }) => {
