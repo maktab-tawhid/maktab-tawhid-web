@@ -12,4 +12,4 @@ The browser fixture layer is prepared for future authenticated actors, database 
 
 ## Continuous integration
 
-CI was removed from the repository; run `pnpm check`, `pnpm typecheck`, `pnpm test` and `pnpm build` before each release. Browser tests (`pnpm test:e2e`) cover signed-out guards and the signup form; authenticated flows need the local MySQL from `compose.yaml`.
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, typecheck, unit tests, the production build, migrations against MariaDB 11.8, and the Playwright suite on every pull request and push to `main`. See `docs/ci-cd.md` for the jobs and the branch-protection setup. Browser tests cover signed-out guards and the signup form; authenticated flows need the local MySQL from `compose.yaml`.

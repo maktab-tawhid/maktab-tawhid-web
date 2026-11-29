@@ -36,5 +36,7 @@ pnpm build
 pnpm test:e2e
 ```
 
-Docs: `docs/architecture.md` (module boundaries), `docs/design-system.md`,
+CI runs these on every pull request and push to `main` (see `docs/ci-cd.md`).
+
+Docs: `docs/architecture.md` (module boundaries), `docs/ci-cd.md`, `docs/design-system.md`,
 `docs/content-migration.md`, `docs/deploy-hostinger.md`, `docs/testing.md`.
