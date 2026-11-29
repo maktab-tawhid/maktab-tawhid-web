@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="foot-in">
         <div>
           <div className="flex items-center gap-3">
-            <Logo inverse withText={false} />
+            <Logo withText={false} />
             <h4 className="m-0! after:hidden!">{footer.title}</h4>
           </div>
           <p className="foot-about">{footer.about}</p>

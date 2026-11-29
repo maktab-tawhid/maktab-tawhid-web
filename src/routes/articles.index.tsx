@@ -36,45 +36,56 @@ function ArticlesPage() {
         watermark="پژوهش"
       />
 
-      {/* Featured research */}
-      <section className="container-site section-gap">
-        <article className="panel p-8 max-sm:p-5">
-          <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-faint">
-            <span className="chip mb-0">{articles.featuredLabel}</span>
-            <span>تاریخ انتشار: {featured.date}</span>
-            <span aria-hidden="true">•</span>
-            <span>دپارتمان: {featured.department}</span>
-          </div>
-          <h2 className="mt-3 text-section">{featured.title}</h2>
-          <p className="text-[13px] text-accent-ink">
-            {articles.authorPrefix}
-            {featured.author}
-          </p>
-          <h3 className="mt-5 text-[14px]" dir="auto">
-            {articles.abstractLabel}
-          </h3>
-          <p className="mt-1 rounded-s bg-tint-sand p-4 leading-[2.1] text-body">{featured.abstract}</p>
-          {featured.keywords ? (
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="text-[13px] font-bold">{articles.keywordsLabel}</span>
-              {featured.keywords.map((k) => (
-                <span key={k} className="rounded-pill border border-line bg-surface px-3 py-0.5 text-[12.5px] text-body">
-                  {k}
-                </span>
-              ))}
+      {/* Featured research (hidden when there are no articles yet) */}
+      {featured ? (
+        <section className="container-site section-gap">
+          <article className="panel p-8 max-sm:p-5">
+            <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-faint">
+              <span className="chip mb-0">{articles.featuredLabel}</span>
+              <span>تاریخ انتشار: {featured.date}</span>
+              <span aria-hidden="true">•</span>
+              <span>دپارتمان: {featured.department}</span>
             </div>
-          ) : null}
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href={`/articles/${featured.id}`} className="btn-solid h-[46px] px-5">
-              {articles.readFull}
-            </a>
-            <button type="button" className="btn-cta cursor-pointer bg-transparent" onClick={() => setCite(featured)}>
-              <Quote className="size-4" aria-hidden="true" />
-              {articles.citeFeatured}
-            </button>
-          </div>
-        </article>
-      </section>
+            <h2 className="mt-3 text-section">{featured.title}</h2>
+            <p className="text-[13px] text-accent-ink">
+              {articles.authorPrefix}
+              {featured.author}
+            </p>
+            <h3 className="mt-5 text-[14px]" dir="auto">
+              {articles.abstractLabel}
+            </h3>
+            <p className="mt-1 rounded-s bg-tint-sand p-4 leading-[2.1] text-body">
+              {featured.abstract}
+            </p>
+            {featured.keywords ? (
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="text-[13px] font-bold">{articles.keywordsLabel}</span>
+                {featured.keywords.map((k) => (
+                  <span
+                    key={k}
+                    className="rounded-pill border border-line bg-surface px-3 py-0.5 text-[12.5px] text-body"
+                  >
+                    {k}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={`/articles/${featured.id}`} className="btn-solid h-[46px] px-5">
+                {articles.readFull}
+              </a>
+              <button
+                type="button"
+                className="btn-cta cursor-pointer bg-transparent"
+                onClick={() => setCite(featured)}
+              >
+                <Quote className="size-4" aria-hidden="true" />
+                {articles.citeFeatured}
+              </button>
+            </div>
+          </article>
+        </section>
+      ) : null}
 
       {/* Archive */}
       <section className="container-site section-gap">
@@ -90,7 +101,7 @@ function ArticlesPage() {
             />
           </label>
         </div>
-        <div className="tabs mt-5 mb-6" role="group" aria-label="دپارتمان‌ها">
+        <fieldset className="m-0 min-w-0 border-0 p-0 tabs mt-5 mb-6" aria-label="دپارتمان‌ها">
           {articles.filters.map((f) => (
             <button
               key={f.value}
@@ -102,7 +113,7 @@ function ArticlesPage() {
               {f.label}
             </button>
           ))}
-        </div>
+        </fieldset>
 
         <div className="grid-3">
           {list.map((a) => (
@@ -131,7 +142,10 @@ function ArticlesPage() {
                     <Quote className="size-3.5" aria-hidden="true" />
                     {articles.cite}
                   </button>
-                  <a href={`/articles/${a.id}`} className="inline-flex items-center gap-1 text-[12.5px] font-bold text-accent-ink">
+                  <a
+                    href={`/articles/${a.id}`}
+                    className="inline-flex items-center gap-1 text-[12.5px] font-bold text-accent-ink"
+                  >
                     {articles.read.replace(" ←", "")}
                     <ArrowLeft className="size-3.5" aria-hidden="true" />
                   </a>

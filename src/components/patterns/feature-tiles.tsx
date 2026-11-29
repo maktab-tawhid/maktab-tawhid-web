@@ -41,7 +41,10 @@ export function FeatureTiles({ items }: Readonly<{ items: readonly FeatureTile[]
             <h3>{t.title}</h3>
             <p>{t.description}</p>
           </div>
-          <ArrowLeft className="relative mt-auto size-4 self-end opacity-80 max-sm:mt-0" aria-hidden="true" />
+          <ArrowLeft
+            className="relative mt-auto size-4 self-end opacity-80 max-sm:mt-0"
+            aria-hidden="true"
+          />
         </a>
       ))}
     </div>

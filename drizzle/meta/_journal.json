@@ -1,12 +1,12 @@
 {
   "version": "7",
-  "dialect": "postgresql",
+  "dialect": "mysql",
   "entries": [
     {
       "idx": 0,
-      "version": "7",
-      "when": 1794355200000,
-      "tag": "0000_baseline",
+      "version": "5",
+      "when": 1795990526142,
+      "tag": "0000_young_karen_page",
       "breakpoints": true
     }
   ]

@@ -56,7 +56,11 @@ function LibraryPage() {
                 <Download className="size-4" aria-hidden="true" />
                 {library.featured.download}
               </a>
-              <button type="button" className="btn-cta cursor-pointer bg-transparent" onClick={() => setOpen(featured)}>
+              <button
+                type="button"
+                className="btn-cta cursor-pointer bg-transparent"
+                onClick={() => setOpen(featured)}
+              >
                 {library.featured.summary}
               </button>
             </div>
@@ -78,7 +82,7 @@ function LibraryPage() {
             />
           </label>
         </div>
-        <div className="tabs mt-5 mb-6" role="group" aria-label="دسته‌بندی کتب">
+        <fieldset className="m-0 min-w-0 border-0 p-0 tabs mt-5 mb-6" aria-label="دسته‌بندی کتب">
           {library.filters.map((f) => (
             <button
               key={f.value}
@@ -90,7 +94,7 @@ function LibraryPage() {
               {f.label}
             </button>
           ))}
-        </div>
+        </fieldset>
 
         <div className="grid-3">
           {books.map((b) => (
@@ -109,10 +113,17 @@ function LibraryPage() {
                 </span>
                 <p className="card-lead line-clamp-3">{b.summary}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-3 pt-3">
-                  <button type="button" className="btn-more cursor-pointer py-1" onClick={() => setOpen(b)}>
+                  <button
+                    type="button"
+                    className="btn-more cursor-pointer py-1"
+                    onClick={() => setOpen(b)}
+                  >
                     {library.summaryButton}
                   </button>
-                  <a href={bookDownload(b.id)} className="text-[12.5px] font-bold text-accent-ink hover:underline">
+                  <a
+                    href={bookDownload(b.id)}
+                    className="text-[12.5px] font-bold text-accent-ink hover:underline"
+                  >
                     {library.downloadButton}
                   </a>
                 </div>
@@ -122,7 +133,12 @@ function LibraryPage() {
         </div>
       </section>
 
-      <Modal open={!!open} onClose={() => setOpen(null)} title={library.dialogTitle} closeLabel={library.dialogClose}>
+      <Modal
+        open={!!open}
+        onClose={() => setOpen(null)}
+        title={library.dialogTitle}
+        closeLabel={library.dialogClose}
+      >
         {open ? (
           <>
             <h4 className="text-[17px]">{open.title}</h4>

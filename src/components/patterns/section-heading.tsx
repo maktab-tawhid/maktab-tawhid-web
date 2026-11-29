@@ -41,12 +41,17 @@ export function SectionHeading({
       ) : null}
       <div className="min-w-0">
         {eyebrow ? (
-          <p className="mb-1 ps-5 text-[11px] font-bold tracking-[0.14em] text-accent-ink [.band_&]:text-white/70" dir="ltr">
+          <p
+            className="mb-1 ps-5 text-[11px] font-bold tracking-[0.14em] text-accent-ink [.band_&]:text-white/70"
+            dir="ltr"
+          >
             <span className="block text-end">{eyebrow}</span>
           </p>
         ) : null}
         <Tag>{title}</Tag>
-        {lead ? <p className="mt-1.5 ps-5 text-[13.5px] text-faint [.band_&]:text-white/75">{lead}</p> : null}
+        {lead ? (
+          <p className="mt-1.5 ps-5 text-[13.5px] text-faint [.band_&]:text-white/75">{lead}</p>
+        ) : null}
       </div>
       {tools || href ? (
         <div className="sec-tools">

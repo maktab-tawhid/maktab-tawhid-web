@@ -12,4 +12,4 @@ The browser fixture layer is prepared for future authenticated actors, database 
 
 ## Continuous integration
 
-GitHub Actions runs Biome, TypeScript, Vitest, a production build, the baseline migration against PostgreSQL, and Playwright. Reports are uploaded when browser tests fail.
+CI was removed from the repository; run `pnpm check`, `pnpm typecheck`, `pnpm test` and `pnpm build` before each release. Browser tests (`pnpm test:e2e`) cover signed-out guards and the signup form; authenticated flows need the local MySQL from `compose.yaml`.

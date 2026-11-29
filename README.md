@@ -1,30 +1,30 @@
 # Maktab Tawhid Web
 
-The official Maktab Tawhid website and content management dashboard for publishing journals, articles, books, and scholar profiles, with a Dari Persian right-to-left interface.
+The official Maktab Tawhid website and its management dashboard, in Dari Persian, right to left.
 
-## Foundation
-
-This repository contains a TanStack Start application built with React, Vite, strict TypeScript, Tailwind CSS v4, RTL-enabled shadcn/ui, PostgreSQL through Drizzle ORM, and S3-compatible object storage.
-
-The current phase provides infrastructure and architectural contracts only. Authentication, CMS tables, and publishing workflows will be introduced with their corresponding product requirements.
+TanStack Start (React, Vite, strict TypeScript), Tailwind CSS v4, MySQL through Drizzle ORM,
+Better Auth for accounts. Production runs as a Node.js web app on Hostinger
+(see `docs/deploy-hostinger.md`).
 
 ## Requirements
 
-- Node.js 26 LTS
-- pnpm 12.18.0
-- PostgreSQL for migrations and future application data
-- S3-compatible storage for covers, PDFs, and media
-- Docker Desktop is optional, but provides the local PostgreSQL and MinIO services
+- Node.js 22 or 24 (Hostinger offers up to 24)
+- pnpm
+- MySQL 8 (Docker Compose provides it locally, plus Mailpit for email)
 
 ## Setup
 
-1. Copy `.env.example` to `.env.local` and adjust values when needed.
-2. Install dependencies with `pnpm install`.
-3. Optionally start PostgreSQL and MinIO with `docker compose up -d`.
-4. Apply the database baseline with `pnpm db:migrate`.
-5. Start the application with `pnpm dev`.
+1. Copy `.env.example` to `.env` and set `AUTH_SECRET` (`openssl rand -base64 48`).
+2. `pnpm install`
+3. `docker compose up -d` (MySQL on 3306, Mailpit UI on http://localhost:8025)
+4. `pnpm db:migrate`
+5. `pnpm db:seed-admin` (uses `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`)
+6. `pnpm dev` → http://localhost:3000, dashboard at http://localhost:3000/admin
 
-The site is available at `http://localhost:3000`. MinIO's local console is available at `http://localhost:9001` when Compose is running.
+## Changing the database schema
+
+Edit `src/db/schema/*`, then `pnpm db:generate` to write a migration into `drizzle/`,
+review the SQL, and `pnpm db:migrate`.
 
 ## Quality commands
 
@@ -34,7 +34,7 @@ pnpm typecheck
 pnpm test
 pnpm build
 pnpm test:e2e
-pnpm db:migrate
 ```
 
-See `docs/architecture.md` for module boundaries and `docs/testing.md` for the testing strategy.
+Docs: `docs/architecture.md` (module boundaries), `docs/design-system.md`,
+`docs/content-migration.md`, `docs/deploy-hostinger.md`, `docs/testing.md`.

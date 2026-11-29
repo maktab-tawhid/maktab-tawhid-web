@@ -1,10 +1,18 @@
-import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router"
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  Scripts,
+  useRouterState,
+} from "@tanstack/react-router"
 import type { ReactNode } from "react"
 
 import { ChatWidget } from "@/components/site/chat-widget"
+import { LinkInterceptor } from "@/components/site/link-interceptor"
 import { SiteFooter } from "@/components/site/site-footer"
 import { SiteHeader } from "@/components/site/site-header"
 import { DirectionProvider } from "@/components/ui/direction"
+import { getCurrentUser } from "@/modules/auth/session.functions"
 import { site } from "@/modules/content"
 import "@/styles.css"
 
@@ -18,6 +26,14 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "icon", href: site.logo },
+      // Body text weight; without this preload it arrives late and the fallback font shows first.
+      {
+        rel: "preload",
+        href: "/fonts/KalamehWebFaNum-Regular.woff",
+        as: "font",
+        type: "font/woff",
+        crossOrigin: "anonymous",
+      },
       {
         rel: "preload",
         href: "/fonts/KalamehWebFaNum-Bold.woff2",
@@ -34,15 +50,20 @@ export const Route = createRootRoute({
       },
     ],
   }),
+  // The signed-in user (or null) is available to every route through context.
+  beforeLoad: async () => ({ currentUser: await getCurrentUser({ data: {} }) }),
   component: RootComponent,
 })
 
-/** Pages rendered without the site chrome (the old /auth page was standalone). */
-const BARE_PATHS = new Set(["/auth"])
+/** Pages rendered without the public site chrome: the standalone /auth page and the dashboard. */
+function isBare(pathname: string) {
+  return pathname === "/auth" || pathname === "/admin" || pathname.startsWith("/admin/")
+}
 
 function RootComponent() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const bare = BARE_PATHS.has(pathname)
+  const { currentUser } = Route.useRouteContext()
+  const bare = isBare(pathname)
 
   return (
     <RootDocument>
@@ -50,7 +71,7 @@ function RootComponent() {
         <Outlet />
       ) : (
         <>
-          <SiteHeader pathname={pathname} />
+          <SiteHeader pathname={pathname} currentUser={currentUser} />
           <main id="main">
             <Outlet />
           </main>
@@ -71,6 +92,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       <body>
         <DirectionProvider direction="rtl">
           <div className="app-root">{children}</div>
+          <LinkInterceptor />
         </DirectionProvider>
         <Scripts />
       </body>

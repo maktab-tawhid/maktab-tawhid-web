@@ -65,7 +65,10 @@ function HomePage() {
               {about.points.map((pt, i) => {
                 const Icon = pointIcons[i] ?? BookOpen
                 return (
-                  <div key={pt.title} className="flex gap-3 rounded-card border border-line-soft bg-surface p-4 shadow-card">
+                  <div
+                    key={pt.title}
+                    className="flex gap-3 rounded-card border border-line-soft bg-surface p-4 shadow-card"
+                  >
                     <span className="grid size-10 shrink-0 place-items-center rounded-bubble-s bg-accent-soft text-accent-ink">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
@@ -89,13 +92,27 @@ function HomePage() {
       {/* Weekly journal (accent band) */}
       <section className="band">
         <div className="container-site relative">
-          <SectionHeading eyebrow={journal.eyebrow} title={journal.title} lead={journal.lead} watermark="مهدویت" />
+          <SectionHeading
+            eyebrow={journal.eyebrow}
+            title={journal.title}
+            lead={journal.lead}
+            watermark="مهدویت"
+          />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {journal.issues.map((is) => (
               <article key={is.number} className="pop-card flex flex-col">
                 <div className="relative overflow-hidden rounded-[16px_16px_16px_4px]">
-                  <img src={is.cover} alt={is.coverAlt} loading="lazy" className="aspect-[3/4] w-full object-cover" />
-                  {"badge" in is ? <span className="chip absolute top-3 right-3 mb-0 bg-gold text-navy-2">{is.badge}</span> : null}
+                  <img
+                    src={is.cover}
+                    alt={is.coverAlt}
+                    loading="lazy"
+                    className="aspect-[3/4] w-full object-cover"
+                  />
+                  {"badge" in is ? (
+                    <span className="chip absolute top-3 right-3 mb-0 bg-gold text-navy-2">
+                      {is.badge}
+                    </span>
+                  ) : null}
                 </div>
                 <div className="flex flex-1 flex-col px-3 pt-3 pb-2">
                   <span className="card-cat">{is.number}</span>
@@ -114,7 +131,12 @@ function HomePage() {
 
       {/* Library */}
       <section className="container-site section-gap">
-        <SectionHeading eyebrow={library.eyebrow} title={library.title} lead={library.lead} watermark="کتاب" />
+        <SectionHeading
+          eyebrow={library.eyebrow}
+          title={library.title}
+          lead={library.lead}
+          watermark="کتاب"
+        />
         <div className="grid-3">
           {library.books.map((b) => (
             <article key={b.title} className="b-card flex-row">
@@ -128,7 +150,10 @@ function HomePage() {
                 <h4 className="card-title mt-0">{b.title}</h4>
                 <span className="card-meta mt-0">{b.byline}</span>
                 <p className="card-lead">{b.text}</p>
-                <a href={library.link.href} className="mt-auto pt-2 text-[12.5px] font-bold text-accent-ink hover:underline">
+                <a
+                  href={library.link.href}
+                  className="mt-auto pt-2 text-[12.5px] font-bold text-accent-ink hover:underline"
+                >
                   {library.link.label}
                 </a>
               </div>
@@ -158,7 +183,10 @@ function HomePage() {
                 <p className="card-lead line-clamp-3">{a.text}</p>
                 <div className="mt-auto flex items-center justify-between gap-2 border-t border-line-soft pt-3">
                   <span className="text-[12px] text-faint">{a.department}</span>
-                  <a href={articles.pdfHref} className="text-[12.5px] font-bold text-accent-ink hover:underline">
+                  <a
+                    href={articles.pdfHref}
+                    className="text-[12.5px] font-bold text-accent-ink hover:underline"
+                  >
                     {articles.pdfLabel}
                   </a>
                 </div>
@@ -200,7 +228,12 @@ function HomePage() {
 
       {/* Contact */}
       <section className="container-site section-gap">
-        <SectionHeading eyebrow={contact.eyebrow} title={contact.title} lead={contact.lead} watermark="مکاتبه" />
+        <SectionHeading
+          eyebrow={contact.eyebrow}
+          title={contact.title}
+          lead={contact.lead}
+          watermark="مکاتبه"
+        />
         <form className="panel grid gap-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="h-name">{contact.fields.name.label}</Label>
@@ -208,7 +241,13 @@ function HomePage() {
           </div>
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="h-email">{contact.fields.email.label}</Label>
-            <Input id="h-email" name="email" type="email" dir="ltr" placeholder={contact.fields.email.placeholder} />
+            <Input
+              id="h-email"
+              name="email"
+              type="email"
+              dir="ltr"
+              placeholder={contact.fields.email.placeholder}
+            />
           </div>
           <div className="flex flex-col gap-1.5 sm:col-span-2">
             <Label htmlFor="h-subject">{contact.fields.subject.label}</Label>
@@ -216,7 +255,11 @@ function HomePage() {
           </div>
           <div className="flex flex-col gap-1.5 sm:col-span-2">
             <Label htmlFor="h-message">{contact.fields.message.label}</Label>
-            <Textarea id="h-message" name="message" placeholder={contact.fields.message.placeholder} />
+            <Textarea
+              id="h-message"
+              name="message"
+              placeholder={contact.fields.message.placeholder}
+            />
           </div>
           <div className="sm:col-span-2">
             <button type="submit" className="btn-solid h-12 px-8 text-[14.5px]">

@@ -1,47 +1,40 @@
 import "@tanstack/react-start/server-only"
 
-import { neon } from "@neondatabase/serverless"
-import { drizzle as drizzleNeon } from "drizzle-orm/neon-http"
-import { drizzle as drizzlePostgres } from "drizzle-orm/node-postgres"
-import { Pool } from "pg"
+import { drizzle } from "drizzle-orm/mysql2"
+import mysql from "mysql2/promise"
 
 import { getDatabaseEnv } from "@/server/env.server"
 
 import { schema } from "./schema"
 
-type NeonDatabase = ReturnType<typeof createNeonDatabase>
-type PostgresDatabase = ReturnType<typeof createPostgresDatabase>
-
-let database: NeonDatabase | PostgresDatabase | undefined
-let pool: Pool | undefined
-
-function createNeonDatabase(connectionString: string) {
-  return drizzleNeon(neon(connectionString), { schema })
+/**
+ * One small connection pool per Node process. Hostinger shared plans cap
+ * concurrent MySQL connections per user, so the pool stays small.
+ */
+function createDatabase(connectionString: string) {
+  const pool = mysql.createPool({
+    uri: connectionString,
+    connectionLimit: 5,
+    waitForConnections: true,
+    enableKeepAlive: true,
+    charset: "utf8mb4",
+    timezone: "Z",
+  })
+  return { pool, db: drizzle(pool, { schema, mode: "default" }) }
 }
 
-function createPostgresDatabase(connectionString: string) {
-  pool ??= new Pool({ connectionString, max: 10 })
-  return drizzlePostgres(pool, { schema })
-}
+type Database = ReturnType<typeof createDatabase>["db"]
 
-export function getDatabase(): NeonDatabase | PostgresDatabase {
-  if (database) {
-    return database
-  }
+let instance: ReturnType<typeof createDatabase> | undefined
 
-  const env = getDatabaseEnv()
-  database =
-    env.DATABASE_DRIVER === "neon"
-      ? createNeonDatabase(env.DATABASE_URL)
-      : createPostgresDatabase(env.DATABASE_URL)
-
-  return database
+export function getDatabase(): Database {
+  instance ??= createDatabase(getDatabaseEnv().DATABASE_URL)
+  return instance.db
 }
 
 export async function closeDatabase(): Promise<void> {
-  if (pool) {
-    await pool.end()
-    pool = undefined
+  if (instance) {
+    await instance.pool.end()
+    instance = undefined
   }
-  database = undefined
 }

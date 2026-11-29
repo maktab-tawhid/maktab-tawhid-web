@@ -1,19 +1,18 @@
 import { z } from "zod"
 
-const booleanStringSchema = z
-  .enum(["true", "false"])
-  .default("false")
-  .transform((value) => value === "true")
-
+/**
+ * Environment contract. Production runs as a Node.js web app on Hostinger
+ * (Business or Cloud plan) with a Hostinger MySQL database; local development
+ * uses the MySQL service from compose.yaml.
+ */
 export const serverEnvSchema = z.object({
-  DATABASE_DRIVER: z.enum(["postgres", "neon"]).default("postgres"),
   DATABASE_URL: z.string().min(1).optional(),
-  S3_ENDPOINT: z.url().optional(),
-  S3_REGION: z.string().min(1).default("us-east-1"),
-  S3_BUCKET: z.string().min(3).max(63).optional(),
-  S3_ACCESS_KEY_ID: z.string().min(1).optional(),
-  S3_SECRET_ACCESS_KEY: z.string().min(1).optional(),
-  S3_FORCE_PATH_STYLE: booleanStringSchema,
+  /** Secret used to sign session cookies. At least 32 characters. */
+  AUTH_SECRET: z.string().min(32).optional(),
+  /** Public origin of the site, used for auth callbacks and links in emails. */
+  APP_URL: z.url().default("http://localhost:3000"),
+  /** Absolute directory for uploaded files. Must live outside the deployed app folder. */
+  MEDIA_ROOT: z.string().min(1).optional(),
 })
 
 export const publicEnvSchema = z.object({
@@ -21,34 +20,30 @@ export const publicEnvSchema = z.object({
   VITE_APP_URL: z.url().default("http://localhost:3000"),
 })
 
-export const databaseEnvSchema = serverEnvSchema
-  .pick({
-    DATABASE_DRIVER: true,
-    DATABASE_URL: true,
-  })
-  .extend({
-    DATABASE_URL: z.string().min(1),
-  })
+export const databaseEnvSchema = z.object({
+  DATABASE_URL: z
+    .string()
+    .min(1)
+    .refine(
+      (value) => /^mysql:\/\//.test(value),
+      "DATABASE_URL must be a mysql:// connection string",
+    ),
+})
 
-export const storageEnvSchema = serverEnvSchema
-  .pick({
-    S3_ENDPOINT: true,
-    S3_REGION: true,
-    S3_BUCKET: true,
-    S3_ACCESS_KEY_ID: true,
-    S3_SECRET_ACCESS_KEY: true,
-    S3_FORCE_PATH_STYLE: true,
-  })
-  .extend({
-    S3_BUCKET: z.string().min(3).max(63),
-    S3_ACCESS_KEY_ID: z.string().min(1),
-    S3_SECRET_ACCESS_KEY: z.string().min(1),
-  })
+export const authEnvSchema = z.object({
+  AUTH_SECRET: z.string().min(32),
+  APP_URL: z.url().default("http://localhost:3000"),
+})
+
+export const mediaEnvSchema = z.object({
+  MEDIA_ROOT: z.string().min(1),
+})
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>
 export type PublicEnv = z.infer<typeof publicEnvSchema>
 export type DatabaseEnv = z.infer<typeof databaseEnvSchema>
-export type StorageEnv = z.infer<typeof storageEnvSchema>
+export type AuthEnv = z.infer<typeof authEnvSchema>
+export type MediaEnv = z.infer<typeof mediaEnvSchema>
 
 export function parseServerEnv(source: Record<string, unknown>): ServerEnv {
   return serverEnvSchema.parse(source)
@@ -62,6 +57,10 @@ export function parseDatabaseEnv(source: Record<string, unknown>): DatabaseEnv {
   return databaseEnvSchema.parse(source)
 }
 
-export function parseStorageEnv(source: Record<string, unknown>): StorageEnv {
-  return storageEnvSchema.parse(source)
+export function parseAuthEnv(source: Record<string, unknown>): AuthEnv {
+  return authEnvSchema.parse(source)
+}
+
+export function parseMediaEnv(source: Record<string, unknown>): MediaEnv {
+  return mediaEnvSchema.parse(source)
 }

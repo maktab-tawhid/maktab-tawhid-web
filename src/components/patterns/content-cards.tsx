@@ -37,7 +37,15 @@ export function PostCard({ href, title, category, excerpt, meta, image, imageAlt
 }
 
 /** Flat outline card for archive grids (3danet .pa-card). */
-export function ArchiveCard({ href, title, category, excerpt, meta, image, imageAlt = "" }: CardBase) {
+export function ArchiveCard({
+  href,
+  title,
+  category,
+  excerpt,
+  meta,
+  image,
+  imageAlt = "",
+}: CardBase) {
   return (
     <a href={href} className="pa-card">
       {image ? (
@@ -96,7 +104,11 @@ export function ArchCard({
   return (
     <a href={href} className={cn("arch-card", `tone-${tone}`)}>
       <span className="arch">
-        {image ? <img src={image} alt="" loading="lazy" /> : <span className="arch-init">{initial}</span>}
+        {image ? (
+          <img src={image} alt="" loading="lazy" />
+        ) : (
+          <span className="arch-init">{initial}</span>
+        )}
       </span>
       <span className="arch-name">{name}</span>
       {field ? <span className="arch-field">{field}</span> : null}

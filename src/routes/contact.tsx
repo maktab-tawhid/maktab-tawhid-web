@@ -36,7 +36,13 @@ function ContactPage() {
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="c-email">{form.fields.email.label}</Label>
-              <Input id="c-email" name="email" type="email" dir="ltr" placeholder={form.fields.email.placeholder} />
+              <Input
+                id="c-email"
+                name="email"
+                type="email"
+                dir="ltr"
+                placeholder={form.fields.email.placeholder}
+              />
             </div>
           </div>
           <div className="flex flex-col gap-1.5">

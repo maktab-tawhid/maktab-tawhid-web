@@ -25,6 +25,13 @@ Files ending in `.server.ts` are server-only. Browser-facing components must imp
 
 Database and object-storage clients are created lazily. This keeps secrets out of browser bundles and allows builds and UI-only tests to run without live infrastructure.
 
-## Deferred decisions
+## Accounts and access (milestone 1)
 
-Authentication, session storage, CMS entities, publication state machines, and media metadata tables will be designed with their feature requirements. The access module deliberately exposes provider-neutral roles and permissions so a future authentication adapter can be added without rewriting authorization policy.
+- Better Auth (`src/server/auth/auth.server.ts`) stores users and sessions in MySQL through Drizzle; its HTTP endpoints live at `/api/auth/*`.
+- Roles are `researcher`, `supervisor`, `admin`; status is `pending`, `active`, `rejected`, `disabled` (`src/modules/access`). Only active accounts hold permissions.
+- Public signup can only choose researcher or supervisor and always starts pending (`sanitizeSignup`). Pending, rejected and disabled users cannot get a session.
+- The root route loads the current user into router context; `/admin` redirects signed-out visitors to `/auth`.
+- Every dashboard server function calls `requireActor(permission)`, which re-reads the session from the request. Route guards decide only what renders.
+- The first admin is created with `pnpm db:seed-admin`; later admins are created from the dashboard (milestone 2).
+
+Content tables, file storage on disk and email arrive in milestones 2–3.

@@ -25,7 +25,8 @@ const buttonVariants = cva(
         ghost: "rounded-bubble-s text-body hover:bg-line-soft hover:text-ink",
         icon: "rounded-bubble-s border border-line bg-surface font-normal text-body hover:border-accent hover:bg-accent-soft hover:text-accent-ink",
         inverse: "rounded-pill bg-white text-navy-2 hover:bg-accent-soft",
-        "inverse-outline": "rounded-pill border border-white/40 text-white hover:border-white hover:bg-white/12",
+        "inverse-outline":
+          "rounded-pill border border-white/40 text-white hover:border-white hover:bg-white/12",
         destructive: "rounded-pill bg-danger text-white hover:opacity-90",
       },
       size: {

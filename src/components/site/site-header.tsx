@@ -1,15 +1,18 @@
-import { UserRound } from "lucide-react"
-
+import { can } from "@/modules/access"
+import type { SessionUser } from "@/modules/auth"
 import { authNav, mainNav } from "@/modules/content"
 
 import { Logo } from "./logo"
+import { SignOutButton } from "./sign-out-button"
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`)
 }
 
+type SiteHeaderProps = Readonly<{ pathname?: string; currentUser?: SessionUser | null }>
+
 /** 66px translucent sticky header with the old site's eight navigation items. */
-export function SiteHeader({ pathname = "/" }: Readonly<{ pathname?: string }>) {
+export function SiteHeader({ pathname = "/", currentUser = null }: SiteHeaderProps) {
   return (
     <header className="site-top">
       <div className="site-top-in">
@@ -26,13 +29,27 @@ export function SiteHeader({ pathname = "/" }: Readonly<{ pathname?: string }>) 
           ))}
         </nav>
         <div className="site-actions">
-          <a
-            href={authNav.href}
-            className="icon-btn w-auto gap-1.5 px-3 text-meta font-bold max-sm:w-[38px] max-sm:px-0"
-          >
-            <UserRound className="size-[18px]" aria-hidden="true" />
-            <span className="max-sm:sr-only">{authNav.label}</span>
-          </a>
+          {currentUser ? (
+            <>
+              {can(currentUser, "dashboard:access") ? (
+                <a href="/admin" className="icon-btn w-auto gap-1.5 px-3 text-meta font-bold">
+                  داشبورد
+                </a>
+              ) : (
+                <span className="max-w-40 truncate text-meta font-bold text-body max-sm:hidden">
+                  {currentUser.name}
+                </span>
+              )}
+              <SignOutButton className="icon-btn w-auto px-3 text-meta" />
+            </>
+          ) : (
+            <a
+              href={authNav.href}
+              className="icon-btn w-auto gap-1.5 px-3 text-meta font-bold max-sm:w-[38px] max-sm:px-0"
+            >
+              <span className="max-sm:sr-only">{authNav.label}</span>
+            </a>
+          )}
         </div>
       </div>
       <span className="read-progress" aria-hidden="true" />

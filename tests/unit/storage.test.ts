@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest"
 
 import { storageObjectKeySchema, uploadFileSchema } from "@/modules/media"
-import { parseStorageEnv } from "@/server/env"
-import { buildS3ClientConfig } from "@/server/storage/s3-config"
 
 describe("media storage validation", () => {
   it("accepts safe media object keys", () => {
@@ -38,26 +36,5 @@ describe("media storage validation", () => {
         sizeBytes: 101 * 1024 * 1024,
       }),
     ).toThrow()
-  })
-
-  it("builds an S3-compatible client configuration without network access", () => {
-    const env = parseStorageEnv({
-      S3_ENDPOINT: "http://localhost:9000",
-      S3_REGION: "us-east-1",
-      S3_BUCKET: "maktab-tawhid-media",
-      S3_ACCESS_KEY_ID: "local-key",
-      S3_SECRET_ACCESS_KEY: "local-secret",
-      S3_FORCE_PATH_STYLE: "true",
-    })
-
-    expect(buildS3ClientConfig(env)).toEqual({
-      region: "us-east-1",
-      endpoint: "http://localhost:9000",
-      forcePathStyle: true,
-      credentials: {
-        accessKeyId: "local-key",
-        secretAccessKey: "local-secret",
-      },
-    })
   })
 })

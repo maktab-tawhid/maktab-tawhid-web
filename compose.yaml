@@ -1,53 +1,32 @@
 name: maktab-tawhid
 
+# Local services that mirror production on Hostinger:
+# MySQL (Hostinger provides MySQL/MariaDB) and Mailpit to catch outgoing email.
 services:
-  postgres:
-    image: postgres:18-alpine
+  mysql:
+    image: mysql:8.4
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-maktab_tawhid}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-maktab_tawhid}
-      POSTGRES_DB: ${POSTGRES_DB:-maktab_tawhid}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-maktab_tawhid}
+      MYSQL_USER: ${MYSQL_USER:-maktab_tawhid}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-maktab_tawhid}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local-development-only}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     ports:
-      - "5432:5432"
+      - "3306:3306"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test:
+        ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p$${MYSQL_ROOT_PASSWORD}"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - mysql-data:/var/lib/mysql
 
-  minio:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-maktab_tawhid}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-local-development-only}
+  mailpit:
+    image: axllent/mailpit:v1.27
     ports:
-      - "9000:9000"
-      - "9001:9001"
-    healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-    volumes:
-      - minio-data:/data
-
-  minio-init:
-    image: minio/mc:latest
-    depends_on:
-      minio:
-        condition: service_healthy
-    entrypoint: >
-      /bin/sh -c "
-      mc alias set local http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD};
-      mc mb --ignore-existing local/maktab-tawhid-media;
-      "
-    environment:
-      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-maktab_tawhid}
-      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-local-development-only}
+      - "1025:1025"
+      - "8025:8025"
 
 volumes:
-  postgres-data:
-  minio-data:
+  mysql-data:

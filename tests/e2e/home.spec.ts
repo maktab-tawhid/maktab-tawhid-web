@@ -14,7 +14,10 @@ test("server-renders the Dari RTL document", async ({ page, request }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "fa-AF")
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl")
   await expect(
-    page.getByRole("heading", { level: 1, name: "پایگاه رسمی نشر و اشاعۀ آثار علمی و معرفتی مکتب توحید" }),
+    page.getByRole("heading", {
+      level: 1,
+      name: "پایگاه رسمی نشر و اشاعۀ آثار علمی و معرفتی مکتب توحید",
+    }),
   ).toBeVisible()
 })
 
@@ -49,10 +52,34 @@ test("uses RTL direction and supports keyboard navigation", async ({ page }) => 
 })
 
 test("serves every migrated page", async ({ request }) => {
-  for (const path of ["/savanih", "/mahdaviat", "/library", "/articles", "/articles/1", "/prayer", "/contact", "/auth"]) {
+  for (const path of [
+    "/savanih",
+    "/mahdaviat",
+    "/library",
+    "/articles",
+    "/articles/1",
+    "/prayer",
+    "/contact",
+    "/auth",
+  ]) {
     const res = await request.get(path)
     expect(res.ok(), path).toBeTruthy()
   }
+})
+
+test("keeps the dashboard behind sign-in", async ({ page }) => {
+  await page.goto("/admin")
+  await expect(page).toHaveURL(/\/auth$/)
+  await page.goto("/admin/approvals")
+  await expect(page).toHaveURL(/\/auth$/)
+})
+
+test("never offers the admin role on signup", async ({ page }) => {
+  await page.goto("/auth")
+  await page.getByRole("tab", { name: "ایجاد حساب پژوهشگر" }).click()
+  const roles = page.getByRole("radio")
+  await expect(roles).toHaveCount(2)
+  await expect(page.getByRole("radio", { name: /مدیر/ })).toHaveCount(0)
 })
 
 test("health endpoint returns the public contract", async ({ request }) => {

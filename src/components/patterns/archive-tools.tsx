@@ -42,19 +42,27 @@ export function ArchiveTools({
             onChange={(e) => onQueryChange?.(e.target.value)}
           />
         </label>
-        <div className="seg" role="group" aria-label="مرتب‌سازی">
-          <button type="button" aria-pressed={sort === "newest"} onClick={() => onSortChange?.("newest")}>
+        <fieldset className="seg m-0 min-w-0" aria-label="مرتب‌سازی">
+          <button
+            type="button"
+            aria-pressed={sort === "newest"}
+            onClick={() => onSortChange?.("newest")}
+          >
             <Clock className="size-3.5" aria-hidden="true" />
             تازه‌ترین
           </button>
-          <button type="button" aria-pressed={sort === "popular"} onClick={() => onSortChange?.("popular")}>
+          <button
+            type="button"
+            aria-pressed={sort === "popular"}
+            onClick={() => onSortChange?.("popular")}
+          >
             <Flame className="size-3.5" aria-hidden="true" />
             پربازدیدترین
           </button>
-        </div>
+        </fieldset>
       </div>
       {tabs?.length ? (
-        <div className="tabs" role="group" aria-label="دسته‌بندی">
+        <fieldset className="m-0 min-w-0 border-0 p-0 tabs" aria-label="دسته‌بندی">
           {tabs.map((t) => (
             <button
               key={t.value}
@@ -67,7 +75,7 @@ export function ArchiveTools({
               {t.count !== undefined ? <b>{toFaDigits(t.count)}</b> : null}
             </button>
           ))}
-        </div>
+        </fieldset>
       ) : null}
     </div>
   )

@@ -1,2 +1,15 @@
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: true
+permissions:
+  "@tanstack/react-router":
+    skills: [router-query, migrate-from-react-router, react-router]
+  "@tanstack/react-start":
+    skills: [migrate-from-nextjs, react-start]
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills
+    - .cursor/skills
+    - .gemini/skills
+    - .github/skills

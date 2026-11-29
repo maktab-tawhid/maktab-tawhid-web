@@ -53,7 +53,8 @@ export const footer = {
 export const chat = {
   title: "پاسخگویی مستقیم مکتب توحید",
   subtitle: "بخش پاسخ به سوالات علمی و اعتقادی",
-  welcome: "السلام علیکم! به پایگاه علمی مکتب توحید خوش آمدید. چگونه می‌توانیم در این پایگاه پژوهشی راهنمایی‌تان کنیم؟",
+  welcome:
+    "السلام علیکم! به پایگاه علمی مکتب توحید خوش آمدید. چگونه می‌توانیم در این پایگاه پژوهشی راهنمایی‌تان کنیم؟",
   placeholder: "سوال خود را بنویسید...",
   send: "ارسال",
   reply: "پیام علمی شما دریافت شد. دبیرخانه مکتب توحید به زودی با شما مکاتبه خواهد کرد.",
@@ -66,7 +67,8 @@ export const home = {
     eyebrow: "MAKTAB TAWHID",
     title: "پایگاه رسمی نشر و اشاعۀ آثار علمی و معرفتی مکتب توحید",
     lead: "مرجع تبیین، تحلیل و ارائۀ منظم پژوهش‌های تخصصی، نوشتارهای علمی و کلامی با تکیه بر بنیادهای اصیل معرفت‌شناختی.",
-    image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&q=80&w=1600",
+    image:
+      "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&q=80&w=1600",
     imageAlt: "پایگاه رسمی نشر و اشاعۀ آثار علمی و معرفتی مکتب توحید",
     primary: { href: "/savanih", label: "آشنایی با سوانح علمی" },
     secondary: { href: "/mahdaviat", label: "دانلود مجله هفتگی" },
@@ -85,10 +87,17 @@ export const home = {
       "تلاش همیشگی این پایگاه بر این است تا بستری مطمئن و مستند برای انتقال تجارب علمی به نسل جدید دانشجویان و پژوهشگران ایجاد کند و مآخذ اصیل مذهبی و عقلی را فراتر از برداشت‌های سطحی، بازخوانی نماید.",
     ],
     points: [
-      { title: "اصالت پژوهشی و روش علمی", text: "تعهد همیشگی به نشر مکتوبات بر اساس ارجاعات علمی تایید شده." },
-      { title: "روابط گسترده آکادمیک", text: "ایجاد پل‌های ارتباطی پویا میان حوزه‌های علمیه و دپارتمان‌های دانشگاهی." },
+      {
+        title: "اصالت پژوهشی و روش علمی",
+        text: "تعهد همیشگی به نشر مکتوبات بر اساس ارجاعات علمی تایید شده.",
+      },
+      {
+        title: "روابط گسترده آکادمیک",
+        text: "ایجاد پل‌های ارتباطی پویا میان حوزه‌های علمیه و دپارتمان‌های دانشگاهی.",
+      },
     ],
-    image: "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&q=80&w=600",
+    image:
+      "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&q=80&w=600",
     imageAlt: "مکتب توحید",
   },
   journal: {
@@ -101,7 +110,8 @@ export const home = {
         number: "شمارۀ مسلسل ۲۴",
         title: "ابعاد کلامی مهدویت در متون مرجع",
         text: "بررسی جامع و تخصصی براهین فلسفی و نقلی پیرامون غایت‌شناسی آفرینش و منجی‌گرایی ملل.",
-        cover: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400",
+        cover:
+          "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400",
         coverAlt: "جلد مجله مهدویت شماره جدید",
         link: { href: "/mahdaviat", label: "مشاهده آرشیو مهدویت" },
       },
@@ -109,7 +119,8 @@ export const home = {
         number: "شمارۀ مسلسل ۲۳",
         title: "جامعه‌سازی و بستر تمدنی انتظار",
         text: "تحلیل شاخص‌های اساسی جامعه‌شناختی امت منتظر در رویارویی با استانداردهای مدرنیته.",
-        cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400",
+        cover:
+          "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400",
         coverAlt: "جلد مجله مهدویت شماره ۲۳",
         link: { href: "/mahdaviat", label: "دانلود فایل PDF" },
       },
@@ -117,7 +128,8 @@ export const home = {
         number: "شمارۀ مسلسل ۲۲",
         title: "مسائل مستحدثه و پویایی کلام شیعی",
         text: "پاسخ‌های روش‌مند به شبهات جدید الحادی پیرامون غیبت و ساختار سنتی مرجعیت دینی.",
-        cover: "https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&q=80&w=400",
+        cover:
+          "https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&q=80&w=400",
         coverAlt: "جلد مجله مهدویت شماره ۲۲",
         link: { href: "/mahdaviat", label: "دانلود فایل PDF" },
       },
@@ -125,7 +137,8 @@ export const home = {
         number: "شمارۀ مسلسل ۲۱",
         title: "عدالت جهانی از منظر مکاتب توحیدی",
         text: "نوشتار تطبیقی بررسی فلسفۀ غایی عدالت و موعودباوری در بین ادیان ابراهیمی.",
-        cover: "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=400",
+        cover:
+          "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=400",
         coverAlt: "جلد مجله مهدویت شماره ۲۱",
         link: { href: "/mahdaviat", label: "دانلود فایل PDF" },
       },
@@ -140,21 +153,24 @@ export const home = {
         title: "اساسات معرفت‌شناسی در تفکر توحیدی",
         byline: "تألیف: بورد علمی مکتب",
         text: "بررسی ساختاری مبانی عقلانی شناخت و ارتباط وثیق آن با متافیزیک توحیدمحور.",
-        cover: "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&q=80&w=300",
+        cover:
+          "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?auto=format&fit=crop&q=80&w=300",
         coverAlt: "جلد کتاب اساسات معرفت شناسی",
       },
       {
         title: "عقل و وحی در ترازوی سنجش کلامی",
         byline: "اثر: استاد راهنمای مکتب",
         text: "رساله‌ای فلسفی-کلامی در تبیین تساوق عقل سلیم با هدایت معصومانه وحی الهی.",
-        cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=300",
+        cover:
+          "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=300",
         coverAlt: "جلد کتاب عقل و وحی",
       },
       {
         title: "تمدن نوین اسلامی و افق‌های آینده",
         byline: "اثر: جمعی از پژوهشگران",
         text: "واکاوی مؤلفه‌های مادی و معنوی لازم جهت شکوفایی تمدن پویای توحیدی در قرن جدید.",
-        cover: "https://images.unsplash.com/photo-1531988042231-d39a9cc12a9a?auto=format&fit=crop&q=80&w=300",
+        cover:
+          "https://images.unsplash.com/photo-1531988042231-d39a9cc12a9a?auto=format&fit=crop&q=80&w=300",
         coverAlt: "جلد کتاب تمدن نوین",
       },
     ],
@@ -206,7 +222,10 @@ export const home = {
       name: { label: "نام و نام خانوادگی", placeholder: "مثال: دکتور احمدی" },
       email: { label: "ایمیل آدرس شما", placeholder: "name@domain.com" },
       subject: { label: "عنوان موضوع", placeholder: "موضوع مکاتبه یا طرح پیشنهادی علمی" },
-      message: { label: "محتوای پیام", placeholder: "پیام خود را با خط خوانا و ادبیات رسمی تحریر نمایید..." },
+      message: {
+        label: "محتوای پیام",
+        placeholder: "پیام خود را با خط خوانا و ادبیات رسمی تحریر نمایید...",
+      },
     },
     submit: "ارسال پیام رسمی",
   },
@@ -239,7 +258,8 @@ export const savanih = {
     {
       name: "استاد ابوبکر توحیدی",
       role: "بنیان‌گذار و مدرس ارشد کلام عقلی",
-      image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=400",
+      image:
+        "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=400",
       bio: "استاد ارشد و پایه‌گذار حرکت علمی مکتب توحید. ایشان تحصیلات عالی خویش را در رشته‌های کلام اسلامی، فلسفه و اصول فقه به کمال رسانیده و بیش از دو دهه از عمر خویش را وقف تدریس و تربیت فضلای حوزه و دانشگاه نموده‌اند. ایشان از ارکان تبیین اندیشه روش‌شناختی معاصر در افغانستان می‌باشند.",
       education: [
         { years: "۱۳۸۹ - ۱۳۹۳", text: "فراغت از دورۀ دکتورا (PhD) در رشتۀ فلسفه و کلام اسلامی" },
@@ -255,10 +275,14 @@ export const savanih = {
     {
       name: "دکتور سید محمد سجادی",
       role: "رئیس دیپارتمنت فلسفه مضاف و معرفت‌شناسی",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400",
+      image:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=400",
       bio: "دکتور سجادی از پژوهشگران مطرح معاصر در حوزۀ هرمنوتیک و معرفت‌شناسی تطبیقی است. ایشان پس از تکمیل تحصیلات خود در کابل و خارج از کشور، به عنوان رئیس دیپارتمنت فلسفه در بورد علمی مکتب توحید به تحقیق و تألیف مشغول گشته‌اند.",
       education: [
-        { years: "۱۳۹۱ - ۱۳۹۵", text: "اخذ مدارج دکتورا در هرمنوتیک تطبیقی و فلسفه غرب از دانشگاه کابل" },
+        {
+          years: "۱۳۹۱ - ۱۳۹۵",
+          text: "اخذ مدارج دکتورا در هرمنوتیک تطبیقی و فلسفه غرب از دانشگاه کابل",
+        },
         { years: "۱۳۸۷ - ۱۳۸۹", text: "دریافت سند ماستری فلسفه اسلامی با تمرکز بر نظریات ملاصدرا" },
       ],
       duties: [
@@ -270,10 +294,14 @@ export const savanih = {
     {
       name: "استاد خواجه حامد هروی",
       role: "مدرس خارج کلام و تاریخ اندیشۀ اسلامی",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400",
+      image:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=400",
       bio: "استاد هروی متخصص تاریخ فکری اندیشۀ کلامی و مذاهب اسلامی می‌باشند. تدریس شیوا، بررسی ریشه‌ای منازعات کلامی و تالیفات متعدد ایشان در تاریخ اندیشه، بستری بی‌نظیر برای پویایی شاگردان مکتب توحید فراهم ساخته است.",
       education: [
-        { years: "۱۳۸۵ - ۱۳۹۲", text: "طی دوره‌های عالی خارج فقه و کلام در حوزات علمیه هرات و نجف اشرف" },
+        {
+          years: "۱۳۸۵ - ۱۳۹۲",
+          text: "طی دوره‌های عالی خارج فقه و کلام در حوزات علمیه هرات و نجف اشرف",
+        },
         { years: "۱۳۸۰ - ۱۳۸۴", text: "کسب درجۀ لیسانس کلام و معارف از پوهنتون هرات" },
       ],
       duties: [
@@ -302,7 +330,8 @@ export const mahdaviat = {
       "نقش انتظار سازنده در تکوین تمدن نوین غایی - پژوهش دیپارتمنت کلام مضاف",
       "روش‌شناسی پاسخ به شبهات معاصر کلام تطبیقی - نوشتار استاد هروی",
     ],
-    cover: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400",
+    cover:
+      "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&q=80&w=400",
     coverAlt: "ابعاد کلامی مهدویت در متون مرجع",
     download: { href: "#", label: "دانلود مستقیم نسخۀ PDF (۵.۴ مگابایت)" },
     references: { href: "#", label: "مطالعۀ آنلاین فهرست مراجع علمی" },
@@ -320,7 +349,8 @@ export const mahdaviat = {
       date: "حوت ۱۴۰۲",
       title: "جامعه‌سازی و بستر تمدنی انتظار",
       text: "بررسی شاخص‌های مدنی جامعه منتظر و تحلیل رویکردهای همگرایی تمدن‌های نوین در جهان اسلام به عنوان یکی از پایه‌های اساسی پیش‌نیاز ظهور مصلح جهانی.",
-      cover: "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400",
+      cover:
+        "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&q=80&w=400",
     },
     {
       category: "kalam",
@@ -328,7 +358,8 @@ export const mahdaviat = {
       date: "دلو ۱۴۰۲",
       title: "مسائل مستحدثه و پویایی کلام شیعی",
       text: "پاسخ‌های اصولی و عقلانی کلامی به شبهات نوظهور پیرامون طول عمر شریف منجی، تبیین فلسفی کیفیت غیبت کبرا و نقش مرجعیت دینی در عصر غیبت.",
-      cover: "https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&q=80&w=400",
+      cover:
+        "https://images.unsplash.com/photo-1474932430478-367dbb6832c1?auto=format&fit=crop&q=80&w=400",
     },
     {
       category: "kalam",
@@ -336,7 +367,8 @@ export const mahdaviat = {
       date: "جدی ۱۴۰۲",
       title: "عدالت جهانی از منظر مکاتب توحیدی",
       text: "جستار تطبیقی بررسی فلسفۀ غایی برپایی صلح کل در فرجام ادیان ابراهیمی و مطابقت آن با آموزه اصیل غیبت و ظهور منجی در مذهب جعفری.",
-      cover: "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=400",
+      cover:
+        "https://images.unsplash.com/photo-1532012197267-da84d127e765?auto=format&fit=crop&q=80&w=400",
     },
   ],
   downloadLabel: "دانلود نسخه PDF",
@@ -546,7 +578,10 @@ export const contact = {
       name: { label: "نام و نام خانوادگی", placeholder: "مثال: دکتور احمدی" },
       email: { label: "آدرس ایمیل شما", placeholder: "name@domain.com" },
       subject: { label: "عنوان موضوع پیام", placeholder: "موضوع کلی مکاتبه علمی شما" },
-      message: { label: "محتوا و متن پیام", placeholder: "پیام خود را در این بخش به زبان رسمی تحریر نمایید..." },
+      message: {
+        label: "محتوا و متن پیام",
+        placeholder: "پیام خود را در این بخش به زبان رسمی تحریر نمایید...",
+      },
     },
     submit: "ارسال پیام رسمی",
   },
@@ -585,9 +620,27 @@ export const auth = {
     name: { label: "نام و نام خانوادگی", placeholder: "مثال: دکتور احمدی" },
     email: { label: "آدرس ایمیل آکادمیک یا شخصی", placeholder: "name@domain.com" },
     password: { label: "تعیین رمز عبور", placeholder: "حداقل ۸ کاراکتر به همراه نماد" },
-    terms: "قوانین، آیین‌نامه نشر آثار و حریم خصوصی فعالیت پژوهشی در پایگاه علمی مکتب توحید را می‌پذیرم.",
+    terms:
+      "قوانین، آیین‌نامه نشر آثار و حریم خصوصی فعالیت پژوهشی در پایگاه علمی مکتب توحید را می‌پذیرم.",
     submit: "ثبت‌نام و ایجاد حساب کاربری",
+    // Added for the dashboard requirement §1 (role choice + approval).
+    roleLabel: "نقش شما",
+    roles: {
+      researcher: { label: "محقق", hint: "مطالعه و دانلود آثار ویژهٔ اعضا" },
+      supervisor: { label: "ناظر", hint: "نظارت بر پیام‌ها و فعالیت‌های پایگاه" },
+    },
+    success: "ثبت‌نام شما انجام شد. حساب پس از بررسی و تأیید مدیر فعال می‌شود.",
   },
+  errors: {
+    ACCOUNT_PENDING: "حساب شما هنوز در انتظار تأیید مدیر است.",
+    ACCOUNT_REJECTED: "درخواست ثبت‌نام شما رد شده است. برای پیگیری با دبیرخانه تماس بگیرید.",
+    ACCOUNT_DISABLED: "حساب شما غیرفعال شده است. برای پیگیری با دبیرخانه تماس بگیرید.",
+    INVALID_EMAIL_OR_PASSWORD: "ایمیل یا رمز عبور نادرست است.",
+    USER_ALREADY_EXISTS: "با این ایمیل قبلاً حساب ساخته شده است.",
+    PASSWORD_TOO_SHORT: "رمز عبور باید حداقل ۸ کاراکتر باشد.",
+    generic: "مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
+  },
+  pending: "در حال ارسال…",
   footnote: "سامانه متمرکز کاربران | © کلیه حقوق متعلق به پایگاه مکتب توحید است.",
   aside: {
     eyebrow: "SCHOLASTIC PORTAL",

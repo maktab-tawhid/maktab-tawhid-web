@@ -21,11 +21,15 @@ export function CitationModal({
         <div className="flex flex-col gap-4">
           <div>
             <p className="text-meta font-bold">{short ? t.apaLabelShort : t.apaLabel}</p>
-            <p className="mt-1.5 rounded-s bg-paper p-3 text-[13.5px] leading-[2] text-body select-all">{c.apa}</p>
+            <p className="mt-1.5 rounded-s bg-paper p-3 text-[13.5px] leading-[2] text-body select-all">
+              {c.apa}
+            </p>
           </div>
           <div>
             <p className="text-meta font-bold">{short ? t.chicagoLabelShort : t.chicagoLabel}</p>
-            <p className="mt-1.5 rounded-s bg-paper p-3 text-[13.5px] leading-[2] text-body select-all">{c.chicago}</p>
+            <p className="mt-1.5 rounded-s bg-paper p-3 text-[13.5px] leading-[2] text-body select-all">
+              {c.chicago}
+            </p>
           </div>
         </div>
       ) : null}

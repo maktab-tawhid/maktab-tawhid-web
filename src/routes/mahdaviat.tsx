@@ -65,7 +65,10 @@ function MahdaviatPage() {
       {/* Archive */}
       <section className="container-site section-gap">
         <SectionHeading title={mahdaviat.archiveTitle} watermark="آرشیو" />
-        <div className="tabs mb-6" role="group" aria-label={mahdaviat.archiveTitle}>
+        <fieldset
+          className="m-0 min-w-0 border-0 p-0 tabs mb-6"
+          aria-label={mahdaviat.archiveTitle}
+        >
           {mahdaviat.filters.map((f) => (
             <button
               key={f.value}
@@ -77,11 +80,16 @@ function MahdaviatPage() {
               {f.label}
             </button>
           ))}
-        </div>
+        </fieldset>
         <div className="grid-3">
           {issues.map((is) => (
             <article key={is.number} className="pa-card">
-              <img src={is.cover} alt={is.title} loading="lazy" className="aspect-[16/9] w-full object-cover" />
+              <img
+                src={is.cover}
+                alt={is.title}
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover"
+              />
               <div className="card-body">
                 <div className="flex items-center justify-between gap-2">
                   <span className="card-cat">{is.number}</span>
@@ -89,10 +97,15 @@ function MahdaviatPage() {
                 </div>
                 <h3 className="card-title">{is.title}</h3>
                 <p className="mt-1.5 text-[12.75px] leading-[1.9] text-body">{is.text}</p>
-                <a href="#" className="btn-more mt-auto w-fit translate-y-1">
+                {/* PDF files are attached in milestone 3 */}
+                <button
+                  type="button"
+                  disabled
+                  className="btn-more mt-auto w-fit translate-y-1 disabled:opacity-60"
+                >
                   <Download className="size-3.5" aria-hidden="true" />
                   {mahdaviat.downloadLabel}
-                </a>
+                </button>
               </div>
             </article>
           ))}

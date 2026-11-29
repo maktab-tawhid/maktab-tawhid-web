@@ -1,15 +1,32 @@
-export const roles = ["admin", "editor", "author"] as const
-
+/**
+ * Roles and permissions for the v1 dashboard (requirement §1, scope review G1).
+ *
+ * - researcher (محقق): member; reads members-only content and submits
+ *   articles for admin review (kept from the old site, confirmed 30 Nov).
+ * - supervisor (ناظر): member; reads members-only content and, read-only,
+ *   the dashboard overview and the messages inbox.
+ * - admin (مدیر): everything. Never offered on the signup form.
+ */
+export const roles = ["researcher", "supervisor", "admin"] as const
 export type Role = (typeof roles)[number]
 
+/** Roles a visitor may choose when signing up. */
+export const signupRoles = ["researcher", "supervisor"] as const satisfies readonly Role[]
+export type SignupRole = (typeof signupRoles)[number]
+
+export const accountStatuses = ["pending", "active", "rejected", "disabled"] as const
+export type AccountStatus = (typeof accountStatuses)[number]
+
 export const permissions = [
-  "content:read",
-  "content:create",
-  "content:update:own",
-  "content:update:any",
-  "content:publish",
-  "media:manage",
+  "members:read",
+  /** Send an article for review; it goes live only after an admin approves it. */
+  "articles:submit",
+  "dashboard:access",
+  "messages:read",
+  "messages:manage",
+  "chat:reply",
   "users:manage",
+  "content:manage",
   "settings:manage",
 ] as const
 
@@ -17,29 +34,14 @@ export type Permission = (typeof permissions)[number]
 
 export interface Actor {
   id: string
-  roles: readonly Role[]
-}
-
-export interface AuthorizationContext {
-  ownerId?: string
-}
-
-export interface AuthorizationPolicy {
-  can(actor: Actor | null, permission: Permission, context?: AuthorizationContext): boolean
-  require(actor: Actor | null, permission: Permission, context?: AuthorizationContext): void
+  role: Role
+  status: AccountStatus
 }
 
 const rolePermissions = {
   admin: permissions,
-  editor: [
-    "content:read",
-    "content:create",
-    "content:update:own",
-    "content:update:any",
-    "content:publish",
-    "media:manage",
-  ],
-  author: ["content:read", "content:create", "content:update:own", "media:manage"],
+  supervisor: ["members:read", "dashboard:access", "messages:read"],
+  researcher: ["members:read", "articles:submit"],
 } as const satisfies Record<Role, readonly Permission[]>
 
 export class AuthorizationError extends Error {
@@ -51,37 +53,48 @@ export class AuthorizationError extends Error {
   }
 }
 
-export function can(
-  actor: Actor | null,
-  permission: Permission,
-  context: AuthorizationContext = {},
-): boolean {
-  if (!actor) {
-    return false
-  }
-
-  if (permission === "content:update:own" && (!context.ownerId || context.ownerId !== actor.id)) {
-    return actor.roles.some((role) =>
-      (rolePermissions[role] as readonly Permission[]).includes("content:update:any"),
-    )
-  }
-
-  return actor.roles.some((role) =>
-    (rolePermissions[role] as readonly Permission[]).includes(permission),
-  )
+export function isRole(value: unknown): value is Role {
+  return typeof value === "string" && (roles as readonly string[]).includes(value)
 }
 
-export function requirePermission(
-  actor: Actor | null,
-  permission: Permission,
-  context?: AuthorizationContext,
-): void {
-  if (!can(actor, permission, context)) {
+export function isSignupRole(value: unknown): value is SignupRole {
+  return typeof value === "string" && (signupRoles as readonly string[]).includes(value)
+}
+
+export function isAccountStatus(value: unknown): value is AccountStatus {
+  return typeof value === "string" && (accountStatuses as readonly string[]).includes(value)
+}
+
+/** Only active accounts hold any permission; pending, rejected and disabled hold none. */
+export function can(actor: Actor | null | undefined, permission: Permission): boolean {
+  if (actor?.status !== "active") return false
+  return (rolePermissions[actor.role] as readonly Permission[]).includes(permission)
+}
+
+export function requirePermission(actor: Actor | null | undefined, permission: Permission): void {
+  if (!can(actor, permission)) {
     throw new AuthorizationError(permission)
   }
 }
 
-export const authorizationPolicy: AuthorizationPolicy = {
-  can,
-  require: requirePermission,
+export function permissionsFor(actor: Actor | null | undefined): Permission[] {
+  return permissions.filter((p) => can(actor, p))
+}
+
+/** Where a user lands after signing in. */
+export function homePathFor(actor: Actor | null | undefined): "/admin" | "/" {
+  return can(actor, "dashboard:access") ? "/admin" : "/"
+}
+
+export const roleLabels: Record<Role, string> = {
+  researcher: "محقق",
+  supervisor: "ناظر",
+  admin: "مدیر",
+}
+
+export const statusLabels: Record<AccountStatus, string> = {
+  pending: "در انتظار تأیید",
+  active: "فعال",
+  rejected: "رد شده",
+  disabled: "غیرفعال",
 }

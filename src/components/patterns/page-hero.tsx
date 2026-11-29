@@ -17,7 +17,17 @@ type PageHeroProps = Readonly<{
 }>
 
 /** Navy section hero shared by every inner page (3danet .pm-hero anatomy). */
-export function PageHero({ breadcrumb, kicker, title, lead, stats, watermark, art, actions, children }: PageHeroProps) {
+export function PageHero({
+  breadcrumb,
+  kicker,
+  title,
+  lead,
+  stats,
+  watermark,
+  art,
+  actions,
+  children,
+}: PageHeroProps) {
   return (
     <section className="page-hero">
       {watermark ? (

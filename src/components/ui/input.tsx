@@ -16,7 +16,12 @@ function Input({ className, type = "text", ...props }: InputHTMLAttributes<HTMLI
 }
 
 function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className={cn(fieldBase, "min-h-32 resize-y py-2.5 leading-[1.9]", className)} {...props} />
+  return (
+    <textarea
+      className={cn(fieldBase, "min-h-32 resize-y py-2.5 leading-[1.9]", className)}
+      {...props}
+    />
+  )
 }
 
 function Label({ className, ...props }: LabelHTMLAttributes<HTMLLabelElement>) {

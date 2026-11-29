@@ -23,7 +23,7 @@
   src: url("/fonts/KalamehWebFaNum-Regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
 }
 
 @font-face {
@@ -31,7 +31,7 @@
   src: url("/fonts/KalamehWebFaNum-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
 }
 
 @font-face {
@@ -39,7 +39,7 @@
   src: url("/fonts/KalamehWeb-SemiBold.woff") format("woff");
   font-weight: 600;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
 }
 
 @font-face {
@@ -47,7 +47,7 @@
   src: url("/fonts/KalamehWebFaNum-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
 }
 
 /* Calligraphic watermark face (3danet uses Gulzar in this role) */
@@ -56,7 +56,7 @@
   src: url("/fonts/reyhan.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: fallback;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -399,7 +399,13 @@
 
 /* Fade both horizontal edges of a scroller */
 @utility mask-x {
-  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 18px,
+    #000 calc(100% - 18px),
+    transparent 100%
+  );
 }
 
 @utility no-scrollbar {
@@ -527,7 +533,13 @@
       flex-basis: 100%;
       margin-inline: -16px;
       padding: 2px 16px 10px;
-      mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0,
+        #000 18px,
+        #000 calc(100% - 18px),
+        transparent 100%
+      );
     }
   }
 
@@ -558,8 +570,11 @@
 
   /* ---------- Icon button ---------- */
   .icon-btn {
-    display: grid;
-    place-items: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
     width: 38px;
     height: 38px;
     border: 1px solid var(--line);
@@ -999,6 +1014,7 @@
     color: var(--accent-ink);
   }
   .seg > [aria-pressed="true"],
+  .seg > [aria-selected="true"],
   .seg > [aria-current="page"] {
     background: var(--accent-btn);
     color: #fff;
@@ -1393,7 +1409,8 @@
     inset: 10px;
     z-index: 1;
     border: 1px solid rgb(255 255 255 / 0.18);
-    border-radius: calc(var(--r-media) - 8px) calc(var(--r-media) - 8px) calc(var(--r-media) - 8px) 3px;
+    border-radius: calc(var(--r-media) - 8px) calc(var(--r-media) - 8px) calc(var(--r-media) - 8px)
+      3px;
     pointer-events: none;
     transition: border-color 0.3s;
   }
@@ -1596,7 +1613,9 @@
     content: "";
     flex: 0 0 44px;
     height: 2px;
-    background: radial-gradient(circle, rgb(207 218 235 / 0.55) 0.8px, transparent 1.1px) 0 center / 7px 2px repeat-x;
+    background:
+      radial-gradient(circle, rgb(207 218 235 / 0.55) 0.8px, transparent 1.1px) 0 center / 7px 2px
+      repeat-x;
   }
   .foot-links {
     display: block;

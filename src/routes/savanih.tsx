@@ -43,7 +43,12 @@ function SavanihPage() {
                       : "border-line-soft bg-surface shadow-card hover:border-accent/50",
                   )}
                 >
-                  <img src={sc.image} alt="" className="size-12 shrink-0 rounded-full object-cover" loading="lazy" />
+                  <img
+                    src={sc.image}
+                    alt=""
+                    className="size-12 shrink-0 rounded-full object-cover"
+                    loading="lazy"
+                  />
                   <span className="min-w-0">
                     <span className="block text-[14px] font-bold">{sc.name}</span>
                     <span className="block text-[12px] leading-[1.8] text-faint">{sc.role}</span>
@@ -73,8 +78,13 @@ function SavanihPage() {
               <ol className="relative flex flex-col gap-4 border-s border-line ps-5">
                 {s.education.map((ed) => (
                   <li key={ed.years} className="relative">
-                    <span className="absolute -start-[27px] top-2 size-3 rounded-full border-2 border-gold bg-surface" aria-hidden="true" />
-                    <span className="block text-[12.5px] font-bold text-accent-ink tabular-nums">{ed.years}</span>
+                    <span
+                      className="absolute -start-[27px] top-2 size-3 rounded-full border-2 border-gold bg-surface"
+                      aria-hidden="true"
+                    />
+                    <span className="block text-[12.5px] font-bold text-accent-ink tabular-nums">
+                      {ed.years}
+                    </span>
                     <span className="block text-[14px] leading-[1.9]">{ed.text}</span>
                   </li>
                 ))}

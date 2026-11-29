@@ -12,7 +12,12 @@ type LogoProps = Readonly<{ inverse?: boolean; withText?: boolean; className?: s
 export function Logo({ inverse = false, withText = true, className }: LogoProps) {
   return (
     <a href="/" className={cn("logo shrink-0", className)} aria-label={`${site.name} — صفحه اصلی`}>
-      <span className={cn("relative block h-[44px] w-[59px] overflow-hidden rounded-[6px]", inverse && "bg-white")}>
+      <span
+        className={cn(
+          "relative block h-[44px] w-[59px] overflow-hidden rounded-[6px]",
+          inverse && "bg-white",
+        )}
+      >
         <img
           src={site.logo}
           alt=""
@@ -23,8 +28,14 @@ export function Logo({ inverse = false, withText = true, className }: LogoProps)
       </span>
       {withText ? (
         <span className="logo-type max-md:hidden">
-          <span className={cn("text-[16px] font-bold", inverse ? "text-white" : "text-ink")}>{site.name}</span>
-          <span className={cn("text-[11px] font-medium", inverse ? "text-[#98a1ad]" : "text-faint")}>{site.tagline}</span>
+          <span className={cn("text-[16px] font-bold", inverse ? "text-white" : "text-ink")}>
+            {site.name}
+          </span>
+          <span
+            className={cn("text-[11px] font-medium", inverse ? "text-[#98a1ad]" : "text-faint")}
+          >
+            {site.tagline}
+          </span>
         </span>
       ) : null}
     </a>

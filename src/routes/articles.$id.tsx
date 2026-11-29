@@ -13,7 +13,9 @@ export const Route = createFileRoute("/articles/$id")({
     if (!article) throw notFound()
     return article
   },
-  head: ({ loaderData }) => ({ meta: [{ title: loaderData ? `${loaderData.title} | مکتب توحید` : articles.documentTitle }] }),
+  head: ({ loaderData }) => ({
+    meta: [{ title: loaderData ? `${loaderData.title} | مکتب توحید` : articles.documentTitle }],
+  }),
   component: ArticlePage,
 })
 
@@ -80,7 +82,8 @@ function ArticlePage() {
                   </span>
                   <div>
                     <p className="text-[13.5px] font-bold">
-                      {c.name} <span className="ms-2 text-[12px] font-normal text-faint">{c.when}</span>
+                      {c.name}{" "}
+                      <span className="ms-2 text-[12px] font-normal text-faint">{c.when}</span>
                     </p>
                     <p className="mt-1 text-[13.5px] leading-[2] text-body">{c.text}</p>
                   </div>
@@ -90,8 +93,16 @@ function ArticlePage() {
             <form className="mt-6 grid gap-3 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
               <h4 className="text-[14.5px] sm:col-span-2">{d.commentFormTitle}</h4>
               <Input aria-label={d.commentFields.name} placeholder={d.commentFields.name} />
-              <Input aria-label={d.commentFields.email} placeholder={d.commentFields.email} type="email" />
-              <Textarea aria-label={d.commentFields.message} placeholder={d.commentFields.message} className="sm:col-span-2" />
+              <Input
+                aria-label={d.commentFields.email}
+                placeholder={d.commentFields.email}
+                type="email"
+              />
+              <Textarea
+                aria-label={d.commentFields.message}
+                placeholder={d.commentFields.message}
+                className="sm:col-span-2"
+              />
               <div className="sm:col-span-2">
                 <button type="submit" className="btn-solid h-11 px-6">
                   {d.commentSubmit}
@@ -108,11 +119,20 @@ function ArticlePage() {
           </div>
           <div className="panel flex flex-col gap-3 p-5">
             <h4 className="text-[15px]">{d.downloadTitle}</h4>
-            <a href="#" className="btn-solid h-11 justify-center">
+            {/* PDF files are attached in milestone 3 */}
+            <button
+              type="button"
+              disabled
+              className="btn-solid h-11 justify-center disabled:opacity-60"
+            >
               <Download className="size-4" aria-hidden="true" />
               {d.downloadLabel}
-            </a>
-            <button type="button" className="btn-cta cursor-pointer justify-center bg-transparent" onClick={() => setCite(true)}>
+            </button>
+            <button
+              type="button"
+              className="btn-cta cursor-pointer justify-center bg-transparent"
+              onClick={() => setCite(true)}
+            >
               <Quote className="size-4" aria-hidden="true" />
               {d.citeLabel}
             </button>

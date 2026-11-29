@@ -1,9 +1,9 @@
 import { test as base } from "@playwright/test"
 
-export type FutureActorRole = "admin" | "editor" | "author"
+import type { Role } from "@/modules/access"
 
 interface FoundationFixtures {
-  actorRole: FutureActorRole | null
+  actorRole: Role | null
 }
 
 export const test = base.extend<FoundationFixtures>({
@@ -12,5 +12,5 @@ export const test = base.extend<FoundationFixtures>({
 
 export { expect } from "@playwright/test"
 
-// Future CMS suites should extend this fixture with authenticated session setup,
-// database cleanup, object-storage cleanup, and publishing helpers.
+// Authenticated suites (milestone 2+) will extend this fixture with a seeded
+// session per role and database cleanup between tests.

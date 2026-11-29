@@ -24,7 +24,9 @@ const cardVariants = cva("relative overflow-hidden text-ink", {
       false: "",
     },
   },
-  compoundVariants: [{ variant: "outline", interactive: true, className: "hover:border-transparent" }],
+  compoundVariants: [
+    { variant: "outline", interactive: true, className: "hover:border-transparent" },
+  ],
   defaultVariants: { variant: "default", interactive: false },
 })
 
@@ -53,7 +55,10 @@ function CardContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex items-center gap-3 border-t border-line-soft px-[18px] py-3 text-[12px] text-faint", className)}
+      className={cn(
+        "flex items-center gap-3 border-t border-line-soft px-[18px] py-3 text-[12px] text-faint",
+        className,
+      )}
       {...props}
     />
   )

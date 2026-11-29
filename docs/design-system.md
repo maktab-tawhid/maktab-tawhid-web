@@ -13,48 +13,48 @@ Illustrations and SVG artwork are original; only measurements and structure foll
 
 ## 1. Tokens: 3danet → Maktab
 
-| Role | 3danet | Maktab | CSS var / Tailwind |
-| --- | --- | --- | --- |
-| Page background | `#f6f7f9` | `#F6F8FA` | `--paper` / `bg-paper` |
-| Card / header surface | `#fff` | `#FFFFFF` | `--surface` / `bg-surface` |
-| Border | `#e7e9ee` | `#DDE3E8` | `--line` / `border-line` |
-| Soft border, row divider | `#eef0f4` | `#EBEFF2` | `--line-soft` |
-| Headings | `#182c41` | `#17212B` | `--ink` / `text-ink` |
-| Running text | `#43515f` | `#3A4651` | `--body-c` / `text-body` |
-| Metadata | `#67707b` | `#66717B` | `--faint` / `text-faint` |
-| Accent (actions) | `#e0253c` | `#1476BB` | `--accent`, `--accent-btn` |
-| Accent text / hover | `#c11e33` | `#115F97` | `--accent-ink`, `--accent-btn-hover` |
-| Accent soft | `#fdecee` | `#DDEEF9` | `--accent-soft` |
-| Nav underline, footer link underline | `#dfa63e` | `#D6A84B` | `--gold` |
-| Page hero gradient | `#1e3854 → #101c2b` | `#1B4C73 → #0C2740` | `--navy-1`, `--navy-2` |
-| Footer | `#0d1622 → #131f2e` | `#081B2E → #0C2740` | `--foot-sky`, `--foot-bg` |
-| Tints | navy / rose / sand | `#EAF3FA` / `#DDEEF9` / `#FBF8F1` | `bg-tint-blue/sky/sand` |
-| Tile tones | lapis, turquoise, saffron, anar | lapis tuned to brand blue, saffron to brand gold | `.tone-*` |
+| Role                                 | 3danet                          | Maktab                                           | CSS var / Tailwind                   |
+| ------------------------------------ | ------------------------------- | ------------------------------------------------ | ------------------------------------ |
+| Page background                      | `#f6f7f9`                       | `#F6F8FA`                                        | `--paper` / `bg-paper`               |
+| Card / header surface                | `#fff`                          | `#FFFFFF`                                        | `--surface` / `bg-surface`           |
+| Border                               | `#e7e9ee`                       | `#DDE3E8`                                        | `--line` / `border-line`             |
+| Soft border, row divider             | `#eef0f4`                       | `#EBEFF2`                                        | `--line-soft`                        |
+| Headings                             | `#182c41`                       | `#17212B`                                        | `--ink` / `text-ink`                 |
+| Running text                         | `#43515f`                       | `#3A4651`                                        | `--body-c` / `text-body`             |
+| Metadata                             | `#67707b`                       | `#66717B`                                        | `--faint` / `text-faint`             |
+| Accent (actions)                     | `#e0253c`                       | `#1476BB`                                        | `--accent`, `--accent-btn`           |
+| Accent text / hover                  | `#c11e33`                       | `#115F97`                                        | `--accent-ink`, `--accent-btn-hover` |
+| Accent soft                          | `#fdecee`                       | `#DDEEF9`                                        | `--accent-soft`                      |
+| Nav underline, footer link underline | `#dfa63e`                       | `#D6A84B`                                        | `--gold`                             |
+| Page hero gradient                   | `#1e3854 → #101c2b`             | `#1B4C73 → #0C2740`                              | `--navy-1`, `--navy-2`               |
+| Footer                               | `#0d1622 → #131f2e`             | `#081B2E → #0C2740`                              | `--foot-sky`, `--foot-bg`            |
+| Tints                                | navy / rose / sand              | `#EAF3FA` / `#DDEEF9` / `#FBF8F1`                | `bg-tint-blue/sky/sand`              |
+| Tile tones                           | lapis, turquoise, saffron, anar | lapis tuned to brand blue, saffron to brand gold | `.tone-*`                            |
 
 Dark mode redefines the same variables under `.dark`.
 
 ## 2. Typography
 
-| Role | 3danet | Maktab |
-| --- | --- | --- |
-| Everything (UI, headings, body) | Shabnam | **Kalameh** (`font-sans`): 400, 500, 600, 700; Persian-digit (FaNum) cuts |
-| Calligraphic watermark, ranks, verse | Gulzar | **Reyhan** (`font-calligraphy`) |
+| Role                                 | 3danet  | Maktab                                                                    |
+| ------------------------------------ | ------- | ------------------------------------------------------------------------- |
+| Everything (UI, headings, body)      | Shabnam | **Kalameh** (`font-sans`): 400, 500, 600, 700; Persian-digit (FaNum) cuts |
+| Calligraphic watermark, ranks, verse | Gulzar  | **Reyhan** (`font-calligraphy`)                                           |
 
 Base: `15px / 2.0`. Measured scale (Tailwind `text-*`):
 
-| Token | px / lh | Use |
-| --- | --- | --- |
-| `text-micro` | 11 / 1.8 | counts, scholar field |
-| `text-tag` | 12.5 / 1.8 | chips, topics, kicker, meta |
-| `text-meta` | 13 / 1.9 | more-button, tabs, card meta |
-| `text-ui` | 14 / 2 | nav |
-| `text-card` | 14.5 / 1.9 | card titles |
-| `text-base` | 15 / 2 | body |
-| `text-title` | 17 / 1.8 | tile and featured-video titles |
-| `text-feature` | 23 / 1.75 | feature-card title |
-| `text-section` | 24 / 1.9 | section headings |
-| `text-display` | 35 / 1.75 | home hero title (26 tablet, 22 phone) |
-| `text-hero` | 40 / 1.5 | page hero H1 (30 phone) |
+| Token          | px / lh    | Use                                   |
+| -------------- | ---------- | ------------------------------------- |
+| `text-micro`   | 11 / 1.8   | counts, scholar field                 |
+| `text-tag`     | 12.5 / 1.8 | chips, topics, kicker, meta           |
+| `text-meta`    | 13 / 1.9   | more-button, tabs, card meta          |
+| `text-ui`      | 14 / 2     | nav                                   |
+| `text-card`    | 14.5 / 1.9 | card titles                           |
+| `text-base`    | 15 / 2     | body                                  |
+| `text-title`   | 17 / 1.8   | tile and featured-video titles        |
+| `text-feature` | 23 / 1.75  | feature-card title                    |
+| `text-section` | 24 / 1.9   | section headings                      |
+| `text-display` | 35 / 1.75  | home hero title (26 tablet, 22 phone) |
+| `text-hero`    | 40 / 1.5   | page hero H1 (30 phone)               |
 
 Reading body (`.prose-read`) is set to 17px / 2.25 in a 780px column. It is larger than 3danet's 14.5px, following the audit.
 
@@ -70,17 +70,17 @@ Reading body (`.prose-read`) is set to 17px / 2.25 in a 780px column. It is larg
 
 ## 4. Shape, depth, motion
 
-| Token | Value | Used on |
-| --- | --- | --- |
-| `--r-s` / `rounded-s` | 12px | search field, list rows |
-| `--r` / `rounded-card` | 18px | cards |
-| `--r-media` / `rounded-media` | 22px | media |
-| `--bubble` / `rounded-bubble` | `22 22 22 6` | hero image, feature card, tiles, panels |
-| `--bubble-s` / `rounded-bubble-s` | `12 12 12 4` | icon buttons, footer social |
-| `--bubble-xs` / `rounded-bubble-xs` | `10 10 10 4` | nav links |
-| pill | 99px | buttons, chips, tabs |
-| arch | `999 999 12 6` | scholar portraits |
-| tile | bubble + `border-start-end-radius: 48px` | feature tiles |
+| Token                               | Value                                    | Used on                                 |
+| ----------------------------------- | ---------------------------------------- | --------------------------------------- |
+| `--r-s` / `rounded-s`               | 12px                                     | search field, list rows                 |
+| `--r` / `rounded-card`              | 18px                                     | cards                                   |
+| `--r-media` / `rounded-media`       | 22px                                     | media                                   |
+| `--bubble` / `rounded-bubble`       | `22 22 22 6`                             | hero image, feature card, tiles, panels |
+| `--bubble-s` / `rounded-bubble-s`   | `12 12 12 4`                             | icon buttons, footer social             |
+| `--bubble-xs` / `rounded-bubble-xs` | `10 10 10 4`                             | nav links                               |
+| pill                                | 99px                                     | buttons, chips, tabs                    |
+| arch                                | `999 999 12 6`                           | scholar portraits                       |
+| tile                                | bubble + `border-start-end-radius: 48px` | feature tiles                           |
 
 - Shadows: `shadow-card` (`0 1px 2px ink/4%, 0 12px 32px ink/7%`) and `shadow-up` (`0 18px 44px ink/13%`) for hover.
 - Ease: `cubic-bezier(.16,1,.3,1)` (`ease-site`). Hover lifts: cards −3px, tiles −4px, arches −5px.
@@ -89,21 +89,21 @@ Reading body (`.prose-read`) is set to 17px / 2.25 in a 780px column. It is larg
 
 ## 5. Components
 
-| 3danet | Maktab class / component |
-| --- | --- |
-| `.top` header | `SiteHeader` (`.site-top`, `.site-nav`, `.icon-btn`, `.read-progress`) |
-| footer night scene | `SiteFooter` + `FooterScene` (Kabul ridgelines, mosque, crescent) |
-| `.sec-head` + `.sec-calli` + `.more` | `SectionHeading` |
-| `.hero` slide | `HomeHero` (`.topics`, `.chip`, `.slide-title`, `.btn-cta`, `.hero-art-wrap`) |
-| `.pm-hero` archive hero | `PageHero` |
-| `.tk-tools` / `.pa-sort` / `.tk-tabs` | `ArchiveTools` (`.search-field`, `.seg`, `.tab`) |
-| `.tiles` | `FeatureTiles` |
-| `.thinker .arch` | `ArchCard` |
-| `.b-card` / `.pa-card` / `.b-feature` | `PostCard` / `ArchiveCard` / `FeatureCard` |
-| `.vid` / `.pop-row` | `RankRow` (`.media-row`, `.rank`) |
-| `.band` + `.pop-card` | `.band` section + `.pop-card` |
-| `.support-card` / `.partners` | `.panel` / `Card variant="panel"` |
-| `.btn-support` / `.slide-cta` / `.more` / `.icon-btn` | `Button` `default` / `cta` / `more` / `icon` |
+| 3danet                                                | Maktab class / component                                                      |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `.top` header                                         | `SiteHeader` (`.site-top`, `.site-nav`, `.icon-btn`, `.read-progress`)        |
+| footer night scene                                    | `SiteFooter` + `FooterScene` (Kabul ridgelines, mosque, crescent)             |
+| `.sec-head` + `.sec-calli` + `.more`                  | `SectionHeading`                                                              |
+| `.hero` slide                                         | `HomeHero` (`.topics`, `.chip`, `.slide-title`, `.btn-cta`, `.hero-art-wrap`) |
+| `.pm-hero` archive hero                               | `PageHero`                                                                    |
+| `.tk-tools` / `.pa-sort` / `.tk-tabs`                 | `ArchiveTools` (`.search-field`, `.seg`, `.tab`)                              |
+| `.tiles`                                              | `FeatureTiles`                                                                |
+| `.thinker .arch`                                      | `ArchCard`                                                                    |
+| `.b-card` / `.pa-card` / `.b-feature`                 | `PostCard` / `ArchiveCard` / `FeatureCard`                                    |
+| `.vid` / `.pop-row`                                   | `RankRow` (`.media-row`, `.rank`)                                             |
+| `.band` + `.pop-card`                                 | `.band` section + `.pop-card`                                                 |
+| `.support-card` / `.partners`                         | `.panel` / `Card variant="panel"`                                             |
+| `.btn-support` / `.slide-cta` / `.more` / `.icon-btn` | `Button` `default` / `cta` / `more` / `icon`                                  |
 
 ## 6. Deliberate differences from 3danet (from the audit)
 

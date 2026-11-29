@@ -1,58 +1,59 @@
 import { describe, expect, it } from "vitest"
 
 import {
+  type Actor,
   AuthorizationError,
   can,
+  homePathFor,
+  isSignupRole,
   type Permission,
   permissions,
   type Role,
   requirePermission,
 } from "@/modules/access"
 
-const actors: Record<Role, { id: string; roles: readonly Role[] }> = {
-  admin: { id: "admin-1", roles: ["admin"] },
-  editor: { id: "editor-1", roles: ["editor"] },
-  author: { id: "author-1", roles: ["author"] },
-}
+const active = (role: Role): Actor => ({ id: `${role}-1`, role, status: "active" })
 
-const expectedPermissions: Record<Role, readonly Permission[]> = {
+const expected: Record<Role, readonly Permission[]> = {
   admin: permissions,
-  editor: [
-    "content:read",
-    "content:create",
-    "content:update:own",
-    "content:update:any",
-    "content:publish",
-    "media:manage",
-  ],
-  author: ["content:read", "content:create", "content:update:own", "media:manage"],
+  supervisor: ["members:read", "dashboard:access", "messages:read"],
+  researcher: ["members:read", "articles:submit"],
 }
 
 describe("authorization policy", () => {
-  for (const role of Object.keys(actors) as Role[]) {
+  for (const role of Object.keys(expected) as Role[]) {
     it(`applies the complete ${role} permission matrix`, () => {
       for (const permission of permissions) {
-        const context =
-          permission === "content:update:own" ? { ownerId: actors[role].id } : undefined
-        expect(can(actors[role], permission, context)).toBe(
-          expectedPermissions[role].includes(permission),
-        )
+        expect(can(active(role), permission)).toBe(expected[role].includes(permission))
       }
     })
   }
 
   it("rejects anonymous actors", () => {
-    expect(can(null, "content:read")).toBe(false)
-    expect(() => requirePermission(null, "content:read")).toThrow(AuthorizationError)
+    expect(can(null, "members:read")).toBe(false)
+    expect(() => requirePermission(null, "members:read")).toThrow(AuthorizationError)
   })
 
-  it("allows authors to update only their own content", () => {
-    expect(can(actors.author, "content:update:own", { ownerId: "author-1" })).toBe(true)
-    expect(can(actors.author, "content:update:own", { ownerId: "another-author" })).toBe(false)
+  it.each(["pending", "rejected", "disabled"] as const)(
+    "grants nothing to %s accounts",
+    (status) => {
+      for (const permission of permissions) {
+        expect(can({ id: "a", role: "admin", status }, permission)).toBe(false)
+      }
+    },
+  )
+
+  it("never offers admin on the signup form", () => {
+    expect(isSignupRole("researcher")).toBe(true)
+    expect(isSignupRole("supervisor")).toBe(true)
+    expect(isSignupRole("admin")).toBe(false)
+    expect(isSignupRole("anything")).toBe(false)
   })
 
-  it("lets editors and admins override ownership", () => {
-    expect(can(actors.editor, "content:update:own", { ownerId: "another-author" })).toBe(true)
-    expect(can(actors.admin, "content:update:own", { ownerId: "another-author" })).toBe(true)
+  it("sends staff to the dashboard and researchers home", () => {
+    expect(homePathFor(active("admin"))).toBe("/admin")
+    expect(homePathFor(active("supervisor"))).toBe("/admin")
+    expect(homePathFor(active("researcher"))).toBe("/")
+    expect(homePathFor(null)).toBe("/")
   })
 })
