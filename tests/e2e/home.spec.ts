@@ -61,6 +61,8 @@ test("serves every migrated page", async ({ request }) => {
     "/prayer",
     "/contact",
     "/auth",
+    "/auth/forgot",
+    "/auth/reset",
   ]) {
     const res = await request.get(path)
     expect(res.ok(), path).toBeTruthy()

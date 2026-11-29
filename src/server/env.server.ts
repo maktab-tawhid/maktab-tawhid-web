@@ -1,6 +1,10 @@
 import "@tanstack/react-start/server-only"
 
-import { parseAuthEnv, parseDatabaseEnv, parseMediaEnv, parseServerEnv } from "./env"
+import { parseAuthEnv, parseDatabaseEnv, parseMailEnv, parseMediaEnv, parseServerEnv } from "./env"
+
+export function getMailEnv() {
+  return parseMailEnv(process.env)
+}
 
 export function getServerEnv() {
   return parseServerEnv(process.env)

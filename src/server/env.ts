@@ -39,6 +39,32 @@ export const mediaEnvSchema = z.object({
   MEDIA_ROOT: z.string().min(1),
 })
 
+const booleanString = z
+  .enum(["true", "false"])
+  .default("false")
+  .transform((value) => value === "true")
+
+/**
+ * Outgoing email. Production: a Hostinger mailbox (smtp.hostinger.com, port 465,
+ * SMTP_SECURE=true). Local: Mailpit from compose.yaml (port 1025, no auth).
+ * With no SMTP_HOST, emails are written to the server log instead of sent.
+ */
+export const mailEnvSchema = z.object({
+  SMTP_HOST: z.string().min(1).optional(),
+  SMTP_PORT: z.coerce.number().int().positive().default(465),
+  SMTP_SECURE: booleanString,
+  SMTP_USER: z.string().min(1).optional(),
+  SMTP_PASSWORD: z.string().min(1).optional(),
+  MAIL_FROM: z.string().min(3).default("مکتب توحید <noreply@maktabtawhid.org>"),
+  APP_URL: z.url().default("http://localhost:3000"),
+})
+
+export type MailEnv = z.infer<typeof mailEnvSchema>
+
+export function parseMailEnv(source: Record<string, unknown>): MailEnv {
+  return mailEnvSchema.parse(source)
+}
+
 export type ServerEnv = z.infer<typeof serverEnvSchema>
 export type PublicEnv = z.infer<typeof publicEnvSchema>
 export type DatabaseEnv = z.infer<typeof databaseEnvSchema>

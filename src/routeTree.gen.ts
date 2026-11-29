@@ -19,9 +19,13 @@ import { Route as PrayerRouteImport } from './routes/prayer'
 import { Route as SavanihRouteImport } from './routes/savanih'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminSectionRouteImport } from './routes/admin.$section'
+import { Route as AdminApprovalsRouteImport } from './routes/admin.approvals'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesIdRouteImport } from './routes/articles.$id'
+import { Route as AuthForgotRouteImport } from './routes/auth_.forgot'
+import { Route as AuthResetRouteImport } from './routes/auth_.reset'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -74,6 +78,16 @@ const AdminSectionRoute = AdminSectionRouteImport.update({
   path: '/$section',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminApprovalsRoute = AdminApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
@@ -87,6 +101,16 @@ const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
 const ArticlesIdRoute = ArticlesIdRouteImport.update({
   id: '/articles/$id',
   path: '/articles/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthForgotRoute = AuthForgotRouteImport.update({
+  id: '/auth_/forgot',
+  path: '/auth/forgot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthResetRoute = AuthResetRouteImport.update({
+  id: '/auth_/reset',
+  path: '/auth/reset',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -105,8 +129,12 @@ export interface FileRoutesByFullPath {
   '/prayer': typeof PrayerRoute
   '/savanih': typeof SavanihRoute
   '/admin/$section': typeof AdminSectionRoute
+  '/admin/approvals': typeof AdminApprovalsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
   '/articles/$id': typeof ArticlesIdRoute
+  '/auth/forgot': typeof AuthForgotRoute
+  '/auth/reset': typeof AuthResetRoute
   '/admin/': typeof AdminIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -120,8 +148,12 @@ export interface FileRoutesByTo {
   '/prayer': typeof PrayerRoute
   '/savanih': typeof SavanihRoute
   '/admin/$section': typeof AdminSectionRoute
+  '/admin/approvals': typeof AdminApprovalsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
   '/articles/$id': typeof ArticlesIdRoute
+  '/auth/forgot': typeof AuthForgotRoute
+  '/auth/reset': typeof AuthResetRoute
   '/admin': typeof AdminIndexRoute
   '/articles': typeof ArticlesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -137,8 +169,12 @@ export interface FileRoutesById {
   '/prayer': typeof PrayerRoute
   '/savanih': typeof SavanihRoute
   '/admin/$section': typeof AdminSectionRoute
+  '/admin/approvals': typeof AdminApprovalsRoute
+  '/admin/users': typeof AdminUsersRoute
   '/api/health': typeof ApiHealthRoute
   '/articles/$id': typeof ArticlesIdRoute
+  '/auth_/forgot': typeof AuthForgotRoute
+  '/auth_/reset': typeof AuthResetRoute
   '/admin/': typeof AdminIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -155,8 +191,12 @@ export interface FileRouteTypes {
     | '/prayer'
     | '/savanih'
     | '/admin/$section'
+    | '/admin/approvals'
+    | '/admin/users'
     | '/api/health'
     | '/articles/$id'
+    | '/auth/forgot'
+    | '/auth/reset'
     | '/admin/'
     | '/articles/'
     | '/api/auth/$'
@@ -170,8 +210,12 @@ export interface FileRouteTypes {
     | '/prayer'
     | '/savanih'
     | '/admin/$section'
+    | '/admin/approvals'
+    | '/admin/users'
     | '/api/health'
     | '/articles/$id'
+    | '/auth/forgot'
+    | '/auth/reset'
     | '/admin'
     | '/articles'
     | '/api/auth/$'
@@ -186,8 +230,12 @@ export interface FileRouteTypes {
     | '/prayer'
     | '/savanih'
     | '/admin/$section'
+    | '/admin/approvals'
+    | '/admin/users'
     | '/api/health'
     | '/articles/$id'
+    | '/auth_/forgot'
+    | '/auth_/reset'
     | '/admin/'
     | '/articles/'
     | '/api/auth/$'
@@ -204,6 +252,8 @@ export interface RootRouteChildren {
   SavanihRoute: typeof SavanihRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ArticlesIdRoute: typeof ArticlesIdRoute
+  AuthForgotRoute: typeof AuthForgotRoute
+  AuthResetRoute: typeof AuthResetRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -280,6 +330,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminSectionRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/approvals': {
+      id: '/admin/approvals'
+      path: '/approvals'
+      fullPath: '/admin/approvals'
+      preLoaderRoute: typeof AdminApprovalsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/api/health': {
       id: '/api/health'
       path: '/api/health'
@@ -301,6 +365,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ArticlesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth_/forgot': {
+      id: '/auth_/forgot'
+      path: '/auth/forgot'
+      fullPath: '/auth/forgot'
+      preLoaderRoute: typeof AuthForgotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth_/reset': {
+      id: '/auth_/reset'
+      path: '/auth/reset'
+      fullPath: '/auth/reset'
+      preLoaderRoute: typeof AuthResetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -313,11 +391,15 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteChildren {
   AdminSectionRoute: typeof AdminSectionRoute
+  AdminApprovalsRoute: typeof AdminApprovalsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminSectionRoute: AdminSectionRoute,
+  AdminApprovalsRoute: AdminApprovalsRoute,
+  AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
@@ -334,6 +416,8 @@ const rootRouteChildren: RootRouteChildren = {
   SavanihRoute: SavanihRoute,
   ApiHealthRoute: ApiHealthRoute,
   ArticlesIdRoute: ArticlesIdRoute,
+  AuthForgotRoute: AuthForgotRoute,
+  AuthResetRoute: AuthResetRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }

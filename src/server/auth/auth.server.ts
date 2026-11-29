@@ -3,12 +3,43 @@ import "@tanstack/react-start/server-only"
 import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { APIError, createAuthMiddleware } from "better-auth/api"
-import { eq } from "drizzle-orm"
+import { and, eq } from "drizzle-orm"
 
 import { getDatabase } from "@/db/client.server"
 import { account, session, user, verification } from "@/db/schema"
+import { isRole, roleLabels } from "@/modules/access"
 import { loginBlockFor, sanitizeSignup } from "@/modules/auth/auth-rules"
+import {
+  accountCreatedEmail,
+  newSignupAdminEmail,
+  passwordResetEmail,
+} from "@/modules/mail/templates"
 import { getAuthEnv } from "@/server/env.server"
+import { appUrl, sendEmail } from "@/server/mail/mailer.server"
+
+/** Added to redirectTo when an admin creates an account, to pick the welcome email. */
+export const WELCOME_MARKER = "welcome=1"
+
+async function notifyAdminsOfSignup(
+  db: ReturnType<typeof getDatabase>,
+  applicant: { name: string; email: string; role: unknown },
+) {
+  try {
+    const admins = await db
+      .select({ email: user.email })
+      .from(user)
+      .where(and(eq(user.role, "admin"), eq(user.status, "active")))
+    const message = newSignupAdminEmail({
+      applicantName: applicant.name,
+      applicantEmail: applicant.email,
+      roleLabel: roleLabels[isRole(applicant.role) ? applicant.role : "researcher"],
+      reviewUrl: appUrl("/admin/approvals"),
+    })
+    await Promise.all(admins.map((a) => sendEmail(a.email, message)))
+  } catch (error) {
+    console.error("[auth] could not notify admins of a new signup", error)
+  }
+}
 
 function createAuth() {
   const env = getAuthEnv()
@@ -36,6 +67,24 @@ function createAuth() {
       autoSignIn: false,
       minPasswordLength: 8,
       maxPasswordLength: 128,
+      resetPasswordTokenExpiresIn: 60 * 60,
+      revokeSessionsOnPasswordReset: true,
+      // Links point at our own /auth/reset page, which calls resetPassword with the token.
+      // Accounts created by an admin get a welcome email instead of a reset email.
+      sendResetPassword: async ({ user: target, url, token }) => {
+        const welcome = decodeURIComponent(url).includes(WELCOME_MARKER)
+        const resetUrl = appUrl(
+          `/auth/reset?token=${encodeURIComponent(token)}${welcome ? "&welcome=1" : ""}`,
+        )
+        const role = (target as { role?: unknown }).role
+        const roleLabel = roleLabels[isRole(role) ? role : "researcher"]
+        await sendEmail(
+          target.email,
+          welcome
+            ? accountCreatedEmail({ name: target.name, roleLabel, resetUrl })
+            : passwordResetEmail({ name: target.name, resetUrl }),
+        )
+      },
     },
     user: {
       additionalFields: {
@@ -55,6 +104,14 @@ function createAuth() {
           before: async (data) => {
             const { role, status } = sanitizeSignup((data as { role?: unknown }).role)
             return { data: { ...data, role, status } }
+          },
+          // Tell active admins a signup is waiting (§1: details reach the admin).
+          after: async (created) => {
+            void notifyAdminsOfSignup(db, {
+              name: created.name,
+              email: created.email,
+              role: (created as { role?: unknown }).role,
+            })
           },
         },
       },

@@ -57,7 +57,12 @@ export const Route = createRootRoute({
 
 /** Pages rendered without the public site chrome: the standalone /auth page and the dashboard. */
 function isBare(pathname: string) {
-  return pathname === "/auth" || pathname === "/admin" || pathname.startsWith("/admin/")
+  return (
+    pathname === "/auth" ||
+    pathname.startsWith("/auth/") ||
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/")
+  )
 }
 
 function RootComponent() {

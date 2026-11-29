@@ -2,7 +2,8 @@ import { createFileRoute, redirect } from "@tanstack/react-router"
 import { type FormEvent, useState } from "react"
 
 import { Logo } from "@/components/site/logo"
-import { Input, Label } from "@/components/ui/input"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Input, Label, PasswordInput } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { homePathFor, type SignupRole, signupRoles } from "@/modules/access"
 import { toSessionUser } from "@/modules/auth"
@@ -139,27 +140,20 @@ function AuthPage() {
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="l-password">{auth.login.password.label}</Label>
-                  {/* Password reset arrives in milestone 2 */}
-                  <button
-                    type="button"
-                    disabled
-                    className="cursor-not-allowed text-[12px] text-accent-ink opacity-70"
-                  >
+                  <a href="/auth/forgot" className="text-[12px] text-accent-ink hover:underline">
                     {auth.login.forgot}
-                  </button>
+                  </a>
                 </div>
-                <Input
+                <PasswordInput
                   id="l-password"
                   name="password"
-                  type="password"
-                  dir="ltr"
                   autoComplete="current-password"
                   placeholder={auth.login.password.placeholder}
                   required
                 />
               </div>
-              <label className="flex items-center gap-2 text-[13px]">
-                <input type="checkbox" name="remember" className="size-4 accent-accent" />
+              <label className="flex cursor-pointer items-center gap-2 text-[13px]">
+                <Checkbox name="remember" />
                 {auth.login.remember}
               </label>
               <button
@@ -236,11 +230,9 @@ function AuthPage() {
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="r-password">{auth.register.password.label}</Label>
-                <Input
+                <PasswordInput
                   id="r-password"
                   name="password"
-                  type="password"
-                  dir="ltr"
                   autoComplete="new-password"
                   minLength={8}
                   placeholder={auth.register.password.placeholder}

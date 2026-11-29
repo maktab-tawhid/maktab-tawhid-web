@@ -1,8 +1,10 @@
-import type {
-  HTMLAttributes,
-  InputHTMLAttributes,
-  LabelHTMLAttributes,
-  TextareaHTMLAttributes,
+import { Eye, EyeOff } from "lucide-react"
+import {
+  type HTMLAttributes,
+  type InputHTMLAttributes,
+  type LabelHTMLAttributes,
+  type TextareaHTMLAttributes,
+  useState,
 } from "react"
 
 import { cn } from "@/lib/utils"
@@ -13,6 +15,49 @@ const fieldBase =
 
 function Input({ className, type = "text", ...props }: InputHTMLAttributes<HTMLInputElement>) {
   return <input type={type} className={cn(fieldBase, "h-[46px]", className)} {...props} />
+}
+
+/**
+ * Password field with an eye button to show/hide the value. Passwords are typed
+ * LTR, so the button sits at the visual left (the RTL inline-end) and the field
+ * keeps its left padding clear for it.
+ */
+function PasswordInput({
+  className,
+  showLabel = "نمایش رمز عبور",
+  hideLabel = "پنهان کردن رمز عبور",
+  disabled,
+  ...props
+}: Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
+  showLabel?: string
+  hideLabel?: string
+}) {
+  const [visible, setVisible] = useState(false)
+  return (
+    <div className="relative">
+      <Input
+        type={visible ? "text" : "password"}
+        dir="ltr"
+        disabled={disabled}
+        className={cn("pl-11", className)}
+        {...props}
+      />
+      <button
+        type="button"
+        onClick={() => setVisible((v) => !v)}
+        disabled={disabled}
+        aria-label={visible ? hideLabel : showLabel}
+        aria-pressed={visible}
+        className="absolute inset-y-0 left-1 my-auto grid size-9 cursor-pointer place-items-center rounded-lg text-faint transition-colors hover:bg-line-soft hover:text-ink focus-visible:text-accent focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {visible ? (
+          <EyeOff className="size-[18px]" aria-hidden="true" />
+        ) : (
+          <Eye className="size-[18px]" aria-hidden="true" />
+        )}
+      </button>
+    </div>
+  )
 }
 
 function Textarea({ className, ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
@@ -37,4 +82,4 @@ function FieldError({ className, ...props }: HTMLAttributes<HTMLParagraphElement
   return <p role="alert" className={cn("text-[12px] text-danger", className)} {...props} />
 }
 
-export { FieldError, FieldHint, Input, Label, Textarea }
+export { FieldError, FieldHint, Input, Label, PasswordInput, Textarea }

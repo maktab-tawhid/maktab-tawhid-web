@@ -51,13 +51,19 @@ Sources: Hostinger help centre, [Node.js limits](https://www.hostinger.com/suppo
    - Start/entry: `.output/server/index.mjs` (or `pnpm start`)
 5. Environment variables:
 
-   | Name           | Value                                              |
-   | -------------- | -------------------------------------------------- |
-   | `APP_URL`      | `https://<domain>`                                 |
-   | `VITE_APP_URL` | `https://<domain>`                                 |
-   | `AUTH_SECRET`  | output of `openssl rand -base64 48`                |
-   | `DATABASE_URL` | `mysql://<user>:<password>@<host>:3306/<database>` |
-   | `MEDIA_ROOT`   | `/home/<u123456789>/maktab-media`                  |
+   | Name            | Value                                              |
+   | --------------- | -------------------------------------------------- |
+   | `APP_URL`       | `https://<domain>`                                 |
+   | `VITE_APP_URL`  | `https://<domain>`                                 |
+   | `AUTH_SECRET`   | output of `openssl rand -base64 48`                |
+   | `DATABASE_URL`  | `mysql://<user>:<password>@<host>:3306/<database>` |
+   | `MEDIA_ROOT`    | `/home/<u123456789>/maktab-media`                  |
+   | `SMTP_HOST`     | `smtp.hostinger.com`                               |
+   | `SMTP_PORT`     | `465`                                              |
+   | `SMTP_SECURE`   | `true`                                             |
+   | `SMTP_USER`     | `noreply@<domain>`                                 |
+   | `SMTP_PASSWORD` | the mailbox password                               |
+   | `MAIL_FROM`     | `مکتب توحید <noreply@<domain>>`                    |
 
 6. Run migrations and create the first admin once (from your machine with `DATABASE_URL`
    pointing at the Hostinger database, or from the hPanel terminal/SSH):

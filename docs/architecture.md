@@ -34,4 +34,13 @@ Database and object-storage clients are created lazily. This keeps secrets out o
 - Every dashboard server function calls `requireActor(permission)`, which re-reads the session from the request. Route guards decide only what renders.
 - The first admin is created with `pnpm db:seed-admin`; later admins are created from the dashboard (milestone 2).
 
-Content tables, file storage on disk and email arrive in milestones 2–3.
+## Users and email (milestone 2)
+
+- `src/modules/users/users.functions.ts`: list, approve, reject, create, change role, enable/disable, send reset link. All require `users:manage`; every change writes `audit_log`.
+- `src/modules/users/user-rules.ts`: pure guards. Nobody changes their own role or status; the last active admin cannot be demoted or disabled; disabling deletes the user's sessions.
+- Admin-created accounts are active immediately and get a "set your password" email (a password-reset token with a welcome template); admins never handle passwords.
+- Password reset: `/auth/forgot` → email → `/auth/reset?token=…`. Tokens last one hour; a reset signs the user out everywhere.
+- New signups email every active admin with a link to `/admin/approvals`.
+- Email: `src/modules/mail/templates.ts` (pure, RTL HTML + text) and `src/server/mail/mailer.server.ts` (nodemailer over SMTP; logs instead of sending when `SMTP_HOST` is unset; never throws).
+
+Content tables and file storage on disk arrive in milestone 3.

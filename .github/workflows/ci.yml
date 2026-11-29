@@ -124,6 +124,10 @@ jobs:
       AUTH_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
       APP_URL: http://127.0.0.1:3000
       MEDIA_ROOT: ./.media
+      # No SMTP_HOST: emails are written to the server log.
+      ADMIN_EMAIL: ci-admin@example.org
+      ADMIN_PASSWORD: ci-admin-password-123
+      ADMIN_NAME: CI Admin
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -133,6 +137,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate
+      - run: pnpm db:seed-admin
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v4
