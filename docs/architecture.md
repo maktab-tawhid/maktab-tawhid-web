@@ -90,3 +90,29 @@ Scope defaults used (client questions Q7–Q9 / G6–G8, G11 were not answered):
 - **Poster** (`/admin/poster`, `settings:manage`): upload replaces the hero image at once; "back to default" restores the built-in image. The old poster file is deleted when replaced.
 - **Prayer times** (`/admin/prayer`, `settings:manage`): month picker, editable day table (Persian or Latin digits, `4:52` → `04:52`), paste from Excel/Sheets, saving replaces that month. `/prayer` shows today's times and the month's table; the home block shows today's times. Without a row for today the site shows the built-in times.
 - Tests: `tests/unit/milestone5-rules.test.ts`; `tests/e2e/site.spec.ts` covers the four acceptance checks (message in inbox, comment after approval, prayer change on next load, poster replaces hero).
+
+## Live chat (milestone 6)
+
+Messages are **pushed over a WebSocket**; sending still goes through the authenticated server functions (saved to MySQL, rate-limited), which publish to the socket hub right after saving.
+
+```text
+visitor widget ──POST startChat/sendChat──▶ server fn ──save──▶ MySQL
+       ▲                                        │
+       └──── /_ws/chat (push) ◀── chat hub ◀────┘──── push ───▶ /admin/chat, sidebar badges
+```
+
+- **Endpoint** `/_ws/chat` (`src/server/ws/chat-socket.ts`), registered in `vite.config.ts` through Nitro (`features.websocket`, crossws). Nitro now runs in `pnpm dev` too, so sockets work locally.
+  - **Origin check** on every upgrade (cross-site WebSocket hijacking): Origin must be `APP_URL` or the host the request was addressed to.
+  - **Visitors**: the `mt_chat` cookie (conversation id + secret, SHA-256 in the DB, timing-safe compare) ties the socket to their conversation; without it the socket only receives online/offline presence.
+  - **Admins**: `?as=admin` needs a Better Auth session with `chat:reply`. `&page=chat` (only `/admin/chat`) makes the admin count as **online**; sidebar badge sockets on other pages do not.
+  - Receive-only apart from a 25 s `ping` heartbeat (keeps proxies from closing idle sockets).
+- **Hub** (`src/server/chat-hub.server.ts`): in-process registry on `globalThis`. Presence = at least one admin socket on the chat page; visitors get a push whenever that changes. **One Node process**: if the app is ever scaled to several processes, add a shared channel (crossws supports Redis pub/sub).
+- **Client** (`src/lib/use-chat-socket.ts`): reconnects with backoff (1 s → 30 s); on every (re)connect it fetches what it missed from the database. While the socket is down, the widget and dashboard fall back to slow polling (5 s / 30 s), so chat keeps working on hosts without WebSockets.
+- **Dashboard**: a push for the open conversation triggers a fetch (which also marks it read); any push refreshes the list. The list header shows "زنده" while connected.
+- **Data** (`src/db/schema/chat.ts`): `chat_conversation`, `chat_message`; ids are the resync cursor (with a 20-id overlap, duplicates dropped).
+- **Scope default G9**: visitor gives a name (email optional). Offline → admins get **one** email per conversation (max 6/hour site-wide), sent after the response; unanswered chats are flagged in the list and announced at the top of `/admin/messages`.
+- **Limits**: honeypot/fill-time on the first message, 3 new conversations per IP and 30 messages per conversation per 10 minutes, 2,000 characters per message; `FORM_RATE_LIMIT=0` disables them; without `FORM_RATE_LIMIT` they apply in production only (not in `pnpm dev`). Conversations idle 90 days are deleted.
+
+**Hosting requirement:** the host must pass WebSocket upgrades to the Node app (VPS, Railway, Render, Fly, Hostinger VPS, etc.). Hostinger _shared_ Node hosting does not; there the chat silently runs on the polling fallback. Behind nginx, forward `Upgrade`/`Connection` headers for `/_ws/`.
+
+- Tests: `tests/unit/chat-socket-rules.test.ts`, `tests/unit/chat-rules.test.ts`; `tests/e2e/chat.spec.ts` (both directions within 5 s, survives reload).

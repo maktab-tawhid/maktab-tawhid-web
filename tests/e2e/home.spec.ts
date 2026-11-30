@@ -21,12 +21,12 @@ test("server-renders the Dari RTL document", async ({ page, request }) => {
   ).toBeVisible()
 })
 
-test("hydrates the question widget with the migrated reply", async ({ page }) => {
+test("opens the live chat and asks for a name first", async ({ page }) => {
   await page.goto("/")
   await page.getByRole("button", { name: "پاسخگویی مستقیم مکتب توحید" }).click()
-  await page.getByPlaceholder("سوال خود را بنویسید...").fill("سلام")
-  await page.getByRole("button", { name: "ارسال", exact: true }).click()
-  await expect(page.getByText("پیام علمی شما دریافت شد.", { exact: false })).toBeVisible()
+  const dialog = page.getByRole("dialog", { name: "پاسخگویی مستقیم مکتب توحید" })
+  await expect(dialog.getByText("السلام علیکم", { exact: false })).toBeVisible()
+  await expect(dialog.getByPlaceholder("نام شما")).toBeVisible()
 })
 
 test("loads the local typography system", async ({ page }) => {

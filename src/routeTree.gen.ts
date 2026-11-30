@@ -21,6 +21,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminSectionRouteImport } from './routes/admin.$section'
 import { Route as AdminApprovalsRouteImport } from './routes/admin.approvals'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
+import { Route as AdminChatRouteImport } from './routes/admin.chat'
 import { Route as AdminJournalRouteImport } from './routes/admin.journal'
 import { Route as AdminLibraryRouteImport } from './routes/admin.library'
 import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
@@ -96,6 +97,11 @@ const AdminApprovalsRoute = AdminApprovalsRouteImport.update({
 const AdminArticlesRoute = AdminArticlesRouteImport.update({
   id: '/articles',
   path: '/articles',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminChatRoute = AdminChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminJournalRoute = AdminJournalRouteImport.update({
@@ -191,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/admin/$section': typeof AdminSectionRoute
   '/admin/approvals': typeof AdminApprovalsRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/chat': typeof AdminChatRoute
   '/admin/journal': typeof AdminJournalRoute
   '/admin/library': typeof AdminLibraryRoute
   '/admin/messages': typeof AdminMessagesRoute
@@ -220,6 +227,7 @@ export interface FileRoutesByTo {
   '/admin/$section': typeof AdminSectionRoute
   '/admin/approvals': typeof AdminApprovalsRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/chat': typeof AdminChatRoute
   '/admin/journal': typeof AdminJournalRoute
   '/admin/library': typeof AdminLibraryRoute
   '/admin/messages': typeof AdminMessagesRoute
@@ -251,6 +259,7 @@ export interface FileRoutesById {
   '/admin/$section': typeof AdminSectionRoute
   '/admin/approvals': typeof AdminApprovalsRoute
   '/admin/articles': typeof AdminArticlesRoute
+  '/admin/chat': typeof AdminChatRoute
   '/admin/journal': typeof AdminJournalRoute
   '/admin/library': typeof AdminLibraryRoute
   '/admin/messages': typeof AdminMessagesRoute
@@ -283,6 +292,7 @@ export interface FileRouteTypes {
     | '/admin/$section'
     | '/admin/approvals'
     | '/admin/articles'
+    | '/admin/chat'
     | '/admin/journal'
     | '/admin/library'
     | '/admin/messages'
@@ -312,6 +322,7 @@ export interface FileRouteTypes {
     | '/admin/$section'
     | '/admin/approvals'
     | '/admin/articles'
+    | '/admin/chat'
     | '/admin/journal'
     | '/admin/library'
     | '/admin/messages'
@@ -342,6 +353,7 @@ export interface FileRouteTypes {
     | '/admin/$section'
     | '/admin/approvals'
     | '/admin/articles'
+    | '/admin/chat'
     | '/admin/journal'
     | '/admin/library'
     | '/admin/messages'
@@ -466,6 +478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminArticlesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/chat': {
+      id: '/admin/chat'
+      path: '/chat'
+      fullPath: '/admin/chat'
+      preLoaderRoute: typeof AdminChatRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/journal': {
       id: '/admin/journal'
       path: '/journal'
@@ -585,6 +604,7 @@ interface AdminRouteChildren {
   AdminSectionRoute: typeof AdminSectionRoute
   AdminApprovalsRoute: typeof AdminApprovalsRoute
   AdminArticlesRoute: typeof AdminArticlesRoute
+  AdminChatRoute: typeof AdminChatRoute
   AdminJournalRoute: typeof AdminJournalRoute
   AdminLibraryRoute: typeof AdminLibraryRoute
   AdminMessagesRoute: typeof AdminMessagesRoute
@@ -599,6 +619,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminSectionRoute: AdminSectionRoute,
   AdminApprovalsRoute: AdminApprovalsRoute,
   AdminArticlesRoute: AdminArticlesRoute,
+  AdminChatRoute: AdminChatRoute,
   AdminJournalRoute: AdminJournalRoute,
   AdminLibraryRoute: AdminLibraryRoute,
   AdminMessagesRoute: AdminMessagesRoute,

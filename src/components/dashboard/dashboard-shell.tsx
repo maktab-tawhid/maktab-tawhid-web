@@ -13,13 +13,18 @@ import {
   UserCheck,
   Users,
 } from "lucide-react"
-import type { ReactNode } from "react"
+import { type ReactNode, useCallback, useState } from "react"
 
 import { Logo } from "@/components/site/logo"
 import { SignOutButton } from "@/components/site/sign-out-button"
+import { toFaDigits } from "@/lib/format"
+import { useChatSocket } from "@/lib/use-chat-socket"
+import { usePolling } from "@/lib/use-polling"
 import { cn } from "@/lib/utils"
-import { roleLabels } from "@/modules/access"
+import { can, roleLabels } from "@/modules/access"
 import type { SessionUser } from "@/modules/auth"
+import { getChatBadge } from "@/modules/chat/chat.functions"
+import { POLL } from "@/modules/chat/chat-rules"
 import {
   canOpenSection,
   type DashboardSectionSlug,
@@ -47,8 +52,33 @@ type ShellProps = Readonly<{
 }>
 
 /** Dashboard frame: start-side navigation, top bar, content area. RTL, phone-friendly. */
+/**
+ * Unread chat conversations on every dashboard page (admins only). Updated by
+ * the chat WebSocket; this socket does not count as "admin online", only
+ * /admin/chat does. Slow polling while the socket is down.
+ */
+function useChatBadge(enabled: boolean) {
+  const [unread, setUnread] = useState(0)
+  const refresh = useCallback(async () => {
+    try {
+      setUnread((await getChatBadge({ data: {} })).unread)
+    } catch {
+      // Session expired or offline: keep the last count.
+    }
+  }, [])
+  const { connected } = useChatSocket({
+    enabled,
+    query: "as=admin",
+    onEvent: () => void refresh(),
+    onOpen: () => void refresh(),
+  })
+  usePolling(refresh, { enabled: enabled && !connected, fast: POLL.badge, slow: POLL.badge })
+  return unread
+}
+
 export function DashboardShell({ user, pathname, title, children }: ShellProps) {
   const sections = dashboardSections.filter((s) => canOpenSection(user, s))
+  const chatUnread = useChatBadge(can(user, "chat:reply") && pathname !== "/admin/chat")
   const linkClass = (active: boolean) =>
     cn(
       "flex items-center gap-2.5 rounded-bubble-xs px-3 py-2 text-[14px] whitespace-nowrap transition-colors",
@@ -89,6 +119,12 @@ export function DashboardShell({ user, pathname, title, children }: ShellProps) 
               >
                 <Icon className="size-[18px] shrink-0" aria-hidden="true" />
                 {s.label}
+                {s.slug === "chat" && chatUnread > 0 ? (
+                  <span className="ms-auto grid min-w-5 place-items-center rounded-pill bg-accent px-1.5 text-[11px] font-bold text-white">
+                    {toFaDigits(chatUnread)}
+                    <span className="sr-only"> گفتگوی خوانده‌نشده</span>
+                  </span>
+                ) : null}
               </a>
             )
           })}

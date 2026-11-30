@@ -8,6 +8,7 @@ import type { AccountStatus, Role } from "@/modules/access"
 import { accountApprovedEmail, accountRejectedEmail } from "@/modules/mail/templates"
 import { getAuth, WELCOME_MARKER } from "@/server/auth/auth.server"
 import { requireActor } from "@/server/auth/guard.server"
+import { closeAdminSockets } from "@/server/chat-hub.server"
 import { appUrl, sendEmail } from "@/server/mail/mailer.server"
 
 import {
@@ -221,6 +222,8 @@ export const updateUser = createServerFn({ method: "POST" })
 
     await db.update(user).set(patch).where(eq(user.id, target.id))
     if (patch.status === "disabled") await db.delete(session).where(eq(session.userId, target.id))
+    // Live chat: a disabled or demoted admin stops receiving conversations at once.
+    if (patch.status === "disabled" || patch.role) closeAdminSockets(target.id)
     await audit(actor.id, "user.updated", target.id, {
       ...(patch.role ? { role: { from: target.role, to: patch.role } } : {}),
       ...(patch.status ? { status: { from: target.status, to: patch.status } } : {}),

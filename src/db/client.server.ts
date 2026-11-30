@@ -25,16 +25,22 @@ function createDatabase(connectionString: string) {
 
 type Database = ReturnType<typeof createDatabase>["db"]
 
-let instance: ReturnType<typeof createDatabase> | undefined
+/**
+ * Kept on globalThis: the app and the live-chat WebSocket endpoint are
+ * bundled separately but run in one Node process, and must share one pool.
+ */
+const KEY = "__maktabDatabase"
+const g = globalThis as typeof globalThis & { [KEY]?: ReturnType<typeof createDatabase> }
 
 export function getDatabase(): Database {
-  instance ??= createDatabase(getDatabaseEnv().DATABASE_URL)
-  return instance.db
+  g[KEY] ??= createDatabase(getDatabaseEnv().DATABASE_URL)
+  return g[KEY].db
 }
 
 export async function closeDatabase(): Promise<void> {
+  const instance = g[KEY]
   if (instance) {
     await instance.pool.end()
-    instance = undefined
+    g[KEY] = undefined
   }
 }

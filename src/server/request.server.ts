@@ -31,13 +31,22 @@ export function clientIpHash(): string {
 }
 
 /**
- * Submissions allowed per IP per window. FORM_RATE_LIMIT overrides the
- * default (e.g. a higher value if many visitors share one mobile carrier IP);
- * 0 turns the limit off, which only test runs should do.
+ * Submissions allowed per IP per window for the contact form and comments.
+ * FORM_RATE_LIMIT overrides the default (e.g. a higher value if many visitors
+ * share one mobile carrier IP); 0 turns all public-form and chat limits off.
+ * Without FORM_RATE_LIMIT, limits apply in production only: in development
+ * one person sends every test message from one address and would hit them at once.
  */
 export function formRateLimit(): number {
   const raw = process.env.FORM_RATE_LIMIT
-  if (raw === undefined || raw === "") return RATE_LIMIT.maxPerWindow
+  if (raw === undefined || raw === "") {
+    return process.env.NODE_ENV === "production" ? RATE_LIMIT.maxPerWindow : 0
+  }
   const n = Number(raw)
   return Number.isInteger(n) && n >= 0 ? n : RATE_LIMIT.maxPerWindow
+}
+
+/** True when public-form and chat limits are off (see formRateLimit). */
+export function limitsDisabled(): boolean {
+  return formRateLimit() === 0
 }

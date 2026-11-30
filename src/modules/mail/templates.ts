@@ -238,3 +238,26 @@ export function newContactMessageAdminEmail(input: {
     }),
   }
 }
+
+/* -------------------------------------------------------- Live chat (M6) */
+
+export function newChatAdminEmail(input: {
+  name: string
+  email: string | null
+  message: string
+  chatUrl: string
+}): EmailMessage {
+  return {
+    subject: `گفتگوی تازه در سایت: ${input.name}`,
+    ...layout({
+      heading: "گفتگوی تازه در انتظار پاسخ",
+      paragraphs: [
+        `بازدیدکننده: ${input.name}${input.email ? ` (${input.email})` : ""}`,
+        input.message,
+      ],
+      action: { label: "پاسخ در داشبورد", url: input.chatUrl },
+      footnote:
+        "این ایمیل فقط یک بار برای هر گفتگو و وقتی هیچ مدیری در داشبورد نیست فرستاده می‌شود.",
+    }),
+  }
+}

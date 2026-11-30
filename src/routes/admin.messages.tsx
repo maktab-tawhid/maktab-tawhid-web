@@ -90,7 +90,7 @@ function replyHref(m: InboxItem) {
 
 function MessagesPage() {
   const { currentUser } = Route.useRouteContext()
-  const { items, counts, canManage } = Route.useLoaderData()
+  const { items, counts, canManage, waitingChats } = Route.useLoaderData()
   const search = Route.useSearch()
   const navigate = useNavigate({ from: Route.fullPath })
   const router = useRouter()
@@ -163,6 +163,19 @@ function MessagesPage() {
           onValueChange={(status) => void navigate({ search: { kind: search.kind, status } })}
         />
       </div>
+
+      {waitingChats ? (
+        <a
+          href="/admin/chat"
+          className="mb-4 flex items-center justify-between gap-3 rounded-s border border-gold/40 bg-tint-sand px-4 py-3 text-[13.5px] text-body hover:border-gold"
+        >
+          <span className="flex items-center gap-2">
+            <MessageSquare className="size-4 text-[#7e5822]" aria-hidden="true" />
+            {toFaDigits(waitingChats)} گفتگوی چت زنده هنوز بی‌پاسخ است.
+          </span>
+          <span className="font-bold text-accent-ink">پاسخ در چت زنده ←</span>
+        </a>
+      ) : null}
 
       {!canManage ? (
         <p className="mb-4 text-[12.5px] text-faint">

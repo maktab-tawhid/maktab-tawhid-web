@@ -2,11 +2,18 @@
 // share one contract.
 import { auditLog } from "./audit"
 import { account, session, user, verification } from "./auth"
+import { chatConversation, chatMessage } from "./chat"
 import { article, book, journalIssue, mediaFile, scholar } from "./content"
 import { message, prayerTime, siteSetting } from "./site"
 
 export { auditLog } from "./audit"
 export { account, session, type UserRow, user, verification } from "./auth"
+export {
+  type ChatConversationRow,
+  type ChatMessageRow,
+  chatConversation,
+  chatMessage,
+} from "./chat"
 export {
   type ArticleRow,
   article,
@@ -42,6 +49,8 @@ export const schema = {
   message,
   siteSetting,
   prayerTime,
+  chatConversation,
+  chatMessage,
 }
 
 export type DatabaseSchema = typeof schema

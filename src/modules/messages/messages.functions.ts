@@ -1,9 +1,9 @@
 import { createServerFn } from "@tanstack/react-start"
-import { and, asc, count, desc, eq, gte, inArray } from "drizzle-orm"
+import { and, asc, count, desc, eq, gte, inArray, isNull } from "drizzle-orm"
 import { z } from "zod"
 
 import { getDatabase } from "@/db/client.server"
-import { article, message, user } from "@/db/schema"
+import { article, chatConversation, message, user } from "@/db/schema"
 import { can } from "@/modules/access"
 import { canSeeArticle } from "@/modules/content/content-access"
 import { newContactMessageAdminEmail } from "@/modules/mail/templates"
@@ -175,6 +175,8 @@ export interface InboxPage {
   items: InboxItem[]
   counts: { newContacts: number; pendingComments: number }
   canManage: boolean
+  /** Open chats nobody has answered yet (scope G9: offline chats wait in the inbox). */
+  waitingChats: number | null
 }
 
 /** Inbox for supervisors (read) and admins (read + manage), newest first. */
@@ -229,6 +231,16 @@ export const listInbox = createServerFn({ method: "GET" })
       })),
       counts: { newContacts: contacts?.n ?? 0, pendingComments: comments?.n ?? 0 },
       canManage: can(actor, "messages:manage"),
+      waitingChats: can(actor, "chat:reply")
+        ? ((
+            await db
+              .select({ n: count() })
+              .from(chatConversation)
+              .where(
+                and(eq(chatConversation.status, "open"), isNull(chatConversation.lastAdminReplyAt)),
+              )
+          )[0]?.n ?? 0)
+        : null,
     }
   })
 
