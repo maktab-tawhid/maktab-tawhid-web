@@ -32,8 +32,11 @@ export function SiteHeader({ pathname = "/", currentUser = null }: SiteHeaderPro
           {currentUser ? (
             <>
               {can(currentUser, "dashboard:access") ? (
-                <a href="/admin" className="icon-btn w-auto gap-1.5 px-3 text-meta font-bold">
-                  داشبورد
+                <a
+                  href={currentUser.role === "researcher" ? "/admin/articles" : "/admin"}
+                  className="icon-btn w-auto gap-1.5 px-3 text-meta font-bold"
+                >
+                  {currentUser.role === "researcher" ? "مقالات من" : "داشبورد"}
                 </a>
               ) : (
                 <span className="max-w-40 truncate text-meta font-bold text-body max-sm:hidden">

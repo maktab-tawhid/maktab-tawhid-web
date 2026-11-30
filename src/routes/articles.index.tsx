@@ -1,31 +1,42 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowLeft, Quote, Search } from "lucide-react"
+import { ArrowLeft, Lock, Quote, Search } from "lucide-react"
 import { useState } from "react"
 
 import { CitationModal } from "@/components/patterns/citation-modal"
 import { PageHero } from "@/components/patterns/page-hero"
-import { type Article, articles } from "@/modules/content"
+import { toFaDigits } from "@/lib/format"
+import { type Article, articles, articleTopicLabels } from "@/modules/content"
+import { type ArticleCard, getArticlesPage } from "@/modules/content/articles.functions"
 
 export const Route = createFileRoute("/articles/")({
   head: () => ({ meta: [{ title: articles.documentTitle }] }),
+  loader: () => getArticlesPage({ data: {} }),
   component: ArticlesPage,
 })
 
+type Citable = Pick<Article, "author" | "title" | "date">
+const citable = (a: ArticleCard): Citable => ({
+  author: a.author,
+  title: a.title,
+  date: a.dateLabel,
+})
+
 function ArticlesPage() {
+  const { articles: all, hiddenMembersOnly } = Route.useLoaderData()
   const [query, setQuery] = useState("")
   const [filter, setFilter] = useState("all")
-  const [cite, setCite] = useState<Article | null>(null)
+  const [cite, setCite] = useState<Citable | null>(null)
 
-  const featured = articles.items.find((a) => a.id === articles.featuredId) ?? articles.items[0]
+  const featured = all.find((a) => a.featured) ?? all[0]
   const q = query.trim()
-  const list = articles.items.filter(
+  const list = all.filter(
     (a) =>
-      (filter === "all" || a.category === filter) &&
+      (filter === "all" || a.topic === filter) &&
       (!q ||
         a.title.includes(q) ||
         a.author.includes(q) ||
         a.abstract.includes(q) ||
-        (a.keywords ?? []).some((k) => k.includes(q))),
+        a.keywords.some((k) => k.includes(q))),
   )
 
   return (
@@ -42,9 +53,9 @@ function ArticlesPage() {
           <article className="panel p-8 max-sm:p-5">
             <div className="flex flex-wrap items-center gap-3 text-[12.5px] text-faint">
               <span className="chip mb-0">{articles.featuredLabel}</span>
-              <span>تاریخ انتشار: {featured.date}</span>
+              <span>تاریخ انتشار: {featured.dateLabel}</span>
               <span aria-hidden="true">•</span>
-              <span>دپارتمان: {featured.department}</span>
+              <span>دپارتمان: {articleTopicLabels[featured.topic]}</span>
             </div>
             <h2 className="mt-3 text-section">{featured.title}</h2>
             <p className="text-[13px] text-accent-ink">
@@ -57,12 +68,13 @@ function ArticlesPage() {
             <p className="mt-1 rounded-s bg-tint-sand p-4 leading-[2.1] text-body">
               {featured.abstract}
             </p>
-            {featured.keywords ? (
+            {featured.keywords.length ? (
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span className="text-[13px] font-bold">{articles.keywordsLabel}</span>
-                {featured.keywords.map((k) => (
+                {featured.keywords.map((k, i) => (
                   <span
-                    key={k}
+                    // biome-ignore lint/suspicious/noArrayIndexKey: admin-entered lines may repeat; order is fixed
+                    key={i}
                     className="rounded-pill border border-line bg-surface px-3 py-0.5 text-[12.5px] text-body"
                   >
                     {k}
@@ -77,7 +89,7 @@ function ArticlesPage() {
               <button
                 type="button"
                 className="btn-cta cursor-pointer bg-transparent"
-                onClick={() => setCite(featured)}
+                onClick={() => setCite(citable(featured))}
               >
                 <Quote className="size-4" aria-hidden="true" />
                 {articles.citeFeatured}
@@ -101,6 +113,18 @@ function ArticlesPage() {
             />
           </label>
         </div>
+        {hiddenMembersOnly > 0 ? (
+          <p className="mt-5 flex flex-wrap items-center gap-2 rounded-s border border-line bg-surface px-4 py-3 text-[13px] text-body">
+            <Lock className="size-4 shrink-0 text-accent-ink" aria-hidden="true" />
+            {toFaDigits(hiddenMembersOnly)} مقاله ویژهٔ اعضای ثبت‌نام‌شده است.
+            <a
+              href={`/auth?redirect=${encodeURIComponent("/articles")}`}
+              className="font-bold text-accent-ink hover:underline"
+            >
+              ورود / ثبت‌نام
+            </a>
+          </p>
+        ) : null}
         <fieldset className="m-0 min-w-0 border-0 p-0 tabs mt-5 mb-6" aria-label="دپارتمان‌ها">
           {articles.filters.map((f) => (
             <button
@@ -120,8 +144,8 @@ function ArticlesPage() {
             <article key={a.id} className="pa-card">
               <div className="card-body">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="card-cat">{a.department}</span>
-                  <span className="text-[12px] text-faint">{a.date}</span>
+                  <span className="card-cat">{articleTopicLabels[a.topic]}</span>
+                  <span className="text-[12px] text-faint">{a.dateLabel}</span>
                 </div>
                 <h3 className="card-title">
                   <a href={`/articles/${a.id}`} className="hover:text-accent-ink">
@@ -137,7 +161,7 @@ function ArticlesPage() {
                   <button
                     type="button"
                     className="inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-bold text-body hover:text-accent-ink"
-                    onClick={() => setCite(a)}
+                    onClick={() => setCite(citable(a))}
                   >
                     <Quote className="size-3.5" aria-hidden="true" />
                     {articles.cite}

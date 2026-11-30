@@ -3,8 +3,7 @@ import { Hammer } from "lucide-react"
 
 import { DashboardShell } from "@/components/dashboard/dashboard-shell"
 import { toFaDigits } from "@/lib/format"
-import { can } from "@/modules/access"
-import { findSection } from "@/modules/dashboard/sections"
+import { canOpenSection, findSection } from "@/modules/dashboard/sections"
 
 /**
  * Placeholder for dashboard modules not built yet. Each module replaces this
@@ -14,7 +13,7 @@ export const Route = createFileRoute("/admin/$section")({
   beforeLoad: ({ context, params }) => {
     const section = findSection(params.section)
     if (!section) throw notFound()
-    if (!can(context.currentUser, section.permission)) throw redirect({ to: "/admin" })
+    if (!canOpenSection(context.currentUser, section)) throw redirect({ to: "/admin" })
     return { section }
   },
   component: SectionPlaceholder,

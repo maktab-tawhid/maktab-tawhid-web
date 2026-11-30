@@ -5,15 +5,20 @@ import { LiveClock } from "@/components/patterns/live-clock"
 import { PrayerTimes } from "@/components/patterns/prayer-times"
 import { SectionHeading } from "@/components/patterns/section-heading"
 import { Input, Label, Textarea } from "@/components/ui/input"
-import { home, prayer, site } from "@/modules/content"
+import { toFaDigits } from "@/lib/format"
+import { articleTopicLabels, home, prayer, site } from "@/modules/content"
+import { getHomeContent } from "@/modules/content/home.functions"
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: site.title }] }),
+  loader: () => getHomeContent({ data: {} }),
   component: HomePage,
 })
 
 function HomePage() {
   const { hero, about, journal, library, articles, register, contact } = home
+  // Showcase items come from the dashboard-managed tables (milestone 3).
+  const latest = Route.useLoaderData()
   const pointIcons = [GraduationCap, Network]
 
   return (
@@ -99,28 +104,32 @@ function HomePage() {
             watermark="مهدویت"
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {journal.issues.map((is) => (
-              <article key={is.number} className="pop-card flex flex-col">
+            {latest.issues.map((is, i) => (
+              <article key={is.id} className="pop-card flex flex-col">
                 <div className="relative overflow-hidden rounded-[16px_16px_16px_4px]">
-                  <img
-                    src={is.cover}
-                    alt={is.coverAlt}
-                    loading="lazy"
-                    className="aspect-[3/4] w-full object-cover"
-                  />
-                  {"badge" in is ? (
+                  {is.cover ? (
+                    <img
+                      src={is.cover}
+                      alt={is.title}
+                      loading="lazy"
+                      className="aspect-[3/4] w-full object-cover"
+                    />
+                  ) : (
+                    <span className="block aspect-[3/4] w-full bg-tint-blue" aria-hidden="true" />
+                  )}
+                  {i === 0 ? (
                     <span className="chip absolute top-3 right-3 mb-0 bg-gold text-navy-2">
-                      {is.badge}
+                      {journal.issues[0]?.badge}
                     </span>
                   ) : null}
                 </div>
                 <div className="flex flex-1 flex-col px-3 pt-3 pb-2">
-                  <span className="card-cat">{is.number}</span>
+                  <span className="card-cat">شمارۀ مسلسل {toFaDigits(is.number)}</span>
                   <h4 className="card-title">{is.title}</h4>
-                  <p className="card-lead">{is.text}</p>
-                  <a href={is.link.href} className="btn-more mt-auto w-fit translate-y-1 pt-[7px]">
-                    {"badge" in is ? null : <Download className="size-3.5" aria-hidden="true" />}
-                    {is.link.label}
+                  <p className="card-lead line-clamp-3">{is.summary}</p>
+                  <a href="/mahdaviat" className="btn-more mt-auto w-fit translate-y-1 pt-[7px]">
+                    {i === 0 ? null : <Download className="size-3.5" aria-hidden="true" />}
+                    {i === 0 ? journal.issues[0]?.link.label : journal.issues[1]?.link.label}
                   </a>
                 </div>
               </article>
@@ -138,18 +147,20 @@ function HomePage() {
           watermark="کتاب"
         />
         <div className="grid-3">
-          {library.books.map((b) => (
-            <article key={b.title} className="b-card flex-row">
-              <img
-                src={b.cover}
-                alt={b.coverAlt}
-                loading="lazy"
-                className="m-4 me-0 aspect-[2/3] w-24 shrink-0 self-start rounded-[4px_8px_8px_4px] object-cover shadow-card"
-              />
+          {latest.books.map((b) => (
+            <article key={b.id} className="b-card flex-row">
+              {b.cover ? (
+                <img
+                  src={b.cover}
+                  alt={b.title}
+                  loading="lazy"
+                  className="m-4 me-0 aspect-[2/3] w-24 shrink-0 self-start rounded-[4px_8px_8px_4px] bg-tint-blue object-cover shadow-card"
+                />
+              ) : null}
               <div className="card-body">
                 <h4 className="card-title mt-0">{b.title}</h4>
-                <span className="card-meta mt-0">{b.byline}</span>
-                <p className="card-lead">{b.text}</p>
+                <span className="card-meta mt-0">مؤلف: {b.author}</span>
+                <p className="card-lead line-clamp-3">{b.summary}</p>
                 <a
                   href={library.link.href}
                   className="mt-auto pt-2 text-[12.5px] font-bold text-accent-ink hover:underline"
@@ -172,19 +183,25 @@ function HomePage() {
           hrefLabel={articles.archive.label}
         />
         <div className="grid-3">
-          {articles.items.map((a) => (
-            <article key={a.title} className="b-card">
+          {latest.articles.map((a) => (
+            <article key={a.id} className="b-card">
               <div className="card-body">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="chip mb-0 px-3 py-0.5 text-[12px]">{a.category}</span>
-                  <span className="text-[12px] text-faint">{a.date}</span>
+                  <span className="chip mb-0 px-3 py-0.5 text-[12px]">
+                    {articleTopicLabels[a.topic]}
+                  </span>
+                  <span className="text-[12px] text-faint">{a.dateLabel}</span>
                 </div>
-                <h3 className="card-title mt-3">{a.title}</h3>
-                <p className="card-lead line-clamp-3">{a.text}</p>
+                <h3 className="card-title mt-3">
+                  <a href={`/articles/${a.id}`} className="hover:text-accent-ink">
+                    {a.title}
+                  </a>
+                </h3>
+                <p className="card-lead line-clamp-3">{a.abstract}</p>
                 <div className="mt-auto flex items-center justify-between gap-2 border-t border-line-soft pt-3">
-                  <span className="text-[12px] text-faint">{a.department}</span>
+                  <span className="text-[12px] text-faint">{a.author}</span>
                   <a
-                    href={articles.pdfHref}
+                    href={`/articles/${a.id}`}
                     className="text-[12.5px] font-bold text-accent-ink hover:underline"
                   >
                     {articles.pdfLabel}

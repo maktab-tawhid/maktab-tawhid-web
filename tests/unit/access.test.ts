@@ -17,7 +17,7 @@ const active = (role: Role): Actor => ({ id: `${role}-1`, role, status: "active"
 const expected: Record<Role, readonly Permission[]> = {
   admin: permissions,
   supervisor: ["members:read", "dashboard:access", "messages:read"],
-  researcher: ["members:read", "articles:submit"],
+  researcher: ["members:read", "articles:submit", "dashboard:access"],
 }
 
 describe("authorization policy", () => {

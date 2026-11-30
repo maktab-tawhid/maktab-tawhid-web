@@ -41,3 +41,15 @@ export function formatKabulTime(date: Date, withSeconds = false): string {
     timeZone: "Asia/Kabul",
   }).format(date)
 }
+
+/** File size for labels, e.g. "۵٫۴ مگابایت" or "۸۲۰ کیلوبایت". */
+export function formatFileSize(bytes: number): string {
+  if (bytes >= 1024 * 1024) {
+    const mb = new Intl.NumberFormat("fa-AF", { maximumFractionDigits: 1 }).format(
+      bytes / (1024 * 1024),
+    )
+    return `${mb} مگابایت`
+  }
+  const kb = Math.max(1, Math.round(bytes / 1024))
+  return `${toFaDigits(kb)} کیلوبایت`
+}

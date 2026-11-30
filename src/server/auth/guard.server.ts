@@ -18,3 +18,13 @@ export async function requireActor(permission: Permission): Promise<SessionUser>
   requirePermission(actor, permission)
   return actor as SessionUser
 }
+
+/** The signed-in user for public pages, or null. Never throws. */
+export async function getViewer(headers?: Headers): Promise<SessionUser | null> {
+  try {
+    const result = await getAuth().api.getSession({ headers: headers ?? getRequestHeaders() })
+    return toSessionUser(result?.user as Record<string, unknown> | undefined)
+  } catch {
+    return null
+  }
+}

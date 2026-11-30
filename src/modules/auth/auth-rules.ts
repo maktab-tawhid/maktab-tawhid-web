@@ -51,3 +51,16 @@ export function toSessionUser(raw: Record<string, unknown> | null | undefined): 
     status: isAccountStatus(raw.status) ? raw.status : "pending",
   }
 }
+
+/**
+ * Only same-site paths are allowed as a post-login destination
+ * ("/library", "/api/files/…"); anything else (other hosts, "//evil",
+ * "/\\evil", javascript:) falls back to null.
+ */
+export function safeRedirect(value: unknown): string | null {
+  if (typeof value !== "string" || value.length > 512) return null
+  if (!value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return null
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: reject control characters
+  if (/[\u0000-\u001f\\]/.test(value)) return null
+  return value
+}

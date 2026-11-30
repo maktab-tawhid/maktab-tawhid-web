@@ -1,49 +1,119 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router"
-import { ArrowLeft, UserCheck } from "lucide-react"
+import { ArrowLeft, FileText, UserCheck } from "lucide-react"
+import type { ReactNode } from "react"
 
 import { DashboardShell } from "@/components/dashboard/dashboard-shell"
 import { toFaDigits } from "@/lib/format"
-import { can, roleLabels, roles } from "@/modules/access"
+import { cn } from "@/lib/utils"
+import { roleLabels, roles } from "@/modules/access"
+import { articleStatuses, articleStatusLabels } from "@/modules/content/catalog"
 import { getDashboardOverview } from "@/modules/dashboard/dashboard.functions"
-import { dashboardSections } from "@/modules/dashboard/sections"
+import { canOpenSection, dashboardSections } from "@/modules/dashboard/sections"
 
 export const Route = createFileRoute("/admin/")({
   loader: () => getDashboardOverview({ data: {} }),
   component: OverviewPage,
 })
 
+function Stat({
+  label,
+  value,
+  href,
+  icon,
+  highlight,
+  testId,
+}: Readonly<{
+  label: string
+  value: number
+  href?: string
+  icon?: ReactNode
+  highlight?: boolean
+  testId?: string
+}>) {
+  const className = cn(
+    "panel flex flex-col gap-1 p-5",
+    highlight && "border-accent/30 bg-accent-soft",
+  )
+  const body = (
+    <>
+      <span
+        className={cn(
+          "flex items-center gap-2 text-[13px]",
+          highlight ? "font-bold text-accent-ink" : "text-faint",
+        )}
+      >
+        {icon}
+        {label}
+      </span>
+      <span className="text-[32px] leading-[1.4] font-bold tabular-nums" data-testid={testId}>
+        {toFaDigits(value)}
+      </span>
+    </>
+  )
+  return href ? (
+    <a href={href} className={className}>
+      {body}
+    </a>
+  ) : (
+    <div className={className}>{body}</div>
+  )
+}
+
 function OverviewPage() {
   const { currentUser } = Route.useRouteContext()
-  const overview = Route.useLoaderData()
+  const { users, content, myArticles } = Route.useLoaderData()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const sections = dashboardSections.filter((s) => can(currentUser, s.permission))
+  const sections = dashboardSections.filter((s) => canOpenSection(currentUser, s))
+  const icon = (Icon: typeof UserCheck) => <Icon className="size-4" aria-hidden="true" />
 
   return (
     <DashboardShell user={currentUser} pathname={pathname} title="نمای کلی">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <a
-          href={can(currentUser, "users:manage") ? "/admin/approvals" : undefined}
-          className="panel flex flex-col gap-1 border-accent/30 bg-accent-soft p-5"
-        >
-          <span className="flex items-center gap-2 text-[13px] font-bold text-accent-ink">
-            <UserCheck className="size-4" aria-hidden="true" />
-            در انتظار تأیید
-          </span>
-          <span
-            className="text-[32px] leading-[1.4] font-bold tabular-nums"
-            data-testid="pending-count"
-          >
-            {toFaDigits(overview.pendingSignups)}
-          </span>
-        </a>
-        {roles.map((r) => (
-          <div key={r} className="panel flex flex-col gap-1 p-5">
-            <span className="text-[13px] text-faint">{roleLabels[r]} (فعال)</span>
-            <span className="text-[32px] leading-[1.4] font-bold tabular-nums">
-              {toFaDigits(overview.activeByRole[r])}
-            </span>
+      <div className="flex flex-col gap-4">
+        {users ? (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <Stat
+              label="در انتظار تأیید"
+              value={users.pendingSignups}
+              href={currentUser.role === "admin" ? "/admin/approvals" : undefined}
+              icon={icon(UserCheck)}
+              highlight
+              testId="pending-count"
+            />
+            {roles.map((r) => (
+              <Stat key={r} label={`${roleLabels[r]} (فعال)`} value={users.activeByRole[r]} />
+            ))}
           </div>
-        ))}
+        ) : null}
+
+        {content ? (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <Stat
+              label="مقالات در انتظار بررسی"
+              value={content.pendingArticles}
+              href="/admin/articles"
+              icon={icon(FileText)}
+              highlight
+              testId="pending-articles"
+            />
+            <Stat label="اساتید" value={content.scholars} href="/admin/scholars" />
+            <Stat label="شماره‌های مجله" value={content.issues} href="/admin/journal" />
+            <Stat label="کتاب‌ها" value={content.books} href="/admin/library" />
+          </div>
+        ) : null}
+
+        {myArticles ? (
+          <div className="grid gap-4 sm:grid-cols-3">
+            {articleStatuses.map((s) => (
+              <Stat
+                key={s}
+                label={`مقالات من: ${articleStatusLabels[s]}`}
+                value={myArticles[s]}
+                href="/admin/articles"
+                highlight={s === "pending"}
+              />
+            ))}
+          </div>
+        ) : null}
       </div>
 
       <section className="mt-8">

@@ -52,7 +52,9 @@ test("a researcher signs up, waits for approval, then signs in", async ({ page }
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole("button", { name: "خروج" })).toBeVisible()
 
-  // 5. Researchers cannot open the dashboard.
-  await page.goto("/admin")
-  await expect(page).toHaveURL(/\/$/)
+  // 5. Researchers reach only "my articles" in the dashboard (milestone 3).
+  await expect(page.getByRole("link", { name: "مقالات من" })).toBeVisible()
+  await page.goto("/admin/users")
+  await expect(page).toHaveURL(/\/admin$/)
+  await expect(page.getByRole("link", { name: "مدیریت کاربران" })).toHaveCount(0)
 })

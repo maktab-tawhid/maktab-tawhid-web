@@ -157,3 +157,60 @@ export function newSignupAdminEmail(input: {
     }),
   }
 }
+
+/* -------------------------------------------------- Article submissions (M3) */
+
+export function articleSubmittedAdminEmail(input: {
+  authorName: string
+  title: string
+  reviewUrl: string
+}): EmailMessage {
+  return {
+    subject: `مقالهٔ تازه برای بررسی: ${input.title}`,
+    ...layout({
+      heading: "مقالهٔ تازه در انتظار بررسی",
+      paragraphs: [`عنوان: ${input.title}`, `فرستنده: ${input.authorName}`],
+      action: { label: "بررسی در داشبورد", url: input.reviewUrl },
+    }),
+  }
+}
+
+export function articlePublishedEmail(input: {
+  name: string
+  title: string
+  articleUrl: string
+}): EmailMessage {
+  return {
+    subject: `مقالهٔ شما در ${SITE} منتشر شد`,
+    ...layout({
+      heading: "مقالهٔ شما منتشر شد",
+      paragraphs: [
+        `${input.name} گرامی، سلام.`,
+        `مقالهٔ «${input.title}» بررسی و در بخش مقالات پایگاه منتشر شد.`,
+      ],
+      action: { label: "مشاهدهٔ مقاله", url: input.articleUrl },
+    }),
+  }
+}
+
+export function articleRejectedEmail(input: {
+  name: string
+  title: string
+  note?: string | null
+  dashboardUrl: string
+}): EmailMessage {
+  const paragraphs = [
+    `${input.name} گرامی، سلام.`,
+    `مقالهٔ «${input.title}» در این مرحله برای انتشار پذیرفته نشد.`,
+  ]
+  if (input.note?.trim()) paragraphs.push(`نظر داور: ${input.note.trim()}`)
+  paragraphs.push("می‌توانید مقاله را اصلاح و دوباره برای بررسی ارسال کنید.")
+  return {
+    subject: `نتیجهٔ بررسی مقاله در ${SITE}`,
+    ...layout({
+      heading: "نتیجهٔ بررسی مقاله",
+      paragraphs,
+      action: { label: "مقالات من", url: input.dashboardUrl },
+    }),
+  }
+}

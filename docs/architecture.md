@@ -43,4 +43,24 @@ Database and object-storage clients are created lazily. This keeps secrets out o
 - New signups email every active admin with a link to `/admin/approvals`.
 - Email: `src/modules/mail/templates.ts` (pure, RTL HTML + text) and `src/server/mail/mailer.server.ts` (nodemailer over SMTP; logs instead of sending when `SMTP_HOST` is unset; never throws).
 
-Content tables and file storage on disk arrive in milestone 3.
+## Content and files (milestone 3)
+
+- Tables (`src/db/schema/content.ts`): `scholar`, `journal_issue`, `book`, `article`, `media_file`. Enumerations and Dari labels live in `src/modules/content/catalog.ts`.
+- **Access (requirement §4)** is one pure module, `src/modules/content/content-access.ts`, used by every page, server function and the file route:
+
+  | Content                 | Members (active accounts) | Visitors                |
+  | ----------------------- | ------------------------- | ----------------------- |
+  | Journal issue + details | read + download PDF       | read only               |
+  | مکتبی book              | view + download           | hidden                  |
+  | عمومی book              | view + download           | view + download         |
+  | Members' article        | view (+ PDF)              | hidden ("sign in" page) |
+  | Public article          | view (+ PDF)              | view (+ PDF)            |
+
+  Content managers see everything, including unpublished records.
+- **Files** are stored on disk under `MEDIA_ROOT` (`src/server/media/files.server.ts`), one `media_file` row each, named `yyyy/mm/<uuid>.<ext>`. The type is detected from the first bytes (JPEG, PNG, WebP, PDF only); images ≤ 5 MB, PDFs ≤ 50 MB.
+  - `POST /api/files` uploads (content managers; researchers may upload PDFs only). Forms upload first, then save the record with the file id; the server checks the file belongs to the uploader and has the right kind.
+  - `GET /api/files/:id` serves a file after resolving which record uses it, so changing a book's audience changes who can download it at once. Signed-out visitors get a 303 to `/auth?redirect=…`.
+  - One file belongs to exactly one record (a form can only attach a fresh upload of its own, or a file already on that record), so its access rule is unambiguous. Replacing or deleting a record deletes its old files.
+- **Articles workflow** (kept from the old site): researchers submit from `/admin/articles` → `pending` → an admin publishes (choosing اعضا / عمومی) or rejects with a note; the researcher is emailed either way. Researchers can edit or withdraw until publication; a rejected article goes back to review when edited. Admin uploads publish at once.
+- Researchers now hold `dashboard:access`, but every section except "مقالات" needs more; the overview shows them only their own submission counts. They still land on the public site after login.
+- `pnpm db:seed-content` loads the old site's scholars, issues, books and articles once (each table only while empty). Migrated images keep their old URLs in `*_url` columns until replaced by an upload.

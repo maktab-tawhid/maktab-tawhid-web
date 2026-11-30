@@ -71,7 +71,22 @@ Sources: Hostinger help centre, [Node.js limits](https://www.hostinger.com/suppo
    ```sh
    pnpm db:migrate
    ADMIN_EMAIL=... ADMIN_PASSWORD=... ADMIN_NAME="..." pnpm db:seed-admin
+   pnpm db:seed-content   # scholars, journal issues, books, articles from the old site (once)
    ```
+
+7. Create the uploads folder outside the app folder and keep it out of the web root:
+
+   ```sh
+   mkdir -p ~/maktab-media && chmod 750 ~/maktab-media
+   ```
+
+   Files are only served through `/api/files/:id`, which applies the members-only rules.
+   Include this folder in backups together with the database: a database restore without the
+   matching files (or the reverse) leaves broken downloads.
+
+   Migrated book covers still load from the old site (`maktabtawhid.org/books/:id/cover`).
+   Replace them with uploads in Dashboard → کتابخانه **before cut-over**, because the old site
+   stops serving them then.
 
    Remote MySQL access must be allowed for your IP in hPanel → Databases → Remote MySQL
    when running these from your own machine.
@@ -80,3 +95,7 @@ Sources: Hostinger help centre, [Node.js limits](https://www.hostinger.com/suppo
 
 Push to the connected branch; Hostinger rebuilds and restarts the app. If the release
 adds tables, run `pnpm db:migrate` against the production database before or right after.
+
+Upload size: PDFs up to 50 MB go through the app in one request. If Hostinger's proxy
+refuses large uploads on the staging site (HTTP 413), lower `mediaLimits.pdf` in
+`src/modules/media/storage.ts` to what the plan allows.

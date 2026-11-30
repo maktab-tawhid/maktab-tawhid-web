@@ -41,7 +41,8 @@ export interface Actor {
 const rolePermissions = {
   admin: permissions,
   supervisor: ["members:read", "dashboard:access", "messages:read"],
-  researcher: ["members:read", "articles:submit"],
+  // dashboard:access only opens "my articles"; every other section needs more.
+  researcher: ["members:read", "articles:submit", "dashboard:access"],
 } as const satisfies Record<Role, readonly Permission[]>
 
 export class AuthorizationError extends Error {
@@ -81,9 +82,17 @@ export function permissionsFor(actor: Actor | null | undefined): Permission[] {
   return permissions.filter((p) => can(actor, p))
 }
 
-/** Where a user lands after signing in. */
+/** True when the actor holds at least one of the permissions. */
+export function canAny(actor: Actor | null | undefined, list: readonly Permission[]): boolean {
+  return list.some((p) => can(actor, p))
+}
+
+/**
+ * Where a user lands after signing in: staff go to the dashboard, researchers
+ * go to the site (they reach "my articles" from the header link).
+ */
 export function homePathFor(actor: Actor | null | undefined): "/admin" | "/" {
-  return can(actor, "dashboard:access") ? "/admin" : "/"
+  return canAny(actor, ["users:manage", "messages:read"]) ? "/admin" : "/"
 }
 
 export const roleLabels: Record<Role, string> = {

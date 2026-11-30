@@ -19,7 +19,8 @@ Better Auth for accounts. Production runs as a Node.js web app on Hostinger
 3. `docker compose up -d` (MySQL on 3306, Mailpit UI on http://localhost:8025)
 4. `pnpm db:migrate`
 5. `pnpm db:seed-admin` (uses `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`)
-6. `pnpm dev` → http://localhost:3000, dashboard at http://localhost:3000/admin
+6. `pnpm db:seed-content` (the old site's scholars, journal issues, books and articles; runs once)
+7. `pnpm dev` → http://localhost:3000, dashboard at http://localhost:3000/admin
 
 ## Changing the database schema
 

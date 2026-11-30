@@ -101,6 +101,9 @@ jobs:
       - name: Seed the first admin
         run: pnpm db:seed-admin
 
+      - name: Seed migrated content, twice (second run must skip)
+        run: pnpm db:seed-content && pnpm db:seed-content
+
   e2e:
     name: Browser tests
     needs: [quality]
@@ -138,6 +141,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate
       - run: pnpm db:seed-admin
+      - run: pnpm db:seed-content
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v4

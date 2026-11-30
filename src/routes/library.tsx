@@ -1,28 +1,40 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { Download, Search } from "lucide-react"
+import { BookOpen, Download, Lock, Search } from "lucide-react"
 import { useState } from "react"
 
 import { Modal } from "@/components/patterns/modal"
 import { PageHero } from "@/components/patterns/page-hero"
-import { bookCover, bookDownload, library } from "@/modules/content"
+import { toFaDigits } from "@/lib/format"
+import { library } from "@/modules/content"
+import { type BookView, getLibraryPage } from "@/modules/content/books.functions"
 
 export const Route = createFileRoute("/library")({
   head: () => ({ meta: [{ title: library.documentTitle }] }),
+  loader: () => getLibraryPage({ data: {} }),
   component: LibraryPage,
 })
 
-type Book = (typeof library.books)[number]
+function Cover({ book, className }: Readonly<{ book: BookView; className: string }>) {
+  return book.cover ? (
+    <img src={book.cover} alt={book.title} loading="lazy" className={className} />
+  ) : (
+    <span className={`${className} grid place-items-center text-accent-ink`} aria-hidden="true">
+      <BookOpen className="size-6" />
+    </span>
+  )
+}
 
 function LibraryPage() {
+  const { books: all, hiddenMembersOnly } = Route.useLoaderData()
   const [query, setQuery] = useState("")
   const [filter, setFilter] = useState("all")
-  const [open, setOpen] = useState<Book | null>(null)
+  const [open, setOpen] = useState<BookView | null>(null)
 
-  const featured = library.books.find((b) => b.id === library.featured.bookId) ?? library.books[0]
+  const featured = all.find((b) => b.featured) ?? all[0]
   const q = query.trim()
-  const books = library.books.filter(
+  const books = all.filter(
     (b) =>
-      (filter === "all" || b.category === filter) &&
+      (filter === "all" || b.topic === filter) &&
       (!q || b.title.includes(q) || b.author.includes(q)),
   )
 
@@ -35,38 +47,41 @@ function LibraryPage() {
       />
 
       {/* Featured book */}
-      <section className="container-site section-gap">
-        <div className="panel grid gap-8 p-8 md:grid-cols-[220px_1fr] max-sm:p-5">
-          <img
-            src={bookCover(featured.id)}
-            alt={featured.title}
-            className="aspect-[2/3] w-full max-w-[220px] rounded-[6px_12px_12px_6px] object-cover shadow-up"
-          />
-          <div>
-            <span className="chip">{library.featured.label}</span>
-            <p className="text-[12.5px] text-faint">
-              {library.authorPrefix}
-              {featured.author}
-            </p>
-            <h2 className="mt-1 text-section">{featured.title}</h2>
-            <p className="text-[13px] text-accent-ink">{library.featured.department}</p>
-            <p className="mt-3 leading-[2.1] text-body">{featured.summary}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href={bookDownload(featured.id)} className="btn-solid h-[46px] px-5">
-                <Download className="size-4" aria-hidden="true" />
-                {library.featured.download}
-              </a>
-              <button
-                type="button"
-                className="btn-cta cursor-pointer bg-transparent"
-                onClick={() => setOpen(featured)}
-              >
-                {library.featured.summary}
-              </button>
+      {featured ? (
+        <section className="container-site section-gap">
+          <div className="panel grid gap-8 p-8 md:grid-cols-[220px_1fr] max-sm:p-5">
+            <Cover
+              book={featured}
+              className="aspect-[2/3] w-full max-w-[220px] rounded-[6px_12px_12px_6px] bg-tint-blue object-cover shadow-up"
+            />
+            <div>
+              <span className="chip">{library.featured.label}</span>
+              <p className="text-[12.5px] text-faint">
+                {library.authorPrefix}
+                {featured.author}
+              </p>
+              <h2 className="mt-1 text-section">{featured.title}</h2>
+              <p className="text-[13px] text-accent-ink">{library.featured.department}</p>
+              <p className="mt-3 leading-[2.1] text-body">{featured.summary}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {featured.pdfUrl ? (
+                  <a href={featured.pdfUrl} className="btn-solid h-[46px] px-5">
+                    <Download className="size-4" aria-hidden="true" />
+                    {library.featured.download}
+                  </a>
+                ) : null}
+                <button
+                  type="button"
+                  className="btn-cta cursor-pointer bg-transparent"
+                  onClick={() => setOpen(featured)}
+                >
+                  {library.featured.summary}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* Catalogue */}
       <section className="container-site section-gap">
@@ -82,6 +97,18 @@ function LibraryPage() {
             />
           </label>
         </div>
+        {hiddenMembersOnly > 0 ? (
+          <p className="mt-5 flex flex-wrap items-center gap-2 rounded-s border border-line bg-surface px-4 py-3 text-[13px] text-body">
+            <Lock className="size-4 shrink-0 text-accent-ink" aria-hidden="true" />
+            {toFaDigits(hiddenMembersOnly)} کتاب مکتبی ویژهٔ اعضای ثبت‌نام‌شده است.
+            <a
+              href={`/auth?redirect=${encodeURIComponent("/library")}`}
+              className="font-bold text-accent-ink hover:underline"
+            >
+              ورود / ثبت‌نام
+            </a>
+          </p>
+        ) : null}
         <fieldset className="m-0 min-w-0 border-0 p-0 tabs mt-5 mb-6" aria-label="دسته‌بندی کتب">
           {library.filters.map((f) => (
             <button
@@ -99,14 +126,17 @@ function LibraryPage() {
         <div className="grid-3">
           {books.map((b) => (
             <article key={b.id} className="pa-card flex-row">
-              <img
-                src={bookCover(b.id)}
-                alt={b.title}
-                loading="lazy"
+              <Cover
+                book={b}
                 className="m-4 me-0 aspect-[2/3] w-24 shrink-0 self-start rounded-[4px_8px_8px_4px] bg-tint-blue object-cover shadow-card"
               />
               <div className="card-body">
                 <h3 className="card-title mt-0">{b.title}</h3>
+                {b.audience === "maktabi" ? (
+                  <span className="w-fit rounded-pill bg-navy-2 px-2 py-0.5 text-[11px] font-bold text-white">
+                    مکتبی · ویژهٔ اعضا
+                  </span>
+                ) : null}
                 <span className="card-meta mt-0">
                   {library.authorPrefix}
                   {b.author}
@@ -120,12 +150,14 @@ function LibraryPage() {
                   >
                     {library.summaryButton}
                   </button>
-                  <a
-                    href={bookDownload(b.id)}
-                    className="text-[12.5px] font-bold text-accent-ink hover:underline"
-                  >
-                    {library.downloadButton}
-                  </a>
+                  {b.pdfUrl ? (
+                    <a
+                      href={b.pdfUrl}
+                      className="text-[12.5px] font-bold text-accent-ink hover:underline"
+                    >
+                      {library.downloadButton}
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </article>

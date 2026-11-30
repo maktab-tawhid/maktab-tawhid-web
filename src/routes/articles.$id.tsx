@@ -1,30 +1,74 @@
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { Download, Quote } from "lucide-react"
+import { Download, Lock, Quote } from "lucide-react"
 import { useState } from "react"
 
 import { CitationModal } from "@/components/patterns/citation-modal"
 import { PageHero } from "@/components/patterns/page-hero"
 import { Input, Textarea } from "@/components/ui/input"
-import { articles } from "@/modules/content"
+import { formatFileSize, toFaDigits } from "@/lib/format"
+import { articleStatusLabels, articles, articleTopicLabels, paragraphs } from "@/modules/content"
+import { type ArticleDetail, getArticle } from "@/modules/content/articles.functions"
 
 export const Route = createFileRoute("/articles/$id")({
-  loader: ({ params }) => {
-    const article = articles.items.find((a) => String(a.id) === params.id)
-    if (!article) throw notFound()
-    return article
+  loader: async ({ params }) => {
+    if (!/^\d{1,9}$/.test(params.id)) throw notFound()
+    const result = await getArticle({ data: { id: Number(params.id) } })
+    if (result.status === "not-found") throw notFound()
+    return result
   },
   head: ({ loaderData }) => ({
-    meta: [{ title: loaderData ? `${loaderData.title} | مکتب توحید` : articles.documentTitle }],
+    meta: [
+      {
+        title:
+          loaderData?.status === "ok"
+            ? `${loaderData.article.title} | مکتب توحید`
+            : articles.documentTitle,
+      },
+    ],
   }),
-  component: ArticlePage,
+  component: ArticleRoute,
 })
+
+function ArticleRoute() {
+  const result = Route.useLoaderData()
+  const { id } = Route.useParams()
+  if (result.status === "ok") return <ArticlePage a={result.article} />
+  // Requirement §4: members-only articles are not shown to visitors.
+  return (
+    <>
+      <PageHero
+        breadcrumb={[
+          { href: "/", label: "صفحه اصلی" },
+          { href: "/articles", label: articles.detail.breadcrumb },
+        ]}
+        title="مقالهٔ ویژهٔ اعضا"
+        watermark="پژوهش"
+      />
+      <div className="container-site section-gap">
+        <div className="panel mx-auto flex max-w-lg flex-col items-center gap-4 p-8 text-center">
+          <span className="grid size-12 place-items-center rounded-bubble-s bg-accent-soft text-accent-ink">
+            <Lock className="size-5" aria-hidden="true" />
+          </span>
+          <p className="leading-[2] text-body">
+            این مقاله فقط برای اعضای ثبت‌نام‌شدهٔ پایگاه قابل مشاهده است.
+          </p>
+          <a
+            href={`/auth?redirect=${encodeURIComponent(`/articles/${id}`)}`}
+            className="btn-solid h-11 px-6"
+          >
+            ورود / ثبت‌نام
+          </a>
+        </div>
+      </div>
+    </>
+  )
+}
 
 function truncate(s: string, n: number) {
   return s.length > n ? `${s.slice(0, n)}...` : s
 }
 
-function ArticlePage() {
-  const a = Route.useLoaderData()
+function ArticlePage({ a }: Readonly<{ a: ArticleDetail }>) {
   const d = articles.detail
   const [cite, setCite] = useState(false)
 
@@ -36,7 +80,7 @@ function ArticlePage() {
           { href: "/articles", label: d.breadcrumb },
           { label: truncate(a.title, 40) },
         ]}
-        kicker={a.department}
+        kicker={articleTopicLabels[a.topic]}
         title={a.title}
         watermark="پژوهش"
       >
@@ -48,12 +92,12 @@ function ArticlePage() {
           <span aria-hidden="true">•</span>
           <span>
             {d.datePrefix}
-            {a.date}
+            {a.dateLabel}
           </span>
           <span aria-hidden="true">•</span>
           <span>
             {d.viewsPrefix}
-            {a.views}
+            {toFaDigits(a.views)}
             {d.viewsSuffix}
           </span>
         </p>
@@ -61,13 +105,22 @@ function ArticlePage() {
 
       <div className="container-site section-gap grid gap-8 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0">
+          {a.status !== "published" ? (
+            <p className="mb-4 rounded-s border border-gold/40 bg-tint-sand px-4 py-3 text-[13px] text-body">
+              پیش‌نمایش — وضعیت: {articleStatusLabels[a.status]}. این مقاله هنوز برای بازدیدکنندگان
+              نمایش داده نمی‌شود.
+            </p>
+          ) : null}
           <article className="panel p-8 max-sm:p-5">
             <h2 className="text-[15px]" dir="auto">
               {d.abstractLabel}
             </h2>
             <p className="mt-2 rounded-s bg-tint-sand p-4 leading-[2.1] text-body">{a.abstract}</p>
             <div className="prose-read mt-6 max-w-none">
-              <p>{a.body}</p>
+              {paragraphs(a.body).map((p, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: paragraphs are static text in order
+                <p key={i}>{p}</p>
+              ))}
             </div>
           </article>
 
@@ -119,15 +172,15 @@ function ArticlePage() {
           </div>
           <div className="panel flex flex-col gap-3 p-5">
             <h4 className="text-[15px]">{d.downloadTitle}</h4>
-            {/* PDF files are attached in milestone 3 */}
-            <button
-              type="button"
-              disabled
-              className="btn-solid h-11 justify-center disabled:opacity-60"
-            >
-              <Download className="size-4" aria-hidden="true" />
-              {d.downloadLabel}
-            </button>
+            {a.pdfUrl ? (
+              <a href={a.pdfUrl} className="btn-solid h-11 justify-center">
+                <Download className="size-4" aria-hidden="true" />
+                {d.downloadLabel}
+                {a.pdfSizeBytes ? ` (${formatFileSize(a.pdfSizeBytes)})` : ""}
+              </a>
+            ) : (
+              <p className="text-[12.5px] text-faint">نسخهٔ PDF برای این مقاله بارگذاری نشده است.</p>
+            )}
             <button
               type="button"
               className="btn-cta cursor-pointer justify-center bg-transparent"
@@ -140,7 +193,11 @@ function ArticlePage() {
         </aside>
       </div>
 
-      <CitationModal article={cite ? a : null} onClose={() => setCite(false)} short />
+      <CitationModal
+        article={cite ? { author: a.author, title: a.title, date: a.dateLabel } : null}
+        onClose={() => setCite(false)}
+        short
+      />
     </>
   )
 }

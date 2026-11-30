@@ -18,9 +18,13 @@ import type { ReactNode } from "react"
 import { Logo } from "@/components/site/logo"
 import { SignOutButton } from "@/components/site/sign-out-button"
 import { cn } from "@/lib/utils"
-import { can, roleLabels } from "@/modules/access"
+import { roleLabels } from "@/modules/access"
 import type { SessionUser } from "@/modules/auth"
-import { type DashboardSectionSlug, dashboardSections } from "@/modules/dashboard/sections"
+import {
+  canOpenSection,
+  type DashboardSectionSlug,
+  dashboardSections,
+} from "@/modules/dashboard/sections"
 
 const icons: Record<DashboardSectionSlug, LucideIcon> = {
   approvals: UserCheck,
@@ -44,7 +48,7 @@ type ShellProps = Readonly<{
 
 /** Dashboard frame: start-side navigation, top bar, content area. RTL, phone-friendly. */
 export function DashboardShell({ user, pathname, title, children }: ShellProps) {
-  const sections = dashboardSections.filter((s) => can(user, s.permission))
+  const sections = dashboardSections.filter((s) => canOpenSection(user, s))
   const linkClass = (active: boolean) =>
     cn(
       "flex items-center gap-2.5 rounded-bubble-xs px-3 py-2 text-[14px] whitespace-nowrap transition-colors",

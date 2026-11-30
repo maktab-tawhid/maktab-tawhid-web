@@ -46,3 +46,6 @@ Desktop.ini
 .idea/
 .vscode/
 .qodo/
+
+# Local uploads (MEDIA_ROOT)
+.media/

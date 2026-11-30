@@ -20,13 +20,19 @@ import { Route as SavanihRouteImport } from './routes/savanih'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminSectionRouteImport } from './routes/admin.$section'
 import { Route as AdminApprovalsRouteImport } from './routes/admin.approvals'
+import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
+import { Route as AdminJournalRouteImport } from './routes/admin.journal'
+import { Route as AdminLibraryRouteImport } from './routes/admin.library'
+import { Route as AdminScholarsRouteImport } from './routes/admin.scholars'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as ApiFilesRouteImport } from './routes/api.files'
 import { Route as ApiHealthRouteImport } from './routes/api.health'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesIdRouteImport } from './routes/articles.$id'
 import { Route as AuthForgotRouteImport } from './routes/auth_.forgot'
 import { Route as AuthResetRouteImport } from './routes/auth_.reset'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
+import { Route as ApiFilesIdRouteImport } from './routes/api.files.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -83,10 +89,35 @@ const AdminApprovalsRoute = AdminApprovalsRouteImport.update({
   path: '/approvals',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminArticlesRoute = AdminArticlesRouteImport.update({
+  id: '/articles',
+  path: '/articles',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminJournalRoute = AdminJournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLibraryRoute = AdminLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminScholarsRoute = AdminScholarsRouteImport.update({
+  id: '/scholars',
+  path: '/scholars',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
   id: '/users',
   path: '/users',
   getParentRoute: () => AdminRoute,
+} as any)
+const ApiFilesRoute = ApiFilesRouteImport.update({
+  id: '/api/files',
+  path: '/api/files',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
@@ -118,6 +149,11 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiFilesIdRoute = ApiFilesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiFilesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -130,7 +166,12 @@ export interface FileRoutesByFullPath {
   '/savanih': typeof SavanihRoute
   '/admin/$section': typeof AdminSectionRoute
   '/admin/approvals': typeof AdminApprovalsRoute
+  '/admin/articles': typeof AdminArticlesRoute
+  '/admin/journal': typeof AdminJournalRoute
+  '/admin/library': typeof AdminLibraryRoute
+  '/admin/scholars': typeof AdminScholarsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/api/files': typeof ApiFilesRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/articles/$id': typeof ArticlesIdRoute
   '/auth/forgot': typeof AuthForgotRoute
@@ -138,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/files/$id': typeof ApiFilesIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -149,7 +191,12 @@ export interface FileRoutesByTo {
   '/savanih': typeof SavanihRoute
   '/admin/$section': typeof AdminSectionRoute
   '/admin/approvals': typeof AdminApprovalsRoute
+  '/admin/articles': typeof AdminArticlesRoute
+  '/admin/journal': typeof AdminJournalRoute
+  '/admin/library': typeof AdminLibraryRoute
+  '/admin/scholars': typeof AdminScholarsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/api/files': typeof ApiFilesRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/articles/$id': typeof ArticlesIdRoute
   '/auth/forgot': typeof AuthForgotRoute
@@ -157,6 +204,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/articles': typeof ArticlesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/files/$id': typeof ApiFilesIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -170,7 +218,12 @@ export interface FileRoutesById {
   '/savanih': typeof SavanihRoute
   '/admin/$section': typeof AdminSectionRoute
   '/admin/approvals': typeof AdminApprovalsRoute
+  '/admin/articles': typeof AdminArticlesRoute
+  '/admin/journal': typeof AdminJournalRoute
+  '/admin/library': typeof AdminLibraryRoute
+  '/admin/scholars': typeof AdminScholarsRoute
   '/admin/users': typeof AdminUsersRoute
+  '/api/files': typeof ApiFilesRouteWithChildren
   '/api/health': typeof ApiHealthRoute
   '/articles/$id': typeof ArticlesIdRoute
   '/auth_/forgot': typeof AuthForgotRoute
@@ -178,6 +231,7 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/files/$id': typeof ApiFilesIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -192,7 +246,12 @@ export interface FileRouteTypes {
     | '/savanih'
     | '/admin/$section'
     | '/admin/approvals'
+    | '/admin/articles'
+    | '/admin/journal'
+    | '/admin/library'
+    | '/admin/scholars'
     | '/admin/users'
+    | '/api/files'
     | '/api/health'
     | '/articles/$id'
     | '/auth/forgot'
@@ -200,6 +259,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/articles/'
     | '/api/auth/$'
+    | '/api/files/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -211,7 +271,12 @@ export interface FileRouteTypes {
     | '/savanih'
     | '/admin/$section'
     | '/admin/approvals'
+    | '/admin/articles'
+    | '/admin/journal'
+    | '/admin/library'
+    | '/admin/scholars'
     | '/admin/users'
+    | '/api/files'
     | '/api/health'
     | '/articles/$id'
     | '/auth/forgot'
@@ -219,6 +284,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/articles'
     | '/api/auth/$'
+    | '/api/files/$id'
   id:
     | '__root__'
     | '/'
@@ -231,7 +297,12 @@ export interface FileRouteTypes {
     | '/savanih'
     | '/admin/$section'
     | '/admin/approvals'
+    | '/admin/articles'
+    | '/admin/journal'
+    | '/admin/library'
+    | '/admin/scholars'
     | '/admin/users'
+    | '/api/files'
     | '/api/health'
     | '/articles/$id'
     | '/auth_/forgot'
@@ -239,6 +310,7 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/articles/'
     | '/api/auth/$'
+    | '/api/files/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -250,6 +322,7 @@ export interface RootRouteChildren {
   MahdaviatRoute: typeof MahdaviatRoute
   PrayerRoute: typeof PrayerRoute
   SavanihRoute: typeof SavanihRoute
+  ApiFilesRoute: typeof ApiFilesRouteWithChildren
   ApiHealthRoute: typeof ApiHealthRoute
   ArticlesIdRoute: typeof ArticlesIdRoute
   AuthForgotRoute: typeof AuthForgotRoute
@@ -337,12 +410,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminApprovalsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/articles': {
+      id: '/admin/articles'
+      path: '/articles'
+      fullPath: '/admin/articles'
+      preLoaderRoute: typeof AdminArticlesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/journal': {
+      id: '/admin/journal'
+      path: '/journal'
+      fullPath: '/admin/journal'
+      preLoaderRoute: typeof AdminJournalRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/library': {
+      id: '/admin/library'
+      path: '/library'
+      fullPath: '/admin/library'
+      preLoaderRoute: typeof AdminLibraryRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/scholars': {
+      id: '/admin/scholars'
+      path: '/scholars'
+      fullPath: '/admin/scholars'
+      preLoaderRoute: typeof AdminScholarsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/users': {
       id: '/admin/users'
       path: '/users'
       fullPath: '/admin/users'
       preLoaderRoute: typeof AdminUsersRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/api/files': {
+      id: '/api/files'
+      path: '/api/files'
+      fullPath: '/api/files'
+      preLoaderRoute: typeof ApiFilesRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/health': {
       id: '/api/health'
@@ -386,12 +494,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/files/$id': {
+      id: '/api/files/$id'
+      path: '/$id'
+      fullPath: '/api/files/$id'
+      preLoaderRoute: typeof ApiFilesIdRouteImport
+      parentRoute: typeof ApiFilesRoute
+    }
   }
 }
 
 interface AdminRouteChildren {
   AdminSectionRoute: typeof AdminSectionRoute
   AdminApprovalsRoute: typeof AdminApprovalsRoute
+  AdminArticlesRoute: typeof AdminArticlesRoute
+  AdminJournalRoute: typeof AdminJournalRoute
+  AdminLibraryRoute: typeof AdminLibraryRoute
+  AdminScholarsRoute: typeof AdminScholarsRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
@@ -399,11 +518,27 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminSectionRoute: AdminSectionRoute,
   AdminApprovalsRoute: AdminApprovalsRoute,
+  AdminArticlesRoute: AdminArticlesRoute,
+  AdminJournalRoute: AdminJournalRoute,
+  AdminLibraryRoute: AdminLibraryRoute,
+  AdminScholarsRoute: AdminScholarsRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface ApiFilesRouteChildren {
+  ApiFilesIdRoute: typeof ApiFilesIdRoute
+}
+
+const ApiFilesRouteChildren: ApiFilesRouteChildren = {
+  ApiFilesIdRoute: ApiFilesIdRoute,
+}
+
+const ApiFilesRouteWithChildren = ApiFilesRoute._addFileChildren(
+  ApiFilesRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -414,6 +549,7 @@ const rootRouteChildren: RootRouteChildren = {
   MahdaviatRoute: MahdaviatRoute,
   PrayerRoute: PrayerRoute,
   SavanihRoute: SavanihRoute,
+  ApiFilesRoute: ApiFilesRouteWithChildren,
   ApiHealthRoute: ApiHealthRoute,
   ArticlesIdRoute: ArticlesIdRoute,
   AuthForgotRoute: AuthForgotRoute,

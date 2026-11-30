@@ -17,6 +17,8 @@ type ModalProps = Readonly<{
   children: ReactNode
   /** Replaces the default footer (a single close button), e.g. with form actions. */
   footer?: ReactNode
+  /** Wider panel for long forms (dashboard editors). */
+  wide?: boolean
 }>
 
 /**
@@ -24,7 +26,7 @@ type ModalProps = Readonly<{
  * Built on Base UI Dialog (not native <dialog>) so selects, menus and tooltips
  * opened inside it can float above it.
  */
-export function Modal({ open, onClose, title, closeLabel, children, footer }: ModalProps) {
+export function Modal({ open, onClose, title, closeLabel, children, footer, wide }: ModalProps) {
   return (
     <Dialog
       open={open}
@@ -32,7 +34,10 @@ export function Modal({ open, onClose, title, closeLabel, children, footer }: Mo
         if (!next) onClose()
       }}
     >
-      <DialogContent closeLabel={closeLabel} className="w-[min(560px,calc(100vw-32px))]">
+      <DialogContent
+        closeLabel={closeLabel}
+        className={wide ? "w-[min(780px,calc(100vw-32px))]" : "w-[min(560px,calc(100vw-32px))]"}
+      >
         <DialogHeader>
           <DialogTitle className="text-[16px]">{title}</DialogTitle>
         </DialogHeader>

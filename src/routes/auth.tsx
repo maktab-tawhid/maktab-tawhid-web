@@ -6,17 +6,26 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Input, Label, PasswordInput } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { homePathFor, type SignupRole, signupRoles } from "@/modules/access"
-import { toSessionUser } from "@/modules/auth"
+import { safeRedirect, toSessionUser } from "@/modules/auth"
 import { authClient } from "@/modules/auth/auth-client"
 import { getCurrentUser } from "@/modules/auth/session.functions"
 import { auth, site } from "@/modules/content"
 
 export const Route = createFileRoute("/auth")({
   head: () => ({ meta: [{ title: auth.documentTitle }] }),
+  // `redirect` brings a member back to what they asked for (e.g. a members-only PDF).
+  validateSearch: (search: Record<string, unknown>): { redirect?: string } => {
+    const target = safeRedirect(search.redirect)
+    return target ? { redirect: target } : {}
+  },
   // Already signed in → go where this user belongs.
-  beforeLoad: async () => {
+  beforeLoad: async ({ search }) => {
     const current = await getCurrentUser({ data: {} })
-    if (current) throw redirect({ to: homePathFor(current) })
+    if (current) {
+      const target = search.redirect ?? homePathFor(current)
+      // File downloads are server routes, not pages: leave the app to fetch them.
+      throw redirect({ href: target, reloadDocument: target.startsWith("/api/") })
+    }
   },
   component: AuthPage,
 })
@@ -35,6 +44,7 @@ function field(form: HTMLFormElement, name: string): string {
 
 /** Standalone researcher portal: login / register forms + benefits panel. */
 function AuthPage() {
+  const search = Route.useSearch()
   const [mode, setMode] = useState<"login" | "register">("login")
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -64,7 +74,7 @@ function AuthPage() {
     }
     const user = toSessionUser(data.user as unknown as Record<string, unknown>)
     // Full navigation so the root route re-reads the session cookie.
-    window.location.assign(homePathFor(user))
+    window.location.assign(search.redirect ?? homePathFor(user))
   }
 
   async function onRegister(e: FormEvent<HTMLFormElement>) {

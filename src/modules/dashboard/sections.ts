@@ -1,4 +1,4 @@
-import type { Permission } from "@/modules/access"
+import { type Actor, canAny, type Permission } from "@/modules/access"
 
 /**
  * The ten dashboard modules from requirement §7, in the document's order,
@@ -65,7 +65,8 @@ export const dashboardSections = [
     slug: "articles",
     label: "مقالات",
     task: "آپلود مقاله (اعضا / عمومی) و بررسی مقالات ارسالی محققان",
-    permission: "content:manage",
+    // Researchers see their own submissions here.
+    permission: ["content:manage", "articles:submit"],
     milestone: 3,
   },
   {
@@ -79,7 +80,8 @@ export const dashboardSections = [
   slug: string
   label: string
   task: string
-  permission: Permission
+  /** One permission, or a list where any one is enough. */
+  permission: Permission | readonly Permission[]
   milestone: number
 }[]
 
@@ -88,4 +90,13 @@ export type DashboardSectionSlug = DashboardSection["slug"]
 
 export function findSection(slug: string): DashboardSection | undefined {
   return dashboardSections.find((s) => s.slug === slug)
+}
+
+export function canOpenSection(
+  actor: Actor | null | undefined,
+  section: DashboardSection,
+): boolean {
+  const list: readonly Permission[] =
+    typeof section.permission === "string" ? [section.permission] : section.permission
+  return canAny(actor, list)
 }
