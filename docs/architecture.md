@@ -72,3 +72,21 @@ Database and object-storage clients are created lazily. This keeps secrets out o
 - Session-checked links (`/api/files/:id`, `?download=1`) are unchanged: members download; visitors get a 303 to `/auth?redirect=…`.
 - `/api/files/:id` honours single byte ranges (206 / 416) so the reader loads large PDFs page by page.
 - Tests: `tests/unit/content-access.test.ts` and `signed-links.test.ts` for the rules; `tests/e2e/content.spec.ts` walks every row of the §4 table as a member and as a visitor.
+
+## Home page and messages (milestone 5)
+
+Scope defaults used (client questions Q7–Q9 / G6–G8, G11 were not answered):
+
+| Question          | Default implemented                                                                                                                            |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Poster (G8)       | The poster is the home hero image only; headline, lead and buttons stay fixed.                                                                 |
+| Contact page (G6) | The separate contact form stays; its messages land in the dashboard inbox.                                                                     |
+| Prayer times (G7) | The admin enters a table per Afghan solar month (one row per day, the five times the site already shows); the site shows today's row in Kabul. |
+| Comments (G11)    | Comments appear on the article only after an admin approves them.                                                                              |
+
+- **Tables** (`src/db/schema/site.ts`): `message` (contact messages and comments, full text), `site_setting` (JSON per key; `poster`), `prayer_time` (PK month + day).
+- **Public forms** (`src/components/patterns/public-form.tsx`, `src/modules/messages/`): contact form on `/contact` and the home page; comment form on articles. Spam defences: hidden honeypot field, minimum 3 s fill time (silently dropped), at most 5 submissions per IP per 10 minutes (counted in `message` via an HMAC of the IP, so no addresses are stored). New contact messages email every active admin.
+- **Inbox** (`/admin/messages`): contact messages (new → read → archived) and comments (pending → approved / rejected), each with its full text, sender and a "reply by email" link. Supervisors read; admins (`messages:manage`) approve, mark, archive and delete. Incoming mail to the site's mailboxes is not imported; replies are sent from the admin's own mail app.
+- **Poster** (`/admin/poster`, `settings:manage`): upload replaces the hero image at once; "back to default" restores the built-in image. The old poster file is deleted when replaced.
+- **Prayer times** (`/admin/prayer`, `settings:manage`): month picker, editable day table (Persian or Latin digits, `4:52` → `04:52`), paste from Excel/Sheets, saving replaces that month. `/prayer` shows today's times and the month's table; the home block shows today's times. Without a row for today the site shows the built-in times.
+- Tests: `tests/unit/milestone5-rules.test.ts`; `tests/e2e/site.spec.ts` covers the four acceptance checks (message in inbox, comment after approval, prayer change on next load, poster replaces hero).

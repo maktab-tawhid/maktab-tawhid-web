@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start"
 import { and, count, desc, eq, inArray, sql } from "drizzle-orm"
 
 import { getDatabase } from "@/db/client.server"
-import { type ArticleRow, article, user } from "@/db/schema"
+import { type ArticleRow, article, message, user } from "@/db/schema"
 import { emptyInputSchema } from "@/modules/foundation/foundation.schemas"
 import {
   articlePublishedEmail,
@@ -249,6 +249,8 @@ export const deleteArticle = createServerFn({ method: "POST" })
     const [current] = await db.select().from(article).where(eq(article.id, data.id)).limit(1)
     if (!current) return { ok: false, code: "NOT_FOUND" }
     await db.delete(article).where(eq(article.id, data.id))
+    // Its comments go too, so the inbox has no links to a missing article.
+    await db.delete(message).where(eq(message.articleId, data.id))
     await deleteFiles([current.pdfFileId])
     await audit(
       actor.id,
@@ -337,12 +339,12 @@ async function notifyAdmins(authorName: string, title: string) {
       .select({ email: user.email })
       .from(user)
       .where(and(eq(user.role, "admin"), eq(user.status, "active")))
-    const message = articleSubmittedAdminEmail({
+    const mail = articleSubmittedAdminEmail({
       authorName,
       title,
       reviewUrl: appUrl("/admin/articles"),
     })
-    await Promise.all(admins.map((a) => sendEmail(a.email, message)))
+    await Promise.all(admins.map((a) => sendEmail(a.email, mail)))
   } catch (error) {
     console.error("[articles] could not notify admins", error)
   }
@@ -413,6 +415,7 @@ export const withdrawMySubmission = createServerFn({ method: "POST" })
     if (!current) return { ok: false, code: "NOT_FOUND" }
     if (!canAuthorEdit(current.status)) return { ok: false, code: "NOT_EDITABLE" }
     await getDatabase().delete(article).where(eq(article.id, data.id))
+    await getDatabase().delete(message).where(eq(message.articleId, data.id))
     await deleteFiles([current.pdfFileId])
     await audit(actor.id, "article.withdrawn", { type: "article", id: data.id })
     return { ok: true }

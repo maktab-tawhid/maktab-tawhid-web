@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start"
-import { count, eq } from "drizzle-orm"
+import { and, count, eq } from "drizzle-orm"
 
 import { getDatabase } from "@/db/client.server"
-import { article, book, journalIssue, scholar, user } from "@/db/schema"
+import { article, book, journalIssue, message, scholar, user } from "@/db/schema"
 import { type AccountStatus, can, canAny, type Role, roles } from "@/modules/access"
 import type { ArticleStatus } from "@/modules/content/catalog"
 import { emptyInputSchema } from "@/modules/foundation/foundation.schemas"
@@ -13,6 +13,8 @@ export interface DashboardOverview {
   users: { pendingSignups: number; activeByRole: Record<Role, number>; totalUsers: number } | null
   /** Content managers only. */
   content: { scholars: number; issues: number; books: number; pendingArticles: number } | null
+  /** Staff with inbox access: unhandled contact messages and comments. */
+  inbox: { newContacts: number; pendingComments: number } | null
   /** Researchers: their own submissions by status. */
   myArticles: Record<ArticleStatus, number> | null
 }
@@ -23,7 +25,12 @@ export const getDashboardOverview = createServerFn({ method: "GET" })
   .handler(async (): Promise<DashboardOverview> => {
     const actor = await requireActor("dashboard:access")
     const db = getDatabase()
-    const overview: DashboardOverview = { users: null, content: null, myArticles: null }
+    const overview: DashboardOverview = {
+      users: null,
+      content: null,
+      inbox: null,
+      myArticles: null,
+    }
 
     if (canAny(actor, ["users:manage", "messages:read"])) {
       const rows = await db
@@ -39,6 +46,20 @@ export const getDashboardOverview = createServerFn({ method: "GET" })
         if (row.status === "active") activeByRole[row.role] += row.n
       }
       overview.users = { pendingSignups, activeByRole, totalUsers }
+    }
+
+    if (can(actor, "messages:read")) {
+      const [[contacts], [comments]] = await Promise.all([
+        db
+          .select({ n: count() })
+          .from(message)
+          .where(and(eq(message.kind, "contact"), eq(message.status, "new"))),
+        db
+          .select({ n: count() })
+          .from(message)
+          .where(and(eq(message.kind, "comment"), eq(message.status, "pending"))),
+      ])
+      overview.inbox = { newContacts: contacts?.n ?? 0, pendingComments: comments?.n ?? 0 }
     }
 
     if (can(actor, "content:manage")) {

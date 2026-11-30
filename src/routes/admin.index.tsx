@@ -1,5 +1,5 @@
 import { createFileRoute, useRouterState } from "@tanstack/react-router"
-import { ArrowLeft, FileText, UserCheck } from "lucide-react"
+import { ArrowLeft, FileText, Inbox, MessageSquare, UserCheck } from "lucide-react"
 import type { ReactNode } from "react"
 
 import { DashboardShell } from "@/components/dashboard/dashboard-shell"
@@ -61,7 +61,7 @@ function Stat({
 
 function OverviewPage() {
   const { currentUser } = Route.useRouteContext()
-  const { users, content, myArticles } = Route.useLoaderData()
+  const { users, content, inbox, myArticles } = Route.useLoaderData()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const sections = dashboardSections.filter((s) => canOpenSection(currentUser, s))
   const icon = (Icon: typeof UserCheck) => <Icon className="size-4" aria-hidden="true" />
@@ -82,6 +82,25 @@ function OverviewPage() {
             {roles.map((r) => (
               <Stat key={r} label={`${roleLabels[r]} (فعال)`} value={users.activeByRole[r]} />
             ))}
+          </div>
+        ) : null}
+
+        {inbox ? (
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <Stat
+              label="پیام‌های تازه"
+              value={inbox.newContacts}
+              href="/admin/messages"
+              icon={icon(Inbox)}
+              highlight={inbox.newContacts > 0}
+            />
+            <Stat
+              label="نظرهای در انتظار تأیید"
+              value={inbox.pendingComments}
+              href="/admin/messages?kind=comment&status=pending"
+              icon={icon(MessageSquare)}
+              highlight={inbox.pendingComments > 0}
+            />
           </div>
         ) : null}
 

@@ -3,6 +3,7 @@
 import { auditLog } from "./audit"
 import { account, session, user, verification } from "./auth"
 import { article, book, journalIssue, mediaFile, scholar } from "./content"
+import { message, prayerTime, siteSetting } from "./site"
 
 export { auditLog } from "./audit"
 export { account, session, type UserRow, user, verification } from "./auth"
@@ -19,6 +20,13 @@ export {
   type ScholarRow,
   scholar,
 } from "./content"
+export {
+  type MessageRow,
+  message,
+  type PrayerTimeRow,
+  prayerTime,
+  siteSetting,
+} from "./site"
 
 export const schema = {
   user,
@@ -31,6 +39,9 @@ export const schema = {
   journalIssue,
   book,
   article,
+  message,
+  siteSetting,
+  prayerTime,
 }
 
 export type DatabaseSchema = typeof schema

@@ -3,15 +3,23 @@ import { ArrowLeft, BookOpen, Download, GraduationCap, Network } from "lucide-re
 
 import { LiveClock } from "@/components/patterns/live-clock"
 import { PrayerTimes } from "@/components/patterns/prayer-times"
+import { ContactForm } from "@/components/patterns/public-form"
 import { SectionHeading } from "@/components/patterns/section-heading"
-import { Input, Label, Textarea } from "@/components/ui/input"
 import { toFaDigits } from "@/lib/format"
 import { articleTopicLabels, home, prayer, site } from "@/modules/content"
 import { getHomeContent } from "@/modules/content/home.functions"
+import { getPoster, getPrayerToday } from "@/modules/settings/settings.functions"
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: site.title }] }),
-  loader: () => getHomeContent({ data: {} }),
+  loader: async () => {
+    const [content, poster, prayerToday] = await Promise.all([
+      getHomeContent({ data: {} }),
+      getPoster({ data: {} }),
+      getPrayerToday({ data: {} }),
+    ])
+    return { ...content, poster, prayerToday }
+  },
   component: HomePage,
 })
 
@@ -45,7 +53,11 @@ function HomePage() {
             </div>
             <div className="hero-art-wrap">
               <div className="hero-art">
-                <img src={hero.image} alt={hero.imageAlt} />
+                {/* Poster from the dashboard (requirement §2), else the built-in image. */}
+                <img
+                  src={latest.poster.image ?? hero.image}
+                  alt={latest.poster.alt ?? hero.imageAlt}
+                />
               </div>
             </div>
           </div>
@@ -233,7 +245,7 @@ function HomePage() {
             </p>
             <h2 className="mt-1 text-section text-white">{prayer.title}</h2>
             <p className="mb-6 text-[13.5px] text-white/75">{prayer.lead}</p>
-            <PrayerTimes inverse />
+            <PrayerTimes inverse today={latest.prayerToday} />
           </div>
         </div>
       </section>
@@ -259,39 +271,12 @@ function HomePage() {
           lead={contact.lead}
           watermark="مکاتبه"
         />
-        <form className="panel grid gap-4 sm:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="h-name">{contact.fields.name.label}</Label>
-            <Input id="h-name" name="name" placeholder={contact.fields.name.placeholder} />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="h-email">{contact.fields.email.label}</Label>
-            <Input
-              id="h-email"
-              name="email"
-              type="email"
-              dir="ltr"
-              placeholder={contact.fields.email.placeholder}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <Label htmlFor="h-subject">{contact.fields.subject.label}</Label>
-            <Input id="h-subject" name="subject" placeholder={contact.fields.subject.placeholder} />
-          </div>
-          <div className="flex flex-col gap-1.5 sm:col-span-2">
-            <Label htmlFor="h-message">{contact.fields.message.label}</Label>
-            <Textarea
-              id="h-message"
-              name="message"
-              placeholder={contact.fields.message.placeholder}
-            />
-          </div>
-          <div className="sm:col-span-2">
-            <button type="submit" className="btn-solid h-12 px-8 text-[14.5px]">
-              {contact.submit}
-            </button>
-          </div>
-        </form>
+        <ContactForm
+          idPrefix="h"
+          className="panel"
+          fields={contact.fields}
+          submitLabel={contact.submit}
+        />
       </section>
     </>
   )

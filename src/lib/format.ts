@@ -13,7 +13,9 @@ export function toFaDigits(value: string | number): string {
 
 /** Afghan Solar Hijri date, e.g. "۲۶ عقرب ۱۴۰۵" (Afghan month names). */
 export function formatSolarHijri(date: Date, options: Intl.DateTimeFormatOptions = {}): string {
+  // Kabul by default, so server (UTC) and browser render the same date.
   return new Intl.DateTimeFormat("fa-AF-u-ca-persian", {
+    timeZone: "Asia/Kabul",
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -24,6 +26,7 @@ export function formatSolarHijri(date: Date, options: Intl.DateTimeFormatOptions
 /** Lunar Hijri date, e.g. "۲۶ جمادی‌الاول ۱۴۴۸". */
 export function formatLunarHijri(date: Date, options: Intl.DateTimeFormatOptions = {}): string {
   return new Intl.DateTimeFormat("fa-AF-u-ca-islamic-umalqura", {
+    timeZone: "Asia/Kabul",
     day: "numeric",
     month: "long",
     year: "numeric",

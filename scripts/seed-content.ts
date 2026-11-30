@@ -1,10 +1,10 @@
 import "dotenv/config"
 
-import { count } from "drizzle-orm"
+import { count, eq } from "drizzle-orm"
 import { drizzle } from "drizzle-orm/mysql2"
 import mysql from "mysql2/promise"
 
-import { article, auditLog, book, journalIssue, scholar } from "../src/db/schema"
+import { article, auditLog, book, journalIssue, message, scholar } from "../src/db/schema"
 import { articles, bookCover, library, mahdaviat, savanih } from "../src/modules/content/content"
 
 /**
@@ -33,7 +33,9 @@ function issueNumber(label: string): number {
   return Number(digits)
 }
 
-async function isEmpty(table: typeof scholar | typeof journalIssue | typeof book | typeof article) {
+async function isEmpty(
+  table: typeof scholar | typeof journalIssue | typeof book | typeof article | typeof message,
+) {
   const [row] = await db.select({ n: count() }).from(table)
   return (row?.n ?? 0) === 0
 }
@@ -118,6 +120,33 @@ try {
     )
     report.push(`articles: ${articles.items.length}`)
   } else report.push("articles: skipped (table not empty)")
+
+  // The old article page showed one reader comment; keep it, already approved.
+  if (await isEmpty(message)) {
+    const featured = articles.items.find((a) => a.id === articles.featuredId)
+    const [target] = featured
+      ? await db
+          .select({ id: article.id })
+          .from(article)
+          .where(eq(article.title, featured.title))
+          .limit(1)
+      : []
+    if (target) {
+      await db.insert(message).values(
+        articles.detail.comments.map((c) => ({
+          kind: "comment" as const,
+          status: "approved" as const,
+          name: c.name,
+          email: "",
+          body: c.text,
+          articleId: target.id,
+          // Shown on the old site as "2 days ago".
+          createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+        })),
+      )
+      report.push(`comments: ${articles.detail.comments.length}`)
+    }
+  } else report.push("comments: skipped (table not empty)")
 
   await db.insert(auditLog).values({ actorId: null, action: "content.seeded", details: { report } })
   console.info(`Content seed done.\n  ${report.join("\n  ")}`)

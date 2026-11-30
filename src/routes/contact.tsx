@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { Clock, Mail, MapPin, Phone, Send } from "lucide-react"
 
 import { PageHero } from "@/components/patterns/page-hero"
-import { Input, Label, Textarea } from "@/components/ui/input"
+import { ContactForm } from "@/components/patterns/public-form"
 import { contact } from "@/modules/content"
 
 export const Route = createFileRoute("/contact")({
@@ -23,40 +23,20 @@ function ContactPage() {
       />
 
       <div className="container-site section-gap grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <form className="panel grid gap-4 p-8 max-sm:p-5" onSubmit={(e) => e.preventDefault()}>
-          <div>
-            <span className="chip">{form.eyebrow}</span>
-            <h2 className="text-section">{form.title}</h2>
-            <p className="text-[13.5px] text-faint">{form.lead}</p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="c-name">{form.fields.name.label}</Label>
-              <Input id="c-name" name="name" placeholder={form.fields.name.placeholder} />
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="c-email">{form.fields.email.label}</Label>
-              <Input
-                id="c-email"
-                name="email"
-                type="email"
-                dir="ltr"
-                placeholder={form.fields.email.placeholder}
-              />
-            </div>
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="c-subject">{form.fields.subject.label}</Label>
-            <Input id="c-subject" name="subject" placeholder={form.fields.subject.placeholder} />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="c-message">{form.fields.message.label}</Label>
-            <Textarea id="c-message" name="message" placeholder={form.fields.message.placeholder} />
-          </div>
-          <button type="submit" className="btn-solid h-12 w-full justify-center text-[14.5px]">
-            {form.submit}
-          </button>
-        </form>
+        <ContactForm
+          idPrefix="c"
+          className="panel p-8 max-sm:p-5"
+          fields={form.fields}
+          submitLabel={form.submit}
+          wideSubmit
+          header={
+            <>
+              <span className="chip">{form.eyebrow}</span>
+              <h2 className="text-section">{form.title}</h2>
+              <p className="text-[13.5px] text-faint">{form.lead}</p>
+            </>
+          }
+        />
 
         <div className="flex flex-col gap-6">
           <section className="panel p-6">

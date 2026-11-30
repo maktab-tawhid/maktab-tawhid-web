@@ -7,7 +7,15 @@ import { Readable } from "node:stream"
 import { eq, inArray, or } from "drizzle-orm"
 
 import { getDatabase } from "@/db/client.server"
-import { article, book, journalIssue, type MediaFileRow, mediaFile, scholar } from "@/db/schema"
+import {
+  article,
+  book,
+  journalIssue,
+  type MediaFileRow,
+  mediaFile,
+  scholar,
+  siteSetting,
+} from "@/db/schema"
 import type { MediaKind } from "@/modules/content/catalog"
 import type { FileOwner } from "@/modules/content/content-access"
 import { type ByteRange, checkUpload, storageKeyFor, type UploadErrorCode } from "@/modules/media"
@@ -161,7 +169,15 @@ async function anyReferenced(ids: string[]): Promise<boolean> {
       .limit(1),
     db.select({ id: article.id }).from(article).where(inArray(article.pdfFileId, ids)).limit(1),
   ])
-  return checks.some((rows) => rows.length > 0)
+  if (checks.some((rows) => rows.length > 0)) return true
+  // The home poster (milestone 5) keeps its image id in site_setting.
+  const [poster] = await db
+    .select({ value: siteSetting.value })
+    .from(siteSetting)
+    .where(eq(siteSetting.key, "poster"))
+    .limit(1)
+  const posterId = poster?.value.fileId
+  return typeof posterId === "string" && ids.includes(posterId)
 }
 
 /**

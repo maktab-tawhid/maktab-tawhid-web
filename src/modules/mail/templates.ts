@@ -214,3 +214,27 @@ export function articleRejectedEmail(input: {
     }),
   }
 }
+
+/* ------------------------------------------------------------ Inbox (M5) */
+
+export function newContactMessageAdminEmail(input: {
+  name: string
+  email: string
+  subject: string
+  message: string
+  inboxUrl: string
+}): EmailMessage {
+  return {
+    subject: `پیام تازه از سایت: ${input.subject}`,
+    ...layout({
+      heading: "پیام تازه از فرم تماس",
+      paragraphs: [
+        `فرستنده: ${input.name} (${input.email})`,
+        `موضوع: ${input.subject}`,
+        input.message,
+      ],
+      action: { label: "مشاهده در داشبورد", url: input.inboxUrl },
+      footnote: "برای پاسخ، در داشبورد روی «پاسخ با ایمیل» بزنید.",
+    }),
+  }
+}

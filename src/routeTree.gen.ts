@@ -23,6 +23,9 @@ import { Route as AdminApprovalsRouteImport } from './routes/admin.approvals'
 import { Route as AdminArticlesRouteImport } from './routes/admin.articles'
 import { Route as AdminJournalRouteImport } from './routes/admin.journal'
 import { Route as AdminLibraryRouteImport } from './routes/admin.library'
+import { Route as AdminMessagesRouteImport } from './routes/admin.messages'
+import { Route as AdminPosterRouteImport } from './routes/admin.poster'
+import { Route as AdminPrayerRouteImport } from './routes/admin.prayer'
 import { Route as AdminScholarsRouteImport } from './routes/admin.scholars'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as ApiFilesRouteImport } from './routes/api.files'
@@ -105,6 +108,21 @@ const AdminLibraryRoute = AdminLibraryRouteImport.update({
   path: '/library',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminMessagesRoute = AdminMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPosterRoute = AdminPosterRouteImport.update({
+  id: '/poster',
+  path: '/poster',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPrayerRoute = AdminPrayerRouteImport.update({
+  id: '/prayer',
+  path: '/prayer',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminScholarsRoute = AdminScholarsRouteImport.update({
   id: '/scholars',
   path: '/scholars',
@@ -175,6 +193,9 @@ export interface FileRoutesByFullPath {
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/journal': typeof AdminJournalRoute
   '/admin/library': typeof AdminLibraryRoute
+  '/admin/messages': typeof AdminMessagesRoute
+  '/admin/poster': typeof AdminPosterRoute
+  '/admin/prayer': typeof AdminPrayerRoute
   '/admin/scholars': typeof AdminScholarsRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/files': typeof ApiFilesRouteWithChildren
@@ -201,6 +222,9 @@ export interface FileRoutesByTo {
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/journal': typeof AdminJournalRoute
   '/admin/library': typeof AdminLibraryRoute
+  '/admin/messages': typeof AdminMessagesRoute
+  '/admin/poster': typeof AdminPosterRoute
+  '/admin/prayer': typeof AdminPrayerRoute
   '/admin/scholars': typeof AdminScholarsRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/files': typeof ApiFilesRouteWithChildren
@@ -229,6 +253,9 @@ export interface FileRoutesById {
   '/admin/articles': typeof AdminArticlesRoute
   '/admin/journal': typeof AdminJournalRoute
   '/admin/library': typeof AdminLibraryRoute
+  '/admin/messages': typeof AdminMessagesRoute
+  '/admin/poster': typeof AdminPosterRoute
+  '/admin/prayer': typeof AdminPrayerRoute
   '/admin/scholars': typeof AdminScholarsRoute
   '/admin/users': typeof AdminUsersRoute
   '/api/files': typeof ApiFilesRouteWithChildren
@@ -258,6 +285,9 @@ export interface FileRouteTypes {
     | '/admin/articles'
     | '/admin/journal'
     | '/admin/library'
+    | '/admin/messages'
+    | '/admin/poster'
+    | '/admin/prayer'
     | '/admin/scholars'
     | '/admin/users'
     | '/api/files'
@@ -284,6 +314,9 @@ export interface FileRouteTypes {
     | '/admin/articles'
     | '/admin/journal'
     | '/admin/library'
+    | '/admin/messages'
+    | '/admin/poster'
+    | '/admin/prayer'
     | '/admin/scholars'
     | '/admin/users'
     | '/api/files'
@@ -311,6 +344,9 @@ export interface FileRouteTypes {
     | '/admin/articles'
     | '/admin/journal'
     | '/admin/library'
+    | '/admin/messages'
+    | '/admin/poster'
+    | '/admin/prayer'
     | '/admin/scholars'
     | '/admin/users'
     | '/api/files'
@@ -444,6 +480,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLibraryRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/messages': {
+      id: '/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AdminMessagesRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/poster': {
+      id: '/admin/poster'
+      path: '/poster'
+      fullPath: '/admin/poster'
+      preLoaderRoute: typeof AdminPosterRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/prayer': {
+      id: '/admin/prayer'
+      path: '/prayer'
+      fullPath: '/admin/prayer'
+      preLoaderRoute: typeof AdminPrayerRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/scholars': {
       id: '/admin/scholars'
       path: '/scholars'
@@ -530,6 +587,9 @@ interface AdminRouteChildren {
   AdminArticlesRoute: typeof AdminArticlesRoute
   AdminJournalRoute: typeof AdminJournalRoute
   AdminLibraryRoute: typeof AdminLibraryRoute
+  AdminMessagesRoute: typeof AdminMessagesRoute
+  AdminPosterRoute: typeof AdminPosterRoute
+  AdminPrayerRoute: typeof AdminPrayerRoute
   AdminScholarsRoute: typeof AdminScholarsRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -541,6 +601,9 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminArticlesRoute: AdminArticlesRoute,
   AdminJournalRoute: AdminJournalRoute,
   AdminLibraryRoute: AdminLibraryRoute,
+  AdminMessagesRoute: AdminMessagesRoute,
+  AdminPosterRoute: AdminPosterRoute,
+  AdminPrayerRoute: AdminPrayerRoute,
   AdminScholarsRoute: AdminScholarsRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminIndexRoute: AdminIndexRoute,
