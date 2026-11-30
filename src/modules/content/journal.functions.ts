@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start"
-import { and, desc, eq, ne } from "drizzle-orm"
+import { and, asc, desc, eq, gt, lt, ne } from "drizzle-orm"
+import { z } from "zod"
 
 import { getDatabase } from "@/db/client.server"
 import { type JournalIssueRow, journalIssue } from "@/db/schema"
@@ -8,6 +9,7 @@ import { fileUrl, imageSrc } from "@/modules/media"
 import { audit, currentDateLabel } from "@/server/audit.server"
 import { getViewer, requireActor } from "@/server/auth/guard.server"
 import { deleteFiles, fileSizes, filesUsable, replacedFiles } from "@/server/media/files.server"
+import { journalReadLink } from "@/server/media/read-links.server"
 
 import type { JournalTopic } from "./catalog"
 import { canDownloadJournal } from "./content-access"
@@ -73,6 +75,56 @@ export const getJournalPage = createServerFn({ method: "GET" })
       .orderBy(desc(journalIssue.number))
     const sizes = await pdfSizes(rows)
     return { issues: rows.map((r) => toView(r, canDownload, sizes)), canDownload }
+  })
+
+export interface JournalIssuePage {
+  issue: JournalIssueView
+  /** Signed, expiring link for the in-page reader (everyone, §4 "read"). */
+  readUrl: string | null
+  canDownload: boolean
+  newer: number | null
+  older: number | null
+}
+
+/**
+ * One issue with its online reader. Everyone may read a published issue;
+ * the reader gets a signed link valid for two hours. Members also get the
+ * download link. Unknown or hidden issues return null.
+ */
+export const getJournalIssue = createServerFn({ method: "GET" })
+  .validator(z.object({ number: z.coerce.number().int().min(1).max(9999) }))
+  .handler(async ({ data }): Promise<JournalIssuePage | null> => {
+    const db = getDatabase()
+    const [row] = await db
+      .select()
+      .from(journalIssue)
+      .where(and(eq(journalIssue.number, data.number), eq(journalIssue.published, true)))
+      .limit(1)
+    if (!row) return null
+
+    const canDownload = canDownloadJournal(await getViewer())
+    const [[newer], [older], sizes] = await Promise.all([
+      db
+        .select({ n: journalIssue.number })
+        .from(journalIssue)
+        .where(and(eq(journalIssue.published, true), gt(journalIssue.number, row.number)))
+        .orderBy(asc(journalIssue.number))
+        .limit(1),
+      db
+        .select({ n: journalIssue.number })
+        .from(journalIssue)
+        .where(and(eq(journalIssue.published, true), lt(journalIssue.number, row.number)))
+        .orderBy(desc(journalIssue.number))
+        .limit(1),
+      pdfSizes([row]),
+    ])
+    return {
+      issue: toView(row, canDownload, sizes),
+      readUrl: row.pdfFileId ? journalReadLink(row.pdfFileId) : null,
+      canDownload,
+      newer: newer?.n ?? null,
+      older: older?.n ?? null,
+    }
   })
 
 export interface JournalAdminItem extends JournalIssueView {

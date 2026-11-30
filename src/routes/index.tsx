@@ -125,7 +125,11 @@ function HomePage() {
                 </div>
                 <div className="flex flex-1 flex-col px-3 pt-3 pb-2">
                   <span className="card-cat">شمارۀ مسلسل {toFaDigits(is.number)}</span>
-                  <h4 className="card-title">{is.title}</h4>
+                  <h4 className="card-title">
+                    <a href={`/mahdaviat/${is.number}`} className="card-link">
+                      {is.title}
+                    </a>
+                  </h4>
                   <p className="card-lead line-clamp-3">{is.summary}</p>
                   <a href="/mahdaviat" className="btn-more mt-auto w-fit translate-y-1 pt-[7px]">
                     {i === 0 ? null : <Download className="size-3.5" aria-hidden="true" />}
@@ -158,7 +162,11 @@ function HomePage() {
                 />
               ) : null}
               <div className="card-body">
-                <h4 className="card-title mt-0">{b.title}</h4>
+                <h4 className="card-title mt-0">
+                  <a href="/library" className="card-link">
+                    {b.title}
+                  </a>
+                </h4>
                 <span className="card-meta mt-0">مؤلف: {b.author}</span>
                 <p className="card-lead line-clamp-3">{b.summary}</p>
                 <a
@@ -193,7 +201,7 @@ function HomePage() {
                   <span className="text-[12px] text-faint">{a.dateLabel}</span>
                 </div>
                 <h3 className="card-title mt-3">
-                  <a href={`/articles/${a.id}`} className="hover:text-accent-ink">
+                  <a href={`/articles/${a.id}`} className="card-link">
                     {a.title}
                   </a>
                 </h3>

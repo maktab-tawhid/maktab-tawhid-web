@@ -1350,6 +1350,30 @@
     transform: translateX(-4px);
   }
 
+  /* Whole-card click ("stretched link"): the card's main link or button
+     (.card-link) covers the card with ::after; other links and buttons in the
+     card sit above it so they keep their own action. */
+  .card-link {
+    cursor: pointer;
+  }
+  .card-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .card-link:focus-visible {
+    outline: none;
+  }
+  :is(.b-card, .pa-card, .pop-card):has(.card-link:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  :is(.b-card, .pa-card, .pop-card) :is(a, button):not(.card-link) {
+    position: relative;
+    z-index: 2;
+  }
+
   /* Outline card used in archive grids */
   .pa-card {
     position: relative;
@@ -1563,6 +1587,7 @@
     border-color: #fff;
   }
   .pop-card {
+    position: relative;
     padding: 7px;
     background: var(--surface);
     border-radius: var(--bubble);
@@ -1815,4 +1840,11 @@
 
 .app-root {
   isolation: isolate;
+}
+
+/* Journal reader: nothing to print (requirement §4: visitors read only). */
+@media print {
+  .pdf-reader {
+    display: none;
+  }
 }

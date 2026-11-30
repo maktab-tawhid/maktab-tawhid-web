@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { Download, Lock } from "lucide-react"
+import { BookOpenText, Download } from "lucide-react"
 import { useState } from "react"
 
 import { PageHero } from "@/components/patterns/page-hero"
@@ -15,35 +15,34 @@ export const Route = createFileRoute("/mahdaviat")({
 })
 
 const issueLabel = (n: number) => `شمارۀ مسلسل ${toFaDigits(n)}`
-const loginHref = `/auth?redirect=${encodeURIComponent("/mahdaviat")}`
 
 /**
- * Requirement §4: everyone reads the issue details; only members download.
- * Visitors see a "sign in to download" link instead of the PDF.
+ * Requirement §4: everyone reads an issue online (in-page reader, no
+ * download); members also download the PDF.
  */
-function DownloadLink({
+function IssueActions({
   issue,
-  label,
-  className,
-}: Readonly<{ issue: JournalIssueView; label: string; className: string }>) {
-  if (issue.pdfUrl) {
-    return (
-      <a href={issue.pdfUrl} className={className}>
-        <Download className="size-4" aria-hidden="true" />
-        {label}
-        {issue.pdfSizeBytes ? ` (${formatFileSize(issue.pdfSizeBytes)})` : ""}
+  primary,
+}: Readonly<{ issue: JournalIssueView; primary?: boolean }>) {
+  if (!issue.hasPdf) return null
+  return (
+    <div className="flex flex-wrap gap-3">
+      <a
+        href={`/mahdaviat/${issue.number}`}
+        className={primary ? "btn-solid h-[46px] px-5" : "btn-more w-fit"}
+      >
+        <BookOpenText className="size-4" aria-hidden="true" />
+        مطالعهٔ آنلاین
       </a>
-    )
-  }
-  if (issue.hasPdf) {
-    return (
-      <a href={loginHref} className={className}>
-        <Lock className="size-4" aria-hidden="true" />
-        دانلود ویژهٔ اعضا — ورود
-      </a>
-    )
-  }
-  return null
+      {issue.pdfUrl ? (
+        <a href={issue.pdfUrl} className={primary ? "btn-cta" : "btn-more w-fit"}>
+          <Download className="size-4" aria-hidden="true" />
+          {primary ? "دانلود مستقیم نسخۀ PDF" : mahdaviat.downloadLabel}
+          {primary && issue.pdfSizeBytes ? ` (${formatFileSize(issue.pdfSizeBytes)})` : ""}
+        </a>
+      ) : null}
+    </div>
+  )
 }
 
 function MahdaviatPage() {
@@ -97,12 +96,8 @@ function MahdaviatPage() {
                   </ul>
                 </>
               ) : null}
-              <div className="mt-6 flex flex-wrap gap-3">
-                <DownloadLink
-                  issue={latest}
-                  label="دانلود مستقیم نسخۀ PDF"
-                  className="btn-solid h-[46px] px-5"
-                />
+              <div className="mt-6">
+                <IssueActions issue={latest} primary />
               </div>
             </div>
           </div>
@@ -144,14 +139,14 @@ function MahdaviatPage() {
                     <span className="card-cat">{issueLabel(is.number)}</span>
                     <span className="text-[12px] text-faint">{is.dateLabel}</span>
                   </div>
-                  <h3 className="card-title">{is.title}</h3>
+                  <h3 className="card-title">
+                    <a href={`/mahdaviat/${is.number}`} className="card-link">
+                      {is.title}
+                    </a>
+                  </h3>
                   <p className="mt-1.5 text-[12.75px] leading-[1.9] text-body">{is.summary}</p>
                   <div className="mt-auto translate-y-1">
-                    <DownloadLink
-                      issue={is}
-                      label={mahdaviat.downloadLabel}
-                      className="btn-more w-fit"
-                    />
+                    <IssueActions issue={is} />
                   </div>
                 </div>
               </article>

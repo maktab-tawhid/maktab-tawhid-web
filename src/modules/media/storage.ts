@@ -105,3 +105,35 @@ export function fileUrl(id: string, download = false): string {
 export function imageSrc(fileId: string | null, legacyUrl: string | null): string | null {
   return fileId ? fileUrl(fileId) : legacyUrl
 }
+
+export type ByteRange = { start: number; end: number }
+
+/**
+ * One `Range: bytes=…` request (what PDF readers send to load page by page).
+ * Returns null when absent or not a single byte range (serve the whole file),
+ * or "unsatisfiable" when it lies outside the file (HTTP 416).
+ */
+export function parseRange(
+  header: string | null,
+  size: number,
+): ByteRange | "unsatisfiable" | null {
+  if (!header) return null
+  const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim())
+  if (!match) return null
+  const [, from = "", to = ""] = match
+  if (from === "" && to === "") return null
+  let start: number
+  let end: number
+  if (from === "") {
+    // Suffix range: the last N bytes.
+    const length = Number(to)
+    if (length === 0) return "unsatisfiable"
+    start = Math.max(0, size - length)
+    end = size - 1
+  } else {
+    start = Number(from)
+    end = to === "" ? size - 1 : Math.min(Number(to), size - 1)
+  }
+  if (start >= size || start > end) return "unsatisfiable"
+  return { start, end }
+}

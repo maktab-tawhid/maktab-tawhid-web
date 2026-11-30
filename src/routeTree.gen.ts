@@ -31,6 +31,7 @@ import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesIdRouteImport } from './routes/articles.$id'
 import { Route as AuthForgotRouteImport } from './routes/auth_.forgot'
 import { Route as AuthResetRouteImport } from './routes/auth_.reset'
+import { Route as MahdaviatNumberRouteImport } from './routes/mahdaviat_.$number'
 import { Route as ApiAuthSplatRouteImport } from './routes/api.auth.$'
 import { Route as ApiFilesIdRouteImport } from './routes/api.files.$id'
 
@@ -144,6 +145,11 @@ const AuthResetRoute = AuthResetRouteImport.update({
   path: '/auth/reset',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MahdaviatNumberRoute = MahdaviatNumberRouteImport.update({
+  id: '/mahdaviat_/$number',
+  path: '/mahdaviat/$number',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -176,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/articles/$id': typeof ArticlesIdRoute
   '/auth/forgot': typeof AuthForgotRoute
   '/auth/reset': typeof AuthResetRoute
+  '/mahdaviat/$number': typeof MahdaviatNumberRoute
   '/admin/': typeof AdminIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -201,6 +208,7 @@ export interface FileRoutesByTo {
   '/articles/$id': typeof ArticlesIdRoute
   '/auth/forgot': typeof AuthForgotRoute
   '/auth/reset': typeof AuthResetRoute
+  '/mahdaviat/$number': typeof MahdaviatNumberRoute
   '/admin': typeof AdminIndexRoute
   '/articles': typeof ArticlesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/articles/$id': typeof ArticlesIdRoute
   '/auth_/forgot': typeof AuthForgotRoute
   '/auth_/reset': typeof AuthResetRoute
+  '/mahdaviat_/$number': typeof MahdaviatNumberRoute
   '/admin/': typeof AdminIndexRoute
   '/articles/': typeof ArticlesIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -256,6 +265,7 @@ export interface FileRouteTypes {
     | '/articles/$id'
     | '/auth/forgot'
     | '/auth/reset'
+    | '/mahdaviat/$number'
     | '/admin/'
     | '/articles/'
     | '/api/auth/$'
@@ -281,6 +291,7 @@ export interface FileRouteTypes {
     | '/articles/$id'
     | '/auth/forgot'
     | '/auth/reset'
+    | '/mahdaviat/$number'
     | '/admin'
     | '/articles'
     | '/api/auth/$'
@@ -307,6 +318,7 @@ export interface FileRouteTypes {
     | '/articles/$id'
     | '/auth_/forgot'
     | '/auth_/reset'
+    | '/mahdaviat_/$number'
     | '/admin/'
     | '/articles/'
     | '/api/auth/$'
@@ -327,6 +339,7 @@ export interface RootRouteChildren {
   ArticlesIdRoute: typeof ArticlesIdRoute
   AuthForgotRoute: typeof AuthForgotRoute
   AuthResetRoute: typeof AuthResetRoute
+  MahdaviatNumberRoute: typeof MahdaviatNumberRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
@@ -487,6 +500,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthResetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mahdaviat_/$number': {
+      id: '/mahdaviat_/$number'
+      path: '/mahdaviat/$number'
+      fullPath: '/mahdaviat/$number'
+      preLoaderRoute: typeof MahdaviatNumberRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -554,6 +574,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIdRoute: ArticlesIdRoute,
   AuthForgotRoute: AuthForgotRoute,
   AuthResetRoute: AuthResetRoute,
+  MahdaviatNumberRoute: MahdaviatNumberRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }

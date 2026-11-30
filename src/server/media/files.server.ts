@@ -10,7 +10,7 @@ import { getDatabase } from "@/db/client.server"
 import { article, book, journalIssue, type MediaFileRow, mediaFile, scholar } from "@/db/schema"
 import type { MediaKind } from "@/modules/content/catalog"
 import type { FileOwner } from "@/modules/content/content-access"
-import { checkUpload, storageKeyFor, type UploadErrorCode } from "@/modules/media"
+import { type ByteRange, checkUpload, storageKeyFor, type UploadErrorCode } from "@/modules/media"
 import { getMediaEnv } from "@/server/env.server"
 
 /**
@@ -104,12 +104,16 @@ export async function fileSizes(
   return new Map(rows.map((r) => [r.id, r.size]))
 }
 
-/** Web stream of a stored file, or null when it is missing on disk. */
-export async function openFile(row: MediaFileRow): Promise<ReadableStream<Uint8Array> | null> {
+/** Web stream of a stored file (optionally one byte range), or null when it is missing on disk. */
+export async function openFile(
+  row: MediaFileRow,
+  range?: ByteRange,
+): Promise<ReadableStream<Uint8Array> | null> {
   try {
     const full = absolutePath(row.storageKey)
     await access(full)
-    return Readable.toWeb(createReadStream(full)) as unknown as ReadableStream<Uint8Array>
+    const stream = range ? createReadStream(full, range) : createReadStream(full)
+    return Readable.toWeb(stream) as unknown as ReadableStream<Uint8Array>
   } catch {
     console.error(`[media] file missing on disk: ${row.storageKey}`)
     return null

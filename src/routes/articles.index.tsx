@@ -148,7 +148,7 @@ function ArticlesPage() {
                   <span className="text-[12px] text-faint">{a.dateLabel}</span>
                 </div>
                 <h3 className="card-title">
-                  <a href={`/articles/${a.id}`} className="hover:text-accent-ink">
+                  <a href={`/articles/${a.id}`} className="card-link">
                     {a.title}
                   </a>
                 </h3>

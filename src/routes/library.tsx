@@ -131,7 +131,16 @@ function LibraryPage() {
                 className="m-4 me-0 aspect-[2/3] w-24 shrink-0 self-start rounded-[4px_8px_8px_4px] bg-tint-blue object-cover shadow-card"
               />
               <div className="card-body">
-                <h3 className="card-title mt-0">{b.title}</h3>
+                <h3 className="card-title mt-0">
+                  {/* No book page: the whole card opens the book's summary. */}
+                  <button
+                    type="button"
+                    className="card-link text-start font-[inherit]"
+                    onClick={() => setOpen(b)}
+                  >
+                    {b.title}
+                  </button>
+                </h3>
                 {b.audience === "maktabi" ? (
                   <span className="w-fit rounded-pill bg-navy-2 px-2 py-0.5 text-[11px] font-bold text-white">
                     مکتبی · ویژهٔ اعضا
