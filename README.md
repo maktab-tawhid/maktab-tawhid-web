@@ -22,6 +22,17 @@ Better Auth for accounts. Production runs as a Node.js web app on Hostinger
 6. `pnpm db:seed-content` (the old site's scholars, journal issues, books and articles; runs once)
 7. `pnpm dev` → http://localhost:3000, dashboard at http://localhost:3000/admin
 
+## Running the production build locally
+
+```sh
+pnpm build
+pnpm start:local
+```
+
+`start:local` loads server settings from `.env`. The `pnpm start` command expects
+the hosting environment to supply them; it does not load `.env`. Using it locally
+without exported settings causes errors such as `AUTH_SECRET` being undefined.
+
 ## Changing the database schema
 
 Edit `src/db/schema/*`, then `pnpm db:generate` to write a migration into `drizzle/`,
