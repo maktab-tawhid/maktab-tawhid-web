@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm"
 import {
   index,
   int,
@@ -19,10 +20,10 @@ import { messageKinds, messageStatuses } from "../../modules/messages/catalog"
  * the prayer-time table.
  */
 
-const createdAt = () => timestamp("created_at", { fsp: 3 }).defaultNow().notNull()
+const createdAt = () => timestamp("created_at", { fsp: 3 }).default(sql`CURRENT_TIMESTAMP(3)`).notNull()
 const updatedAt = () =>
   timestamp("updated_at", { fsp: 3 })
-    .defaultNow()
+    .default(sql`CURRENT_TIMESTAMP(3)`)
     .$onUpdate(() => new Date())
     .notNull()
 

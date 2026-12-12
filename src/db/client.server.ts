@@ -12,9 +12,18 @@ import { schema } from "./schema"
  * concurrent MySQL connections per user, so the pool stays small.
  */
 function createDatabase(connectionString: string) {
+  const connectionUrl = new URL(connectionString)
+  // Configure TLS through mysql2 options so URL parameters cannot override it.
+  connectionUrl.searchParams.delete("ssl")
+  const isLocalHost = ["127.0.0.1", "localhost"].includes(
+    connectionUrl.hostname.toLowerCase(),
+  )
   const pool = mysql.createPool({
-    uri: connectionString,
+    uri: connectionUrl.toString(),
     connectionLimit: 5,
+    ...(!isLocalHost && {
+      ssl: { minVersion: "TLSv1.2", rejectUnauthorized: true },
+    }),
     waitForConnections: true,
     enableKeepAlive: true,
     charset: "utf8mb4",

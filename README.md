@@ -8,7 +8,7 @@ Better Auth for accounts. Production runs as a Node.js web app on Hostinger
 
 ## Requirements
 
-- Node.js 22 or 24 (Hostinger offers up to 24)
+- Node.js 26 for local development (`.nvmrc`); production is tested on Node.js 24 for Hostinger
 - pnpm
 - MySQL 8 (Docker Compose provides it locally, plus Mailpit for email)
 

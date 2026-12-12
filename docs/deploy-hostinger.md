@@ -11,7 +11,7 @@ The site runs as a **Node.js web app** on Hostinger web hosting. Node.js apps ne
 | No inbound WebSockets                         | Live chat polls every 3–5 s (milestone 6)              |
 | Requests stop after 120 s                     | No long requests; email is sent within the request     |
 | No always-running workers                     | Cleanup jobs use hPanel cron                           |
-| Node 18–24 available                          | `engines.node >= 22`, `.nvmrc` = 24                    |
+| Node 18–24 available                          | Production runs on Node 24 (`engines.node >= 22`); `.nvmrc` selects Node 26 for local development |
 | Redeploys replace the app folder              | Uploads live in `MEDIA_ROOT`, a folder outside the app |
 
 Sources: Hostinger help centre, [Node.js limits](https://www.hostinger.com/support/hostinger-node-js-limits-for-web-and-cloud-plans/),

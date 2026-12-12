@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm"
 import {
   boolean,
   index,
@@ -32,10 +33,10 @@ import {
  * file (`*_file_id`) always wins over them.
  */
 
-const createdAt = () => timestamp("created_at", { fsp: 3 }).defaultNow().notNull()
+const createdAt = () => timestamp("created_at", { fsp: 3 }).default(sql`CURRENT_TIMESTAMP(3)`).notNull()
 const updatedAt = () =>
   timestamp("updated_at", { fsp: 3 })
-    .defaultNow()
+    .default(sql`CURRENT_TIMESTAMP(3)`)
     .$onUpdate(() => new Date())
     .notNull()
 const fileId = (name: string) => varchar(name, { length: 36 })

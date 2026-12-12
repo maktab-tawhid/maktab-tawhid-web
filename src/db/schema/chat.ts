@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm"
 import {
   bigint,
   index,
@@ -26,12 +27,12 @@ export const chatConversation = mysqlTable(
     status: mysqlEnum("status", chatStatuses).notNull().default("open"),
     /** Visitor messages the admins have not opened yet. */
     unreadForAdmin: int("unread_for_admin", { unsigned: true }).notNull().default(0),
-    lastMessageAt: timestamp("last_message_at", { fsp: 3 }).defaultNow().notNull(),
+    lastMessageAt: timestamp("last_message_at", { fsp: 3 }).default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
     lastAdminReplyAt: timestamp("last_admin_reply_at", { fsp: 3 }),
     /** When the "new chat while offline" email went out (once per conversation). */
     notifiedAt: timestamp("notified_at", { fsp: 3 }),
     ipHash: varchar("ip_hash", { length: 64 }),
-    createdAt: timestamp("created_at", { fsp: 3 }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { fsp: 3 }).default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
   },
   (t) => [
     index("chat_conv_activity_idx").on(t.lastMessageAt),
@@ -48,7 +49,7 @@ export const chatMessage = mysqlTable(
     /** Admin who replied (null for visitor messages). */
     adminId: varchar("admin_id", { length: 36 }),
     body: text("body").notNull(),
-    createdAt: timestamp("created_at", { fsp: 3 }).defaultNow().notNull(),
+    createdAt: timestamp("created_at", { fsp: 3 }).default(sql`CURRENT_TIMESTAMP(3)`).notNull(),
   },
   (t) => [index("chat_msg_conv_idx").on(t.conversationId, t.id)],
 )

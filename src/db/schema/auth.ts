@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm"
 import {
   boolean,
   index,
@@ -16,10 +17,10 @@ import { accountStatuses, roles } from "../../modules/access/access"
  * verification), extended with the role and approval status from requirement §1.
  */
 
-const createdAt = () => timestamp("created_at", { fsp: 3 }).defaultNow().notNull()
+const createdAt = () => timestamp("created_at", { fsp: 3 }).default(sql`CURRENT_TIMESTAMP(3)`).notNull()
 const updatedAt = () =>
   timestamp("updated_at", { fsp: 3 })
-    .defaultNow()
+    .default(sql`CURRENT_TIMESTAMP(3)`)
     .$onUpdate(() => new Date())
     .notNull()
 
